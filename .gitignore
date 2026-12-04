@@ -34,6 +34,9 @@ Thumbs.db
 
 # Sandbox recovery — stale duplicates / scratch / backups (never commit)
 hack-the-mirror/
+!package/
+!package/hack-the-mirror/
+!package/hack-the-mirror/**
 tmp-clones/
 research_block3_backup_*.tar.gz
 quarantine/
