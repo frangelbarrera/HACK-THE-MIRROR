@@ -172,7 +172,7 @@ For proactive investigations, the MCP also exposes an interactive operator workf
 
 `list_connector_capabilities` publishes the current connector maturity for Android/iOS, Wi-Fi/LAN, SCADA/ICS, drones and computer/server endpoints. It is descriptive only: offline exports and simulation twins can be analyzed where listed, and Android's reviewed live surface is limited to the four fixed ADB read-only operations above. Physical router, industrial, autopilot and endpoint adapters remain planned until a reviewed read-only implementation exists. Planned adapters must ask per target and per operation before connecting; prohibited actions such as writes, firmware upload, control commands, deauthentication and unlock bypass are never part of the contract.
 
-## Quick start
+## Development quick start (from source)
 
 Python 3.10 or newer is required.
 
@@ -210,7 +210,7 @@ Both `hack-the-mirror-ot-mcp` and `hack-the-mirror-mcp` start the full read-only
 }
 ```
 
-CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS without downloading the NVD corpus; small KEV/EPSS metadata caches live under `var/intel/cache/` for 24 hours. **Local mode is optional** and requires an explicit `python -m intel.nvd_index.sync` to download public feeds and build the SQLite index. Selecting local mode does not start a sync. The npm wrapper is experimental and is not published yet; `npx @hack-the-mirror/mcp` is not currently a supported clean-machine installation path. Operator tools are scope-declared: the operator's client supplies a structured scope object per call, and the server — not the model — validates and enforces it. The server cannot verify who produced the scope; provenance is the client's responsibility.
+CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS without downloading the NVD corpus; small KEV/EPSS metadata caches live under `var/intel/cache/` for 24 hours. **Local mode is optional** and requires an explicit `python -m intel.nvd_index.sync` to download public feeds and build the SQLite index. Selecting local mode does not start a sync.The Node.js distribution is published on npm as @the-mirror/server. The Python distribution is available on PyPI as hack-the-mirror. Both installation options are documented in the Installation section above. Operator tools are scope-declared: the operator's client supplies a structured scope object per call, and the server — not the model — validates and enforces it. The server cannot verify who produced the scope; provenance is the client's responsibility.
 
 ## Documentation
 
