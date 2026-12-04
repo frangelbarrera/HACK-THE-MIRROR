@@ -1,0 +1,95 @@
+{
+  "schema": "htm.universal-assets/1",
+  "source_label": "fixture-heterogeneous-demo",
+  "generated_at": "2026-11-24T09:00:00Z",
+  "assets": [
+    {
+      "asset_id": "win-server-01",
+      "kind": "server",
+      "name": "APP-SRV-01",
+      "identity": {
+        "vendor": "Dell",
+        "model": "PowerEdge R740",
+        "hostname": "APP-SRV-01",
+        "software_version": {"value": "Windows Server 2019 Standard", "status": "declared", "provenance": {"basis": "read_only_export", "source_ref": "cmdb-export-2026-11.csv row 12"}}
+      },
+      "identifiers": [
+        {"type": "cpe23", "value": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*", "exactness": "family"},
+        {"type": "serial", "value": "JH7XK43", "exactness": "exact"}
+      ],
+      "profiles": [{"name": "operating-system", "version": 1, "payload": {"distribution": "Windows Server", "edition": "Standard", "architecture": "x86_64"}}],
+      "interfaces": [{"ip": "10.20.30.10", "zone": "dmz"}],
+      "relationships": [{"target_asset_id": "db-postgres-01", "type": "connected_to", "note": "postgresql"}]
+    },
+    {
+      "asset_id": "linux-server-01",
+      "kind": "server",
+      "identity": {"vendor": "unknown"},
+      "profiles": [{"name": "operating-system", "version": 1, "payload": {"distribution": "Debian", "architecture": "x86_64", "channel": "bookworm"}}]
+    },
+    {
+      "asset_id": "fw-edge-01",
+      "kind": "firewall",
+      "identity": {"vendor": "Fortinet", "model": "FortiGate 100F", "firmware": {"value": "7.4.3", "status": "declared", "provenance": {"basis": "source_documented", "source_ref": "fortigate-inventory-report.pdf"}}},
+      "profiles": [{"name": "network-device", "version": 1, "payload": {"routing_role": "firewall", "management_protocols": ["https", "ssh"]}}],
+      "interfaces": [{"ip": "10.20.30.1", "zone": "dmz"}, {"ip": "192.168.1.1", "zone": "office"}]
+    },
+    {
+      "asset_id": "cloud-workload-01",
+      "kind": "cloud_workload",
+      "identity": {"vendor": "Amazon Web Services"},
+      "identifiers": [{"type": "cloud_resource_id", "value": "i-0abc123def456789a", "exactness": "exact"}],
+      "profiles": [{"name": "cloud-resource", "version": 1, "payload": {"provider": "aws", "resource_type": "ec2-instance", "region": "eu-west-1"}}]
+    },
+    {
+      "asset_id": "container-nginx-01",
+      "kind": "container",
+      "identity": {"vendor": "nginx"},
+      "identifiers": [{"type": "purl", "value": "pkg:oci/nginx@1.25.3", "exactness": "exact"}],
+      "relationships": [{"target_asset_id": "win-server-01", "type": "runs_on"}]
+    },
+    {
+      "asset_id": "cam-warehouse-01",
+      "kind": "camera",
+      "identity": {"vendor": "Hikvision", "model": "DS-2CD2143G0-I", "firmware": {"value": "5.7.13", "status": "declared", "provenance": {"basis": "passive_capture", "source_ref": "suricata-eve-2026-11-20.jsonl"}}},
+      "identifiers": [{"type": "mac", "value": "44:47:CC:1A:2B:3C", "exactness": "descriptive"}],
+      "interfaces": [{"ip": "10.60.70.80"}]
+    },
+    {
+      "asset_id": "plc-line2-mixer",
+      "kind": "plc",
+      "identity": {"vendor": "Rockwell Automation", "product": "ControlLogix", "model": "1756-L83E", "catalog_number": "1756-L83E", "software_version": "35.011"},
+      "identifiers": [{"type": "catalog_number", "value": "1756-L83E", "exactness": "exact"}],
+      "profiles": [{"name": "ot-device", "version": 1, "payload": {"role": "process_controller", "process_area": "line2-mixing"}}],
+      "relationships": [{"target_asset_id": "hmi-line2", "type": "connected_to", "note": "ethernet-ip"}]
+    },
+    {
+      "asset_id": "hmi-line2",
+      "kind": "hmi",
+      "identity": {"vendor": "Siemens", "product": "SIMATIC", "model": "TP1500 Comfort", "firmware": {"value": "17.0.0", "status": "declared", "provenance": {"basis": "operator_declared", "source_ref": "operator worksheet 2026-11-18"}}},
+      "profiles": [{"name": "ot-device", "version": 1, "payload": {"role": "operator_interface"}}],
+      "relationships": [{"target_asset_id": "plc-line2-mixer", "type": "feedback_dependency"}]
+    },
+    {
+      "asset_id": "db-postgres-01",
+      "kind": "database",
+      "identity": {"vendor": "PostgreSQL Global Development Group", "software_version": {"value": "16.2", "status": "declared"}},
+      "identifiers": [{"type": "purl", "value": "pkg:generic/postgresql@16.2", "exactness": "exact"}],
+      "profiles": [{"name": "database", "version": 1, "payload": {"engine": "postgresql"}}]
+    },
+    {
+      "asset_id": "bmc-win-server-01",
+      "kind": "bmc",
+      "identity": {"vendor": "Dell", "product": "iDRAC 9"},
+      "profiles": [{"name": "bmc", "version": 1, "payload": {"management_protocols": ["redfish", "ipmi"]}}],
+      "relationships": [{"target_asset_id": "win-server-01", "type": "component_of"}]
+    },
+    {
+      "asset_id": "unknown-asset-99",
+      "kind": "other",
+      "kind_source": "fallback_unspecified",
+      "identity": {},
+      "extra": {"inventory_type": "ROBOT_ARM", "note": "declared in scan export but no model given"}
+    }
+  ]
+}

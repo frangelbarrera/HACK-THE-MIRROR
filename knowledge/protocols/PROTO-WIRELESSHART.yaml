@@ -1,0 +1,12 @@
+id: PROTO-WIRELESSHART
+protocol: wirelesshart
+name: WirelessHART
+default_port: null
+authentication: WirelessHART uses field devices, gateways and a network manager. Device
+  registration, key management and gateway exposure must be verified against exact
+  products.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.fieldcommgroup.org/technologies/wirelesshart
+- https://attack.mitre.org/matrices/ics/

@@ -1,0 +1,82 @@
+# Benchmark digital twin (SIMULATION ONLY)
+# Synthetic lab used exclusively by the detection benchmark harness in
+# benchmarks/. Every IP below is invented for attribution conformance checks;
+# nothing here models a real deployment and no traffic is ever generated.
+meta:
+  id: detection-benchmark-lab
+  name: Detection Benchmark Lab
+  industry: generic
+  version: 1.0.0
+  simulation: true
+  description: >
+    Synthetic twin for offline detection-correlation benchmarks. Declared IPs
+    exist so the harness can verify that alerts are attributed only to assets
+    whose IP appears in the twin.
+
+zones:
+  - id: Z-IT
+    name: Engineering IT
+    kind: IT
+    trust: 1
+  - id: Z-OT
+    name: Process Cell
+    kind: OT
+    trust: 3
+    monitoring:
+      protocol_logging: true
+
+assets:
+  - id: WS-ENG-01
+    name: Engineering Workstation
+    type: ENGINEERING_STATION
+    zone: Z-IT
+    ip: 192.168.10.20
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+  - id: HMI-01
+    name: Process HMI
+    type: HMI
+    zone: Z-OT
+    ip: 10.20.0.40
+    protocols: [modbus-tcp, opc-ua]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+  - id: PLC-01
+    name: Baseline Process PLC
+    type: PLC
+    zone: Z-OT
+    vendor: Acme
+    model: PLC-900
+    firmware: "2.1"
+    ip: 10.20.0.50
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+  - id: PLC-02
+    name: Standby Process PLC
+    type: PLC
+    zone: Z-OT
+    vendor: Acme
+    model: PLC-900
+    firmware: "2.1"
+    ip: 10.20.0.51
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: password, direction: listens }
+  - id: HIST-01
+    name: Process Historian
+    type: HISTORIAN
+    zone: Z-OT
+    ip: 10.20.0.60
+    protocols: [opc-ua]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: password, direction: listens }
+
+connections:
+  - { src: WS-ENG-01, dst: PLC-01, protocol: modbus-tcp, port: 502, allowed: true }
+  - { src: HMI-01, dst: PLC-02, protocol: modbus-tcp, port: 502, allowed: true }
+  - { src: HMI-01, dst: HIST-01, protocol: opc-ua, port: 4840, allowed: true }

@@ -1,0 +1,16 @@
+id: PB-MODBUS-OPEN-WRITE
+name: Open Modbus write channel reachable from IT/DMZ
+severity: high
+trigger:
+  - all_asset:
+      - type: [PLC, RTU]
+        protocol: [modbus-tcp, dnp3]
+        attributes: { unauthenticated_write: true }
+        reachable_from_zone_kind: [IT, DMZ]
+recommend:
+  techniques: [T0835, T1692, T0836, T0831]
+rationale: >
+  The twin exposes a field write channel across trust boundaries without
+  authentication. This is the exact posture FrostyGoop-class activity
+  exploits; test whether write-level and parameter-level techniques reach
+  terminal impact.

@@ -1,0 +1,37 @@
+id: T0838
+name: Modify Alarm Settings
+tactic: Inhibit Response Function
+description: >-
+  Adversary changes alarm thresholds or deadbands so alarms fire late,
+      never, or constantly (masking real ones). Modeled as parameter writes to
+      alarm limits on controllers/safety devices.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - SIS
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: modify_parameter
+  params:
+    parameter: alarm_high
+    value: 20.0
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Alarm limit changed inside the simulation model (alarm_high lowered).
+- Alarms now mask the real process envelope.
+impact_categories: ['Loss of Control', 'Damage to Property and Environment']
+chain_role: impact
+detection:
+- Log alarm-configuration writes; treat changes without tickets as incidents.
+- Reconcile alarm configuration against a signed baseline.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate configuration channels.'
+- 'IEC 62443-3-3 SR 3.4: integrity-protect alarm configuration.'
+references:
+- https://attack.mitre.org/techniques/T0838/

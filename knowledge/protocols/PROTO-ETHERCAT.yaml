@@ -1,0 +1,16 @@
+id: PROTO-ETHERCAT
+protocol: ethercat
+name: EtherCAT
+default_port: null
+authentication: >-
+  Native EtherCAT cyclic communication is carried in Ethernet frames identified
+  by EtherType 0x88A4 and does not require TCP/UDP. Security-relevant properties
+  depend on the MainDevice, configured topology, enabled mailbox features and
+  device capabilities. EtherCAT security material describes identity and
+  topology checks and optional feature controls; do not assume they are enabled
+  without configuration evidence.
+posture_warnings: []
+lab_event_map: []
+references:
+  - https://www.ethercat.org/en/technology.html
+  - https://www.ethercat.org/download/documents/Explanatory_Notes_on_EtherCAT_Cybersecurity_Certification.pdf

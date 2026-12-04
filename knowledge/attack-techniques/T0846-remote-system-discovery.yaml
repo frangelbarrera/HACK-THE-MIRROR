@@ -1,0 +1,39 @@
+id: T0846
+name: Remote System Discovery
+tactic: Discovery
+description: >-
+  Adversary discovers remote systems (hosts, addresses, roles) from a
+      user-zone foothold to plan lateral movement toward OT.
+preconditions:
+- all_asset:
+  - type:
+    - WORKSTATION
+    - ENGINEERING_STATION
+    - SERVER
+    zone_kind:
+    - IT
+    has_ip: true
+- any_asset:
+    type:
+    - PLC
+    - RTU
+    - HMI
+    reachable_from_zone_kind:
+    - IT
+state_effects:
+- op: collect_data
+  params:
+    data: host_inventory
+detection_sensors: ['network_ids']
+simulated_effects:
+- Host inventory collected from the user-zone foothold.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on discovery sweeps (ICARP/DNS/port probes) from user zones.
+- Deny and log direct sweeps toward OT ranges.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1: segmentation bounds discovery value.'
+- 'IEC 62443-3-3 SR 6.2: monitor for reconnaissance activity.'
+references:
+- https://attack.mitre.org/techniques/T0846/

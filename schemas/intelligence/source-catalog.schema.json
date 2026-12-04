@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/schemas/intelligence/source-catalog.schema.json",
+  "title": "Andromeda Source Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "reviewed_at",
+    "policy",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_id": {
+      "const": "ANDROMEDA-SOURCES"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "policy": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "publisher",
+        "name",
+        "domains",
+        "data_types",
+        "priority",
+        "access_method",
+        "canonical_url",
+        "licensing",
+        "implementation_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9_-]{1,127}$"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "access_method": {
+          "type": "string"
+        },
+        "format": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "cadence": {
+          "type": "string"
+        },
+        "sync_strategy": {
+          "type": "string"
+        },
+        "licensing": {
+          "$ref": "#/$defs/licensing"
+        },
+        "implementation_status": {
+          "enum": [
+            "phase_1",
+            "planned",
+            "research_required",
+            "blocked",
+            "implemented"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "status",
+        "license",
+        "redistribution"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "confirmed",
+            "attribution_required",
+            "per_record",
+            "review_required",
+            "metadata_only",
+            "prohibited"
+          ]
+        },
+        "license": {
+          "type": "string"
+        },
+        "obligations": {
+          "type": "string"
+        },
+        "terms_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "redistribution": {
+          "type": "string"
+        },
+        "review_note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

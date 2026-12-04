@@ -1,0 +1,22 @@
+id: VUL-LEGACY-OS-EXPOSED
+name: Legacy OS host with reachable services
+severity: medium
+kind: lifecycle
+applicability:
+  - all_asset:
+      - type: [HMI, SERVER, WORKSTATION, ENGINEERING_STATION]
+        attributes: { legacy_os: true }
+        reachable_from_zone_kind: [IT, DMZ]
+summary: >
+  A modeled host declares an unsupported operating system and is reachable
+  from other zones. Unsupported OS stacks accumulate unpatchable weaknesses,
+  so every reachable service on such a host widens the initial-access and
+  privilege-escalation surface of the twin. This is a lifecycle posture
+  finding: inventory, compensate or retire the platform.
+techniques: [T0866, T0890, T0881]
+mitigations:
+  - "IEC 62443-3-3 SR 7.4: platform lifecycle - replace or compensate legacy OS."
+  - "IEC 62443-3-3 SR 5.1: keep legacy hosts off cross-zone paths."
+references:
+  - "NIST SP 800-82 Rev.3, Section on legacy platform risk management"
+  - "MITRE ATT&CK for ICS T0866/T0890"

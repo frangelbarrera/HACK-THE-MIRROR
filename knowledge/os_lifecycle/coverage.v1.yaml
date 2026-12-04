@@ -1,0 +1,36 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-07'
+exhaustive_claim: false
+record_file: windows_iot_ltsc.v1.yaml
+coverage_statement: >-
+  First bounded lifecycle batch: only the two exact Windows IoT Enterprise LTSC
+  generations listed below have product-specific lifecycle records. This is not
+  universal Windows or OT operating-system coverage. Missing generations remain
+  UNKNOWN and must not be inferred from a family name or host label.
+covered_records:
+- record_id: MS-WINDOWS-10-IOT-ENTERPRISE-LTSC-2021
+  product: Windows 10 IoT Enterprise LTSC 2021
+  status: documented_with_date_review
+- record_id: MS-WINDOWS-11-IOT-ENTERPRISE-LTSC-2024
+  product: Windows 11 IoT Enterprise LTSC 2024
+  status: documented_with_date_review
+not_yet_represented:
+- Exact Windows Server releases and editions beyond the windows_server_2012r2_2016.v1.yaml
+  batch (2012 R2 and 2016, Standard and Datacenter editions), plus every other Windows
+  Server channel variant and edition.
+- Windows IoT Core, Windows Server IoT, and Windows Embedded releases other than the two records above.
+- Windows desktop Enterprise LTSC editions that are not the exact IoT Enterprise LTSC products above.
+- Ubuntu LTS releases beyond the four records in ubuntu_lts_coverage.v1.yaml, including
+  package-specific Ubuntu Pro ESM or Legacy coverage.
+- Debian stable/oldstable releases beyond the debian_stable_oldstable.v1.yaml batch
+  (13 trixie stable and 12 bookworm oldstable), plus Debian LTS and third-party ELTS
+  coverage beyond the table values quoted in that batch.
+- macOS generations beyond the macos.v1.yaml batch (macOS 15 Sequoia, 14 Sonoma,
+  13 Ventura, and 12 Monterey), plus Apple security-release timelines for older
+  generations.
+- Linux distributions other than Ubuntu/Debian, vendor RTOS/embedded operating systems, hypervisors, and engineering-platform host qualification.
+- Debian Stable/oldstable and Debian LTS lifecycle records, including exact release,
+  architecture and package-scope boundaries.
+- FreeRTOS LTS library/component records and any vendor-specific embedded qualification.
+- Siemens SIMATIC Industrial OS release records and exact SIMATIC IPC package/model
+  qualification; the existing platform entry remains descriptive only.

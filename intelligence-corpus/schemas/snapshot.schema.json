@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/snapshot.schema.json",
+  "title": "Centaurus Dataset Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "dataset_id",
+    "source_id",
+    "acquired_at",
+    "sha256",
+    "size_bytes",
+    "artifact_ref",
+    "format",
+    "verification_state",
+    "license_disposition"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^SS-[A-Z0-9][A-Z0-9._-]{1,120}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Z0-9._-]{1,100}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{1,80}$"
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "publisher_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publisher_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifact_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_by": {
+      "type": "string"
+    },
+    "verification_state": {
+      "enum": [
+        "hash_verified",
+        "metadata_only",
+        "unverified",
+        "quarantined"
+      ]
+    },
+    "license_disposition": {
+      "enum": [
+        "approved",
+        "attribution_required",
+        "restricted",
+        "review_required",
+        "prohibited",
+        "unknown"
+      ]
+    },
+    "completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "sample",
+        "unknown"
+      ]
+    },
+    "record_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "measurement_method": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

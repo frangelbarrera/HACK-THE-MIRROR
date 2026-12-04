@@ -1,0 +1,1 @@
+{"event": "alert", "protocol": "modbus-tcp", "source": "192.168.10.20", "destination": "10.20.0.50", "alert_signature": "ET ICS Modbus single write to coil/in-register ranges observed (variant B)", "ts": "2026-01-15T10:10:00Z"}

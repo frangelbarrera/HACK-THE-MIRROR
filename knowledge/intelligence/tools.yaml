@@ -1,0 +1,135 @@
+schema_version: 1
+reviewed_at: "2026-10-29"
+execution_contract:
+  command_strings_are_reference_data: true
+  automatically_executed_by_current_runtime: false
+  never_interpolate_untrusted_model_text: true
+  future_active_profile_requirements:
+    - "simulation=true in the lab manifest"
+    - "one explicit allowlisted target"
+    - "externally isolated container or VM network"
+    - "operator opt-in, timeout, resource budget, evidence logging and kill switch"
+  prohibited:
+    - "production plant or unknown target"
+    - "arbitrary shell or model-generated scripts"
+    - "credential guessing, destructive actions or controller writes"
+tools:
+  - id: WIRESHARK-TSHARK
+    name: Wireshark / TShark
+    purpose: "Offline packet inspection and industrial-protocol dissection."
+    official_docs: https://www.wireshark.org/docs/man-pages/tshark.html
+    installation:
+      debian_ubuntu: "sudo apt-get update && sudo apt-get install -y tshark"
+      macos_homebrew: "brew install --cask wireshark"
+    profiles:
+      - id: offline_capture_summary
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "tshark -r {PCAP_FILE} -T fields -e frame.time -e ip.src -e ip.dst -e _ws.col.Protocol"
+        prerequisites: [local_capture_file, evidence_directory]
+        effect: "Reads an existing capture; does not send packets."
+        evidence: "Decoded summary; preserve source capture and SHA-256 hash."
+  - id: TCPDUMP
+    name: tcpdump
+    purpose: "Read and capture approved lab network traffic."
+    official_docs: https://www.tcpdump.org/manpages/tcpdump.1.html
+    installation:
+      debian_ubuntu: "sudo apt-get update && sudo apt-get install -y tcpdump"
+    profiles:
+      - id: analyze_existing_capture
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "tcpdump -nn -r {PCAP_FILE}"
+        prerequisites: [local_capture_file, evidence_directory]
+        effect: "Reads an existing capture; does not send packets."
+        evidence: "Decoded packet output and hash of the original capture."
+  - id: ZEEK
+    name: Zeek
+    purpose: "Network metadata and protocol logs from existing PCAP files."
+    official_docs: https://docs.zeek.org/en/current/
+    installation:
+      guidance: "Use the official current installation guide for the host OS."
+      url: https://docs.zeek.org/en/current/install.html
+    profiles:
+      - id: offline_pcap_analysis
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "zeek -r {PCAP_FILE}"
+        prerequisites: [local_capture_file, evidence_directory]
+        effect: "Analyzes an existing capture; does not actively probe a device."
+        evidence: "Generated Zeek logs with original PCAP retained."
+  - id: SURICATA
+    name: Suricata
+    purpose: "Offline PCAP inspection and rule-based network event analysis; offline results are not proof of live prevention."
+    official_docs: https://docs.suricata.io/en/latest/
+    installation:
+      guidance: "Use the official package or build instructions for the selected host OS."
+      url: https://docs.suricata.io/en/latest/install.html
+    profiles:
+      - id: offline_pcap_analysis
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "suricata -r {PCAP_FILE} -l {OUTPUT_DIR}"
+        prerequisites: [local_capture_file, pinned_rule_set, evidence_directory]
+        effect: "Analyzes an existing packet capture; does not transmit traffic."
+        evidence: "Retain the original PCAP, SHA-256, Suricata version, rule-set revision and generated logs."
+  - id: SIGMA
+    name: Sigma
+    purpose: "Portable detection-rule format for offline review and backend query conversion."
+    official_docs: https://sigmahq.io/docs/
+    installation:
+      guidance: "Use the official Sigma CLI documentation and pin the installed release."
+      url: https://sigmahq.io/docs/digging-deeper/the-sigma-cli.html
+    profiles:
+      - id: offline_rule_conversion
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "sigma convert -t {BACKEND} {RULE_FILE}"
+        prerequisites: [local_rule_file, pinned_backend, evidence_directory]
+        effect: "Converts a local rule into a backend query; it does not deploy or execute the query."
+        evidence: "Retain source rule hash, CLI version, backend version and converted query."
+  - id: YARA
+    name: YARA
+    purpose: "Offline file and artifact classification using reviewed rules."
+    official_docs: https://yara.readthedocs.io/en/stable/
+    installation:
+      guidance: "Use the official YARA installation documentation for the selected host OS."
+      url: https://yara.readthedocs.io/en/stable/gettingstarted.html
+    profiles:
+      - id: offline_artifact_scan
+        mode: offline_analysis
+        default_enabled: true
+        command_template: "yara -r {RULE_FILE} {LOCAL_ARTIFACT_DIRECTORY}"
+        prerequisites: [local_artifact_directory, reviewed_rule_file, evidence_directory]
+        effect: "Reads local files only; it does not execute matched artifacts."
+        evidence: "Retain rule hash, artifact hashes, YARA version and match output."
+  - id: NMAP
+    name: Nmap
+    purpose: "Host and service inventory; not proof of vulnerability."
+    official_docs: https://nmap.org/book/man.html
+    installation:
+      debian_ubuntu: "sudo apt-get update && sudo apt-get install -y nmap"
+      macos_homebrew: "brew install nmap"
+    profiles:
+      - id: future_single_lab_host_inventory
+        mode: active_lab_only
+        default_enabled: false
+        command_template: null
+        prerequisites: [simulation_true, exact_single_host_allowlist, isolated_lab_network, operator_opt_in, reviewed_typed_handler]
+        effect: "Active discovery sends network traffic and may trigger alarms or disturb fragile equipment."
+        evidence: "Save tool version, exact target, start/end time, arguments and output under the evidence directory."
+        limitations: ["The current runtime does not execute this profile.", "Do not use generic vulnerability scripts against OT devices.", "Never scan production networks, physical PLCs, RTUs or safety controllers."]
+  - id: GREENBONE-OPENVAS
+    name: Greenbone Community Edition / OpenVAS
+    purpose: "Vulnerability management for supported IT hosts and approved lab gateways."
+    official_docs: https://greenbone.github.io/docs/
+    installation:
+      guidance: "Follow the official Greenbone documentation for the selected platform."
+    profiles:
+      - id: future_it_gateway_assessment
+        mode: active_scanner_restricted
+        default_enabled: false
+        command_template: null
+        prerequisites: [written_scope, isolated_test_network, explicit_operator_opt_in, product_specific_safety_review, reviewed_typed_handler]
+        effect: "Vulnerability scanning may be disruptive; exclude control equipment unless the vendor-approved test plan explicitly allows it."
+        evidence: "Retain scanner version/configuration, target list, timing and report."

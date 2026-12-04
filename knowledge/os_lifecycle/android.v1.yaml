@@ -1,0 +1,102 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-29'
+records:
+- id: GOOGLE-ANDROID-16
+  product:
+    vendor: Google
+    name: Android
+    version: '16'
+    edition: Mobile
+    channel: stable release
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: unknown
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2025-06-10'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Android Developers Blog post "Android 16 is here" (page publication
+      date 10 June 2025) states "Today we're releasing Android 16
+      and making it available on most supported Pixel devices"; the recorded
+      start boundary is the announcement's publication date.
+    - The same post describes a two-release annual cadence for the platform
+      (a major API release and a further release) and states the source code
+      was published to AOSP; neither statement names an end-of-support date.
+    - The AOSP security-updates documentation states "These updates may come
+      from the OEM who produced the device or the carrier who provides service
+      to the device" and "A bug in the framework or kernel requires an
+      over-the-air (OTA) firmware update that each OEM needs to push"; patch
+      delivery to any device is an OEM/carrier action and no device-independent
+      support window is published for the platform version.
+    - The Android Security Bulletins overview states the bulletins "are
+      published on the first Monday of each month unless that Monday falls on
+      a holiday"; the newest security patch levels listed at retrieval were
+      2026-11-01 and 2026-11-05. Bulletin publication is a platform-level
+      process and does not establish a support window for this platform
+      version on any device.
+    - Google does not publish a device-independent lifecycle policy for
+      Android platform versions; the lifecycle_policy value "unknown" records
+      that no checked source names a vendor policy classification for this
+      product identity.
+  extended_support:
+    status: unknown
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - No checked source documents an extended-support program for the Android
+      platform version itself; per-device or per-OEM patch commitments are
+      device-specific and are not established here, so the extended-support
+      status remains unknown.
+    - The list of backport-supported versions changes with each new Android
+      release per the AOSP security documentation; this is release-dependent
+      information and is not normalized into a boundary.
+  source_evidence:
+  - publisher: Google
+    url: https://android-developers.googleblog.com/2025/06/android-16-is-here.html
+    role: release_announcement_with_publication_date_and_pixel_availability_statement
+    source_revision_date: '2025-06-10'
+    retrieved_at: '2026-11-29'
+  - publisher: Google
+    url: https://source.android.com/docs/security/overview/updates-resources
+    role: oem_carrier_update_delivery_model_and_no_fixed_platform_eol_statement
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-29'
+  - publisher: Google
+    url: https://source.android.com/docs/security/bulletin/asb-overview
+    role: monthly_bulletin_cadence_and_newest_security_patch_levels
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact platform identity "Android 16, stable
+    release" only; they do not establish that any device runs this version or
+    receives any update.
+  - The general-availability boundary is the blog announcement date; the
+    developer documentation page for Android 16 does not itself state a
+    release date, and the announcement's "most supported Pixel devices"
+    rollout phrasing means device availability is staggered.
+  - No end-of-support boundary is recorded because Google publishes no fixed
+    platform-version EOL; this is UNKNOWN by design, not by omission. Do not
+    infer a support duration from bulletin cadence or observed patch levels.
+  - The general-availability date of Android 15 was not verified from a Google
+    primary source in this pass (search results were secondary only), so no
+    Android 15 record exists in this batch.
+  - The Android 16 developer documentation page was fetched and confirms no GA
+    date on the page itself; the GA boundary is attributed solely to the blog
+    announcement.
+  - Patch-level strings such as 2026-11-01 are bulletin artifact identifiers,
+    not per-device support commitments.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and
+    this repository's tested platform support are not established by these
+    lifecycle sources.

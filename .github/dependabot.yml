@@ -1,0 +1,43 @@
+# Automated dependency and action updates (policy: docs/supply-chain-security.md).
+#
+# pip: the version ranges in pyproject.toml are the source of truth for
+# consumers; requirements-ci.txt pins the CI-verified transitive closure and
+# Dependabot keeps both fresh. `increase-if-necessary` is combined with
+# explicit `ignore` rules for deliberate caps (e.g. `mcp<2`), because
+# Dependabot did propose an out-of-range major bump on the first cycle.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    versioning-strategy: increase-if-necessary
+    open-pull-requests-limit: 5
+    ignore:
+      # The mcp major cap is a deliberate compatibility decision (MCP 2.x
+      # renamed its public API). Dependabot proposed widening it on the first
+      # cycle (2.3.0, closed unmerged); this rule keeps the cap out of reach.
+      - dependency-name: "mcp"
+        versions: [">=2"]
+    groups:
+      python-minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      codeql-actions:
+        patterns:
+          - "github/codeql-action/*"
+  # The Modbus demo lab base image is digest-pinned; this entry keeps the
+  # digest fresh (bumps arrive as reviewable PRs) and covers docker-compose.
+  - package-ecosystem: docker
+    directory: "/lab/modbus-demo"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

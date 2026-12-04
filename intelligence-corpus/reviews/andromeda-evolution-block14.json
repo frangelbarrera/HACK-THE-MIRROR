@@ -1,0 +1,40 @@
+{
+  "schema_version": "centaurus.intake-review/1",
+  "source_checkpoint": {
+    "branch": "andromeda-evolution",
+    "commit": "4af81b2932eae107ad152b5b497bf7c527165807",
+    "checkpoint_id": "EVOLUTION-20261118-BLOCK14"
+  },
+  "status": "raw_captured_pending_normalization",
+  "runtime_activation": false,
+  "findings": [
+    {
+      "finding_id": "VXWORKS-5-5-EXTENDED-SUPPORT-STATUS",
+      "severity": "review_required",
+      "source_artifact": "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/vxworks.v1.yaml",
+      "record_id": "WINDRIVER-VXWORKS-5-5",
+      "field_path": "extended_support.status",
+      "native_value": "not_offered",
+      "conflicting_context": "The same record says post-EOL special support options were available after 2018-07-01, while noting that their terms and duration are not established.",
+      "handling": "Preserve the upstream value unchanged. Do not normalize it as a confirmed absence of extended support; canonical interpretation remains UNKNOWN/REVIEW_REQUIRED until primary terms establish the offer scope."
+    },
+    {
+      "finding_id": "BLOCK14-CLAIM-SCOPE",
+      "severity": "informational_review",
+      "source_artifact": "centaurus/raw/andromeda-evolution/research/andromeda-evolution/evidence_ledger.jsonl",
+      "record_id": "CL-VXWORKS-LIFECYCLE-BATCH",
+      "field_path": "claim_text",
+      "issue": "The narrative combines lifecycle measurements with contextual claims about VxWorks prevalence and deployment sectors. The lifecycle artifacts do not independently establish those contextual statements.",
+      "handling": "Keep the normalized lifecycle claim limited to the two release records and their cited maintenance facts. Retain broader context separately pending independent evidence."
+    },
+    {
+      "finding_id": "BLOCK14-ONE_OFF-SCRIPT",
+      "severity": "code_review_required",
+      "source_artifact": "centaurus/raw/andromeda-evolution/scripts/block14_claims.py",
+      "field_path": "EV",
+      "observed_value": "repository-root/research/andromeda-evolution",
+      "issue": "The integration helper uses an absolute workspace path and mutates the catalogue/evidence ledger. It is not portable as committed and should not be executed unchanged.",
+      "handling": "Archive only. Port to explicit CLI paths and add tests before any reuse."
+    }
+  ]
+}

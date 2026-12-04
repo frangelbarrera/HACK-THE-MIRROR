@@ -1,0 +1,64 @@
+id: PB-OT-MANAGEMENT-PROTOCOL
+name: IT management protocol declared on an OT or SAFETY control asset
+severity: high
+trigger:
+  - any_asset:
+      type: [PLC, RTU, SIS, HMI]
+      zone_kind: [OT, SAFETY]
+      service_protocol: [rdp, ssh, sql]
+      reachable_from_zone_kind: [IT]
+recommend:
+  techniques: [T0886]
+rationale: >-
+  Evidence basis: the modeled asset inventory declares one of the currently
+  remote-service protocols (RDP, SSH or SQL) on a PLC, RTU, SIS or HMI
+  inside an OT or SAFETY zone, with an allowed path reachable from IT in the
+  twin. This is a modeled service/topology posture, not observed traffic; the
+  trigger vocabulary is deliberately limited to the protocols represented
+  by the existing T0886 preconditions.
+  OPC-DA is deliberately excluded: the example process twin uses it as a
+  normal process-data interface, not as an IT management service. VNC,
+  Telnet, FTP, SMB and WinRM also require a coordinated, separately reviewed
+  technique-catalog update before they are included. Scope and confidence:
+  the trigger is a deterministic posture match; it does not prove a successful
+  session, authentication weakness or compromise.
+
+  Where the asset is also reachable from IT, the existing T0886 preconditions
+  permit a remote-services simulation. This playbook does not infer theft of
+  operational information or unauthenticated access from a protocol declaration;
+  those conclusions require separate, protocol-specific evidence. Potential
+  safety and availability impact: management channels reaching control or
+  safety equipment can accompany unauthorized configuration changes, so
+  exposure must be reviewed before change activity; this review is read-only
+  and does not itself affect availability.
+
+  Analyst checks (passive, per approved site procedure): compare the declared
+  service against the documented communication baseline and asset inventory;
+  identify the asset owner and which administration stations legitimately use
+  this service and how; check boundary ACL/firewall rules for the service;
+  review already-collected monitoring logs for historical sessions; confirm
+  against vendor documentation for the exact model and firmware whether the
+  service is an expected feature of that platform.
+
+  Stop conditions and escalation: keep the outcome UNKNOWN and escalate to the
+  asset owner when identity, version or baseline evidence is incomplete; stop
+  and escalate through the organizational incident process if the service is
+  absent from the approved baseline, unclaimed by any owner, or shows sessions
+  from unexpected sources. Any recommendation affecting a Safety Instrumented
+  System requires two-person or domain-owner review. This record is analyst
+  guidance only: it never authorizes login attempts, credential testing,
+  active probing of production, exploitation, PLC/SCADA writes or autonomous
+  actions; remediation runs through approved change management with asset-owner
+  approval and vendor guidance.
+
+  Recovery considerations: if the exposure is confirmed unintended, removal or
+  restriction of the service is a segmentation change under IEC 62443-3-3 SR
+  5.1/SR 5.2; re-run the passive assessment afterwards and verify the posture
+  no longer matches.
+
+  Sources: MITRE ATT&CK for ICS T0886 (https://attack.mitre.org/techniques/T0886/)
+  as cataloged in this repository; IEC 62443-3-3 SR 1.1, SR 5.1 and SR 5.2 as
+  cited by the referenced techniques in this repository; NIST SP 800-82 Rev. 3
+  (source registry entry NIST-SP800-82-R3,
+  https://csrc.nist.gov/pubs/sp/800/82/r3/final; IACS segmentation and
+  monitoring guidance).

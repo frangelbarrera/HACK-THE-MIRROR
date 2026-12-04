@@ -1,0 +1,15 @@
+id: PROTO-IEC-61850-SV
+protocol: iec-61850-sv
+name: IEC 61850 Sampled Values
+default_port: null
+authentication: >-
+  Sampled Values are time-sensitive peer-to-peer Ethernet communications used
+  in substation automation, not a TCP/UDP listener. IEC 62351-6 covers security
+  for IEC 61850 peer-to-peer profiles. Whether message authentication and
+  integrity are actually enforced must be verified against the IED profile,
+  implementation and configuration.
+posture_warnings: []
+lab_event_map: []
+references:
+  - https://webstore.iec.ch/en/publication/63742
+  - https://iec61850.dvl.iec.ch/what-is-61850/technical-principles/61850-cybersecurity/

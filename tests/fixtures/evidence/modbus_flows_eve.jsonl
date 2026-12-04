@@ -1,0 +1,4 @@
+{"timestamp":"2026-11-04T10:00:00.123456Z","event_type":"modbus","app_proto":"modbus","src_ip":"10.20.30.44","dest_ip":"10.20.30.10","dest_port":502,"modbus":{"function":6}}
+{"timestamp":"2026-11-04T10:00:01.987654Z","event_type":"alert","app_proto":"modbus","src_ip":"10.20.30.44","dest_ip":"10.20.30.10","dest_port":502,"alert":{"signature":"SURICATA Modbus write function observed","severity":2,"signature_id":2200001,"category":"protocol-command-decode"}}
+{"timestamp":"2026-11-04T10:00:02.500000Z","event_type":"flow","proto":"TCP","app_proto":"failed","src_ip":"10.20.30.200","dest_ip":"10.20.30.10","dest_port":502,"flow":{"bytes_toserver":120,"bytes_toclient":0}}
+{"timestamp":"2026-11-04T10:00:03.000000Z","event_type":"flow","proto":"TCP","app_proto":"some-private-proto","src_ip":"10.20.30.201","dest_ip":"10.20.30.51","dest_port":8888}

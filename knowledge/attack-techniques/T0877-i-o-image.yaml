@@ -1,0 +1,38 @@
+id: T0877
+name: I/O Image
+tactic: Collection
+description: >-
+  Adversary reads the controller I/O image (raw input/output values) to
+      observe live process behavior without touching operators or historians.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    service_protocol:
+    - modbus-tcp
+    - dnp3
+    - iec-104
+    - ethernet-ip
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: io_image
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- I/O image read inside the simulation model.
+impact_categories: []
+chain_role: movement
+detection:
+- Baseline read patterns per register block; alert on new readers.
+- Restrict read channels to known master identities.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate read access where supported.'
+- 'IEC 62443-3-3 SR 6.2: monitor field read activity.'
+references:
+- https://attack.mitre.org/techniques/T0877/

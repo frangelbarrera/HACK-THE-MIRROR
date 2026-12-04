@@ -1,0 +1,39 @@
+# Protocol catalog: DNP3 (IEEE 1815)
+id: PROTO-DNP3
+protocol: dnp3
+name: DNP3
+default_port: 20000
+authentication: >-
+  Optional. DNP3-SA (Secure Authentication, IEEE 1815-2012) provides
+  challenge-response authentication of masters and outstations, but it is an
+  option that must be enabled and keyed; baseline DNP3 traffic carries no
+  origin authentication, integrity or confidentiality. Unauthenticated
+  deployments accept any TCP client that speaks the protocol as a potential
+  master.
+posture_warnings:
+  - id: PW-DNP3-NOSECUREAUTH
+    condition:
+      - all_asset:
+          - service_protocol: [dnp3]
+            service_auth: [none]
+    enables: [T0848, T1692, T0835]
+    note: >-
+      DNP3 without Secure Authentication accepts rogue masters: command
+      injection, unauthorized probing and I/O-image manipulation are enabled.
+  - id: PW-DNP3-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [dnp3]
+            service_auth: [none]
+            reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0827, T0879, T0831]
+    note: >-
+      Telecontrol channel reachable across trust boundaries supports
+      manipulation-of-control chains and terminal impact.
+references:
+  - "IEEE 1815-2012 'Standard for Electric Power Systems Communications - Distributed Network Protocol (DNP3)'"
+  - "https://standards.ieee.org/standard/1815-2012.html"
+  - "https://www.dnp.org/About/Overview-of-DNP3-Protocol"
+  - "https://www.dnp.org/Portals/0/Public%20Documents/DNP3%20Secure%20Authentication%20Talking%20Points.pdf?ver=2016-02-17-113517-000"
+  - "https://www.cisa.gov/news-events/ics-advisories/icsa-13-291-01b"
+  - "https://attack.mitre.org/matrices/ics/"

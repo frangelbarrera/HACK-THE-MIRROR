@@ -1,0 +1,44 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-29'
+exhaustive_claim: false
+record_file: windows_desktop.v1.yaml
+coverage_statement: >-
+  Fifth bounded lifecycle batch: only the three Windows desktop records listed
+  below have product-specific lifecycle records in this repository, all scoped
+  to edition "Pro" of the General Availability channel. Windows desktop
+  coverage is otherwise handled by separate batches (windows_iot_ltsc.v1.yaml
+  for IoT Enterprise LTSC editions; windows_server_2012r2_2016.v1.yaml for
+  Windows Server 2012 R2 / 2016). Microsoft publishes per-version end dates in
+  two page families (release-information and Lifecycle product pages) whose
+  dates can disagree by one day (Pacific Time display versus prose dates);
+  every disagreement observed here is preserved as a conflict with
+  NEEDS_REVIEW boundaries. This is not universal Windows desktop coverage.
+  Missing versions, editions (Home, Enterprise, Education, SE, Pro for
+  Workstations), point releases, and ESU enrollment states must not be
+  inferred from the "Windows desktop" family name or a host label.
+covered_records:
+- record_id: MS-WINDOWS-11-25H2-PRO
+  product: Windows 11 version 25H2 (Pro)
+  status: documented_with_date_review
+- record_id: MS-WINDOWS-11-24H2-PRO
+  product: Windows 11 version 24H2 (Pro)
+  status: documented_with_date_review
+- record_id: MS-WINDOWS-10-22H2-PRO
+  product: Windows 10 version 22H2 (Pro)
+  status: documented_with_date_review
+not_yet_represented:
+- Windows 11 versions beyond the three records in this batch and the IoT LTSC
+  batch, including 26H2 (GA 2026-09-29) and 26H1, whose end dates appear on
+  the fetched release-information page but were not curated into records.
+- Windows 11 editions other than Pro and IoT Enterprise LTSC, namely Home,
+  Pro Education, Pro for Workstations, SE, Enterprise, Education, Enterprise
+  multi-session, and Windows 11 Enterprise LTSC 2024.
+- Windows 10 editions other than Pro (Home, Pro Education, Pro for
+  Workstations, Enterprise, Education, IoT Enterprise) and the Windows 10
+  Enterprise LTSB/LTSC editions whose lifecycle continues past 2025-10-14.
+- The Windows 10 ESU program end dates (consumer and organization programs)
+  and any per-device ESU enrollment state.
+- Windows Server releases beyond the windows_server_2012r2_2016.v1.yaml batch
+  (2012 R2 and 2016), including 2019, 2022, and 2025.
+- Ubuntu, Debian, macOS, iOS, Android, and embedded/RTOS platform lifecycles,
+  which are covered by their own batches or remain unrepresented.

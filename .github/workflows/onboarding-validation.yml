@@ -1,0 +1,230 @@
+name: Clean Ubuntu onboarding and lab validation
+
+on:
+  push:
+    branches: [main, "fix/followup-hardening-review"]
+  pull_request:
+  workflow_dispatch:
+
+# Superseded runs are cancelled instead of consuming runner minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  onboarding:
+    name: Onboarding (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Clean consumer install (documented command)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,mcp]"
+      - name: First-run safety and catalog checks
+        run: |
+          hack-the-mirror safety-check
+          hack-the-mirror labs list
+          for twin in twin/labs/*.yaml; do
+            echo "Validating ${twin}"
+            hack-the-mirror twin validate "${twin}"
+          done
+          hack-the-mirror knowledge
+      - name: Run documented water-treatment assessment
+        run: |
+          hack-the-mirror assess twin/labs/water_treatment_lab.yaml --report-dir out/water-treatment
+          test -s out/water-treatment/report.md
+          test -s out/water-treatment/report.json
+      - name: Generate and verify offline baseline report and manifest
+        run: |
+          mkdir -p out/baseline
+          python -m scripts.run_read_only_assessment --twin twin/labs/minimal_lab.yaml --output out/baseline/assessment-report.json --manifest-output out/baseline/assessment-manifest.json
+          hack-the-mirror-verify-assessment out/baseline/assessment-report.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/report-verification.json
+          hack-the-mirror-verify-assessment out/baseline/assessment-manifest.json --twin twin/labs/minimal_lab.yaml | tee out/baseline/manifest-verification.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("out/baseline/report-verification.json").read_text())
+          manifest = json.loads(Path("out/baseline/manifest-verification.json").read_text())
+          assert report["status"] == "PASS"
+          assert report["report_integrity"] == "PASS"
+          assert report["verified_input_count"] == 1
+          assert manifest["status"] == "PASS"
+          assert manifest["verified_input_count"] == 1
+          PY
+      - name: Run documented read-only scenario
+        run: |
+          hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
+          hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/minimal_lab.yaml --report-dir out/scenario
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("out/scenario/scenario-report.json").read_text())
+          assert report["status"] == "completed"
+          assert report["terminal_reached"] is True
+          assert report["recovery_succeeded"] is True
+          assert report["audit"]["verified"] is True
+          assert report["evidence_store"]["verified"] is True
+          for name in ("audit-log.jsonl", "scenario-evidence.jsonl"):
+              assert (Path("out/scenario") / name).stat().st_size > 0
+          PY
+      - name: Run synthetic detection benchmark
+        run: |
+          mkdir -p out
+          python benchmarks/run.py | tee out/detection-benchmark.txt
+      - name: Run documented code-quality checks
+        run: |
+          python -m scripts.review_knowledge --format text
+          python -m scripts.ruff_ratchet_gate \
+            --baseline quality/ruff-legacy-baseline.txt \
+            -- ruff check --output-format=concise .
+          pytest -q
+      - name: Inventory and hash generated outputs
+        run: |
+          test -s out/water-treatment/report.md
+          test -s out/water-treatment/report.json
+          test -s out/baseline/assessment-report.json
+          test -s out/baseline/assessment-manifest.json
+          test -s out/scenario/scenario-report.json
+          find out -type f -print | sort
+          find out -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > out/SHA256SUMS
+          cat out/SHA256SUMS
+      - name: Upload synthetic onboarding outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: onboarding-python-${{ matrix.python-version }}-${{ github.sha }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 14
+
+  modbus-docker:
+    name: Isolated Modbus Docker lab
+    needs: onboarding
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Clean install and Docker tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          docker compose version
+      - name: Assert no published ports and internal Docker network
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+
+          config = json.loads(subprocess.check_output(
+              ["docker", "compose", "--profile", "test", "-f", "lab/docker-compose.yml", "config", "--format", "json"],
+              text=True,
+          ))
+          service = config["services"]["modbus-slave"]
+          assert service.get("ports", []) == [], service.get("ports")
+          client = config["services"]["modbus-client"]
+          assert client.get("ports", []) == [], client.get("ports")
+          network_name = next(iter(service["networks"]))
+          assert config["networks"][network_name]["internal"] is True
+          assert network_name in client["networks"]
+          print("Confirmed no published host ports and both containers on the internal Docker network.")
+          PY
+      - name: Start disposable Modbus demo service
+        run: |
+          docker compose -f lab/docker-compose.yml up --build -d modbus-slave
+          for attempt in $(seq 1 30); do
+            health="$(docker inspect --format '{{.State.Health.Status}}' htm-modbus-slave)"
+            [ "$health" = "healthy" ] && break
+            docker compose -f lab/docker-compose.yml ps --all
+            docker compose -f lab/docker-compose.yml logs --no-color modbus-slave
+            sleep 1
+          done
+          test "$health" = "healthy"
+          docker compose -f lab/docker-compose.yml ps --all
+      - name: Exercise only the demo registers from inside the isolated network (FC3, FC6 and FC16)
+        run: |
+          docker compose -f lab/docker-compose.yml --profile test run --rm modbus-client
+      - name: Export and validate Modbus ground-truth JSONL
+        run: |
+          mkdir -p out
+          docker compose -f lab/docker-compose.yml logs --no-log-prefix modbus-slave > lab/lab-log.jsonl
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          records = [
+              json.loads(line)
+              for line in Path("lab/lab-log.jsonl").read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          ]
+          assert any(item.get("event") == "listening" for item in records)
+          requests = [item for item in records if item.get("event") == "request"]
+          codes = {item.get("function_code") for item in requests}
+          assert {3, 6, 16} <= codes, codes
+          assert sum(item.get("is_write") is True for item in requests) >= 2
+          print(f"Validated {len(records)} JSONL events and Modbus function codes {sorted(codes)}.")
+          PY
+      - name: Run the documented offline lab checker and scenario
+        run: |
+          hack-the-mirror lab-check lab/lab-log.jsonl --twin twin/labs/modbus_docker_lab.yaml --markdown out/modbus-lab-check.md
+          hack-the-mirror scenario validate knowledge/scenarios/modbus-observation.yaml
+          hack-the-mirror scenario run knowledge/scenarios/modbus-observation.yaml --twin twin/labs/modbus_docker_lab.yaml --telemetry-jsonl lab/lab-log.jsonl --report-dir out/modbus-scenario
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("out/modbus-scenario/scenario-report.json").read_text())
+          facts = report["final_facts"]
+          assert report["status"] == "completed"
+          assert report["recovery_succeeded"] is True
+          assert report["audit"]["verified"] is True
+          assert report["evidence_store"]["verified"] is True
+          assert facts["attributed_request_events"] >= 4, facts
+          assert facts["unattributed_request_events"] == 0, facts
+          assert facts["lab_request_events"] >= 4, facts
+          assert facts["lab_write_events"] >= 2, facts
+          assert {3, 6, 16} <= set(facts["lab_function_codes"]), facts
+          assert Path("out/modbus-lab-check.md").stat().st_size > 0
+          PY
+      - name: Hash Docker lab outputs
+        if: always()
+        run: |
+          mkdir -p out
+          {
+            test ! -f lab/lab-log.jsonl || sha256sum lab/lab-log.jsonl
+            find out -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum
+          } > out/SHA256SUMS
+          cat out/SHA256SUMS
+      - name: Stop and remove disposable Modbus service
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v
+      - name: Upload synthetic Modbus lab outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: modbus-docker-lab-${{ github.sha }}
+          path: |
+            out/
+            lab/lab-log.jsonl
+          if-no-files-found: warn
+          retention-days: 14

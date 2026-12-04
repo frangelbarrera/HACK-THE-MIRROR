@@ -1,0 +1,38 @@
+# Protocol catalog: EtherNet/IP (ODVA, CIP over TCP)
+id: PROTO-ETHERNET-IP
+protocol: ethernet-ip
+name: EtherNet/IP (CIP)
+default_port: 44818
+authentication: >-
+  None at the CIP level in baseline deployments. CIP over TCP (port 44818)
+  and UDP (port 2222) carry requests without origin authentication; CIP
+  Security (volume 8 of the CIP specification) adds authenticated, encrypted
+  sessions but must be explicitly enabled on devices that support it. Legacy
+  controllers accept unauthenticated session establishment, tag reads and
+  writes.
+posture_warnings:
+  - id: PW-EIP-NOAUTH
+    condition:
+      - all_asset:
+          - service_protocol: [ethernet-ip]
+            service_auth: [none]
+    enables: [T0835, T1692, T0868]
+    note: >-
+      Unauthenticated CIP sessions expose tag writes (I/O-image
+      manipulation), unauthorized probing and mode discovery.
+  - id: PW-EIP-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [ethernet-ip]
+            service_auth: [none]
+            reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0827, T0836, T0882]
+    note: >-
+      CIP channels reachable across trust boundaries enable parameter
+      manipulation, bulk data extraction and loss-of-control chains.
+references:
+  - "ODVA, 'The CIP Networks Library' (Volume 1/8: CIP and CIP Security)"
+  - "https://www.odva.org/technology-standards/key-technologies/ethernet-ip/"
+  - "https://www.odva.org/technology-standards/distinct-cip-services/cip-security/"
+  - "https://www.odva.org/publication_download/securing-ethernet-ip-networks/"
+  - "https://attack.mitre.org/matrices/ics/"

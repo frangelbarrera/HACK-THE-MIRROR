@@ -1,0 +1,224 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-08'
+records:
+- id: DEBIAN-13-TRIXIE-STABLE
+  product:
+    vendor: Debian
+    name: Debian 13 (Trixie)
+    version: '13'
+    edition: Distribution
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-08'
+  standard_support:
+    start_date: '2025-08-09'
+    end_date: '2028-08-09'
+    reported_end_dates: []
+    conditions:
+    - The releases page table row for version 13 lists Code Name "Trixie", Release Date
+      "2025-08-09", "End of Life (EOL)" "2028-08-09", "End of LTS" "2030-06-30", "End of
+      ELTS" "2035-06-30", and Status "Current stable release".
+    - The page states "The current stable distribution of Debian is version 13,
+      codenamed trixie. It was initially released as version 13.0 on August 9th, 2025
+      and its latest update, version 13.7, was released on September 12th, 2026." The
+      recorded start boundary is the page's published initial release date; the page
+      publishes no separate support-window start date. The prose names point releases
+      "13.0" and "13.7" while the table names the release "13"; the version field
+      records the table's release identity and the point-release statements are
+      preserved here without normalization.
+    - The checked page provides no definition of the "End of Life (EOL)", "End of LTS",
+      or "End of ELTS" columns. The EOL column value is recorded verbatim as the
+      standard-support end boundary; no wider meaning of the column is asserted from
+      this page. The page's own tier-semantics anchors are its status texts for older
+      rows, quoted in the extended-support conditions below.
+    - The page names no vendor lifecycle policy for Debian releases. The fixed_lifecycle
+      value here describes only the published, dated windows of this release, not a
+      vendor policy classification.
+    - 'The page states "Debian always has at least three releases in active
+      maintenance: stable, testing and unstable." The channel value records this
+      release''s current suite role from the Status column only.'
+    - The page footer shows a Last Modified stamp of "Wed, Jun 17 23:24:14 UTC 2026"
+      and a Last Built stamp of "Mon, Nov 2 23:41:30 UTC 2026"; the recorded
+      source_revision_date is the Last Modified date.
+    - The product-specific Debian Trixie release page independently states that the
+      first three years of full support run until 2028-08-09 and LTS continues until
+      2030-06-30. It also confirms the initial release date of 2025-08-09.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: '2030-06-30'
+    reported_end_dates: []
+    conditions:
+    - The table's "End of LTS" column lists "2030-06-30" for this release. The page
+      publishes no LTS start date, so the extended-support start boundary remains
+      UNKNOWN; the shared derivation keeps the release at its standard-support stage
+      until the published standard end boundary has passed, and does not infer that any
+      later tier has begun.
+    - The table's "End of ELTS" column lists "2035-06-30" for this release. The page's
+      only attribution of ELTS provision appears in the status text of older archived
+      rows, described as "under third-party paid extended LTS support"; whether the same
+      third-party arrangement applies to this release is not established by the checked
+      page. The ELTS value is recorded here as a program condition and deliberately not
+      normalized into the lifecycle boundary fields.
+    - The "End of Life (EOL)", "End of LTS", and "End of ELTS" column values are kept as
+      separate dated values; no tier conflation, entitlement, or subscription state is
+      asserted for any host.
+  source_evidence:
+  - publisher: Debian
+    url: https://www.debian.org/releases/
+    role: release_table_with_eol_lts_elts_columns_suite_status_labels_and_release_dates
+    source_revision_date: '2026-06-17'
+    retrieved_at: '2026-11-08'
+  - publisher: Debian
+    url: https://www.debian.org/releases/trixie/
+    role: product_specific_release_page_confirming_release_and_support_windows
+    source_revision_date: '2026-03-08'
+    retrieved_at: '2026-11-08'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Debian release only; they do not prove that any
+    host runs this release, or that such a host is exposed, vulnerable, or exploited.
+  - The checked page names no sub-editions of the release and does not use the string
+    "Debian GNU/Linux"; the edition value records the whole-distribution scope of the
+    page's own "distribution" wording, and no per-edition or per-package decomposition
+    is asserted.
+  - The channel value records the page's Status label at retrieval ("Current stable
+    release"); suite roles change when a new stable release publishes and must not be
+    read as a permanent product property.
+  - Debian ports architectures, installer images, cloud images, live images, and
+    per-image support windows are not established by the checked page.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these sources.
+
+- id: DEBIAN-12-BOOKWORM-OLDSTABLE
+  product:
+    vendor: Debian
+    name: Debian 12 (Bookworm)
+    version: '12'
+    edition: Distribution
+    channel: oldstable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-08'
+  standard_support:
+    start_date: '2023-06-10'
+    end_date: '2026-07-11'
+    reported_end_dates: []
+    conditions:
+    - The releases page table row for version 12 lists Code Name "Bookworm", Release
+      Date "2023-06-10", "End of Life (EOL)" "2026-07-11", "End of LTS" "2028-06-30",
+      "End of ELTS" "2033-06-30", and Status "Current oldstable release".
+    - The recorded start boundary is the page's published release date; the page
+      publishes no separate support-window start date and, unlike the stable release,
+      the checked page carries no prose sentence with point-release history for this
+      release, so no point-release facts are recorded.
+    - The review date "2026-11-08" is after this row's "End of Life (EOL)" column value
+      "2026-07-11", while the same row's Status column still reads "Current oldstable
+      release" and does not carry the "under LTS support" phrase that the page's
+      bullseye row carries. Both page statements are preserved verbatim; they are not
+      reconciled, and the recorded lifecycle status follows the shared deterministic
+      derivation rather than either page phrase alone.
+    - The checked page provides no definition of the "End of Life (EOL)", "End of LTS",
+      or "End of ELTS" columns; the EOL column value is recorded verbatim as the
+      standard-support end boundary and no wider meaning of the column is asserted from
+      this page.
+    - The page names no vendor lifecycle policy for Debian releases. The fixed_lifecycle
+      value here describes only the published, dated windows of this release, not a
+      vendor policy classification.
+    - The page footer shows a Last Modified stamp of "Wed, Jun 17 23:24:14 UTC 2026"
+      and a Last Built stamp of "Mon, Nov 2 23:41:30 UTC 2026"; the recorded
+      source_revision_date is the Last Modified date.
+    - The product-specific Bookworm release page states that the first three years of
+      full Debian support run until 2026-07-11 and that two years of LTS continue until
+      2028-06-30. It does not give a separate calendar start date for the LTS tier.
+    - Debian's dated 2026-07-12 announcement says regular support had ended on 12 July
+      2026 and that the Debian LTS Team was taking over security support. This confirms
+      LTS was active by the 2026-11-08 review date.
+  extended_support:
+    status: available
+    start_date: NEEDS_REVIEW
+    end_date: '2028-06-30'
+    reported_end_dates: []
+    reported_start_dates:
+    - date: '2026-06-11'
+      statement: Debian LTS/Bookworm timeframe lists the Bookworm LTS period as beginning on June 11th, 2026.
+      source_url: https://wiki.debian.org/LTS/Bookworm
+    - date: '2026-07-12'
+      statement: Debian's July 12th, 2026 announcement says regular support ended and the LTS Team took over security support on that date.
+      source_url: https://www.debian.org/News/2026/20260712
+    conditions:
+    - The product-specific page confirms the LTS end boundary of "2028-06-30".
+      The dated Debian announcement establishes that the LTS Team had taken over security
+      support by 2026-07-12, so the LTS status is "available" rather than "scheduled".
+    - The exact start boundary remains NEEDS_REVIEW because the Debian LTS/Bookworm wiki
+      lists 2026-06-11 while Debian's dated handover announcement identifies 2026-07-12.
+      Both candidate dates and their exact source URLs are preserved in
+      reported_start_dates; this record does not silently select one.
+    - The derived lifecycle stage remains needs_review because the transition date is
+      disputed, despite explicit evidence that Bookworm LTS was active by review.
+    - The table's "End of ELTS" column lists "2033-06-30" for this release. The page's
+      only attribution of ELTS provision appears in the status text of older archived
+      rows, described as "under third-party paid extended LTS support"; whether the same
+      third-party arrangement applies to this release is not established by the checked
+      page. The ELTS value is recorded here as a program condition and deliberately not
+      normalized into the lifecycle boundary fields.
+    - The "End of Life (EOL)", "End of LTS", and "End of ELTS" column values are kept as
+      separate dated values; no tier conflation, entitlement, or subscription state is
+      asserted for any host.
+  source_evidence:
+  - publisher: Debian
+    url: https://www.debian.org/releases/
+    role: release_table_with_eol_lts_elts_columns_suite_status_labels_and_release_dates
+    source_revision_date: '2026-06-17'
+    retrieved_at: '2026-11-08'
+  - publisher: Debian
+    url: https://www.debian.org/releases/bookworm/
+    role: product_specific_release_page_confirming_regular_support_and_lts_end
+    source_revision_date: '2026-07-12'
+    retrieved_at: '2026-11-08'
+  - publisher: Debian
+    url: https://www.debian.org/News/2026/20260712
+    role: dated_announcement_confirming_lts_security_support_handover
+    source_revision_date: '2026-10-08'
+    retrieved_at: '2026-11-08'
+  - publisher: Debian
+    url: https://wiki.debian.org/LTS/Bookworm
+    role: lts_schedule_publishing_a_conflicting_bookworm_start_date
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-08'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Debian release only; they do not prove that any
+    host runs this release, or that such a host is exposed, vulnerable, or exploited.
+  - The checked page names no sub-editions of the release and does not use the string
+    "Debian GNU/Linux"; the edition value records the whole-distribution scope of the
+    page's own "distribution" wording, and no per-edition or per-package decomposition
+    is asserted.
+  - The channel value records the page's Status label at retrieval ("Current oldstable
+    release"); suite roles change when a new stable release publishes and must not be
+    read as a permanent product property.
+  - Debian LTS is active for Bookworm by the dated handover announcement, but the
+    derived lifecycle stage remains needs_review because the two sources disagree on
+    the exact LTS start date. No vendor or third-party entitlement is asserted for any
+    individual host.
+  - Debian ports architectures, installer images, cloud images, live images, and
+    per-image support windows are not established by the checked page.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these sources.

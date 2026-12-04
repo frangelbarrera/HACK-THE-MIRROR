@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "bad-technique",
+      "signature": "ET ICS Modbus single write coil/in register observed",
+      "protocol": "modbus-tcp",
+      "technique_id": "ATTACK-T0835"
+    }
+  ]
+}

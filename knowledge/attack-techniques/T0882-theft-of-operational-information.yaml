@@ -1,0 +1,36 @@
+id: T0882
+name: Theft of Operational Information
+tactic: Impact
+description: >-
+  Adversary extracts operational information (process values, recipes,
+      production data) from the OT environment. The information itself is the
+      impact: lost confidentiality of process know-how.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - HMI
+    - HISTORIAN
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: operational_information
+detection_sensors: ['protocol_logging', 'network_ids']
+simulated_effects:
+- Operational data exfiltrated from the model through open read channels.
+impact_categories: []
+chain_role: movement
+detection:
+- Baseline read volumes; alert on bulk extraction patterns.
+- Encrypt and authenticate data channels where protocol supports it.
+mitigations:
+- 'IEC 62443-3-3 SR 4.1/SR 4.2: information confidentiality.'
+- 'IEC 62443-3-3 SR 1.1: authenticate data readers.'
+references:
+- https://attack.mitre.org/techniques/T0882/

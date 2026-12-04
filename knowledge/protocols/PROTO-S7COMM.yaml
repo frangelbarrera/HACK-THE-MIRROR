@@ -1,0 +1,35 @@
+# Protocol catalog: S7comm (Siemens S7 communication)
+id: PROTO-S7COMM
+protocol: s7comm
+name: S7comm
+default_port: 102
+authentication: >-
+  Weak to none for classic S7comm over ISO-TCP (port 102). Session setup and
+  many engineering operations historically require no per-user authentication
+  depending on CPU/firmware configuration; protection relies on CPU mode
+  (RUN vs RUN-P), protection levels configured in the project, and network
+  segregation. Newer stacks add TLS (S7comm-plus) but classic deployments are
+  common in OT estates.
+posture_warnings:
+  - id: PW-S7-UNAUTH-ENGINEERING
+    condition:
+      - all_asset:
+          - service_protocol: [s7comm]
+            service_auth: [none]
+    enables: [T0845, T0858, T0836]
+    note: >-
+      Unauthenticated S7comm exposes program reads, operating-mode changes
+      and parameter writes to any reachable client.
+  - id: PW-S7-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [s7comm]
+            service_auth: [none]
+            reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0843, T0889, T0827]
+    note: >-
+      Engineering-capable protocol reachable across a trust boundary enables
+      program download/modify and ultimately loss of control.
+references:
+  - "Siemens, 'SIMATIC S7-1200/1500 Communication' documentation (security configuration)"
+  - "https://attack.mitre.org/matrices/ics/"

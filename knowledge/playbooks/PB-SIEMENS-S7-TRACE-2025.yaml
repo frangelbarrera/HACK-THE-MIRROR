@@ -1,0 +1,15 @@
+id: PB-SIEMENS-S7-TRACE-2025
+name: Clone validation for Siemens trace-file import exposure
+severity: critical
+trigger:
+  - all_asset:
+      - type: [PLC]
+        vendor: [Siemens]
+        attributes: { cve_2025_40943_affected: true }
+recommend:
+  techniques: [T0821, T0889]
+rationale: >-
+  Once exact applicability is confirmed, model the trust path from a controller
+  web-interface trace-file import to possible controller-operation impact, then
+  verify role restrictions, segmentation, patch state and audit evidence.
+  No crafted file is created or imported by this playbook.

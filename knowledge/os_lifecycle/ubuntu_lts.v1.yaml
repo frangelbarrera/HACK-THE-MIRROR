@@ -1,0 +1,522 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-07'
+records:
+- id: CANONICAL-UBUNTU-22-04-LTS-DESKTOP
+  product:
+    vendor: Canonical
+    name: Ubuntu 22.04 LTS
+    version: '22.04'
+    edition: Desktop
+    channel: LTS
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2022-04-21'
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - Canonical's release announcement is datelined "London, 21 April 2022" and states
+      that Ubuntu 22.04 LTS "is now generally available"; the recorded start boundary is
+      the documented general-availability date.
+    - The release-cycle page reports the release month as "Apr 2022" and lists "Standard security
+      maintenance May 2027" for this release.
+    - The Ubuntu 22.04 LTS release notes state that "Maintenance updates will be provided
+      for 5 years until April 2027 for Ubuntu Desktop, Ubuntu Server, Ubuntu Cloud, and
+      Ubuntu Core" and that "Additional security support is available with ESM (Extended
+      Security Maintenance)". The release-notes statement names the Ubuntu Desktop edition
+      and reports the standard maintenance boundary as month-level "April 2027", one month
+      earlier than the release-cycle page's month-level "May 2027". Both primary statements
+      are preserved; they are not reconciled, no exact day is inferred from either, and
+      the normalized end date remains NEEDS_REVIEW.
+    - Canonical does not publish a Microsoft-style named lifecycle policy; the
+      fixed_lifecycle value here describes only the published, dated maintenance windows
+      of the LTS release, not a vendor policy classification.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - The release-cycle page reports "Expanded security maintenance May 2032" for this
+      release. It states that ESM "extends the life of LTS releases by providing 10
+      years of security updates for the 'Main' repository and also adds 10 years of
+      security coverage for the 'Universe' repository", is "Available through Ubuntu
+      Pro", and "provides continued critical and high security patches after standard
+      security maintenance ends".
+    - The same page reports "Legacy add-on May 2037" for this release and states "At the
+      end of the 10 year ESM period, the Legacy add-on can be purchased to cover
+      additional 5 years of the lifetime of Ubuntu LTS, giving a total of 15 years
+      security maintenance and support for LTS releases."
+    - The Ubuntu Pro page states Ubuntu Pro "extends the life of every Ubuntu LTS from 5
+      years of standard security maintenance for the Main repository to 10 years for the
+      entire Ubuntu Archive (Main and Universe repositories)" and that "With the Legacy
+      add-on, this is extended an additional 5 years, giving you a 15 year security
+      maintenance and support commitment."
+    - The release notes state that "Additional security support is available with ESM
+      (Extended Security Maintenance)" without any date; the tier boundaries recorded
+      here come from the release-cycle and Ubuntu Pro pages only.
+    - The release-cycle page states "Ubuntu Pro subscriptions are free for personal use
+      on up to five machines"; commercial, production, and per-deployment coverage
+      eligibility is subscription-dependent and is not established for any host here.
+    - Standard security maintenance, Ubuntu Pro/ESM, and the Legacy add-on are recorded
+      as separate programs with separate conditions; they are not conflated, and no
+      subscription state is assumed for any host.
+    - No primary source checked states the exact day on which standard support ends or
+      extended coverage begins for this release, so the extended-support start boundary
+      remains UNKNOWN and the tier-dependent end boundary remains NEEDS_REVIEW.
+  source_evidence:
+  - publisher: Canonical
+    url: https://ubuntu.com/about/release-cycle
+    role: release_specific_standard_esm_and_legacy_maintenance_boundaries
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://documentation.ubuntu.com/release-notes/22.04/
+    role: release_notes_standard_maintenance_and_esm_statement_naming_the_edition
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://ubuntu.com/pro
+    role: ubuntu_pro_esm_subscription_and_legacy_add_on_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://canonical.com/blog/ubuntu-22-04-lts-released
+    role: exact_general_availability_date_and_release_naming
+    source_revision_date: '2022-04-21'
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://releases.ubuntu.com/jammy/
+    role: published_desktop_and_server_install_images_and_release_codename_for_the_series
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Ubuntu 22.04 LTS release (codename "Jammy
+    Jellyfish") as published by Canonical; they do not prove that any host has this
+    release installed or that any deployment receives any coverage tier.
+  - Canonical publishes month-level maintenance boundaries ("May 2027", "May 2032",
+    "May 2037" on the release-cycle page, and "April 2027" in the release notes); no
+    primary source checked states the exact end days, so every normalized boundary
+    remains NEEDS_REVIEW and no day is inferred.
+  - The two primary month-level standard maintenance boundaries for this release
+    disagree ("April 2027" in the release notes versus "May 2027" on the release-cycle
+    page). The conflict is preserved and not reconciled; the normalized boundary remains
+    NEEDS_REVIEW and cannot be turned into an affirmative lifecycle stage by time alone.
+  - The release-cycle page publishes maintenance windows per release, not per edition.
+    The Desktop and Server edition records in this batch file therefore carry the same
+    windows, and no checked source establishes edition-specific divergence.
+  - This record is scoped to the exact edition identity "Desktop". The release notes'
+    naming of Ubuntu Cloud and Ubuntu Core does not extend this record's scope to those
+    products; WSL, cloud images, Ubuntu Core, official flavours, and derivative
+    distributions remain outside this batch.
+  - The release-cycle page lists supported architectures for the release (amd64, armhf,
+    arm64, s390x, riscv64, ppc64el-p9), but per-architecture coverage mapping is not
+    normalized in this record and the record architecture remains UNKNOWN.
+  - Point-release images (for example 22.04.5) carry their own image dates; this record
+    is scoped to the exact identity "Ubuntu 22.04 LTS", and exact-identity matching must
+    not match a different version string.
+  - End of standard maintenance is a vendor maintenance fact, not evidence of
+    vulnerability, exposure, exploitation, or failed security controls.
+  - This repository's tested platform support, including its CI runners, is a separate
+    engineering claim that is not established by Canonical's lifecycle pages.
+
+- id: CANONICAL-UBUNTU-22-04-LTS-SERVER
+  product:
+    vendor: Canonical
+    name: Ubuntu 22.04 LTS
+    version: '22.04'
+    edition: Server
+    channel: LTS
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2022-04-21'
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - Canonical's release announcement is datelined "London, 21 April 2022" and states
+      that Ubuntu 22.04 LTS "is now generally available"; the recorded start boundary is
+      the documented general-availability date.
+    - The release-cycle page reports the release month as "Apr 2022" and lists "Standard security
+      maintenance May 2027" for this release.
+    - The Ubuntu 22.04 LTS release notes state that "Maintenance updates will be provided
+      for 5 years until April 2027 for Ubuntu Desktop, Ubuntu Server, Ubuntu Cloud, and
+      Ubuntu Core" and that "Additional security support is available with ESM (Extended
+      Security Maintenance)". The release-notes statement names the Ubuntu Server edition
+      and reports the standard maintenance boundary as month-level "April 2027", one month
+      earlier than the release-cycle page's month-level "May 2027". Both primary statements
+      are preserved; they are not reconciled, no exact day is inferred from either, and
+      the normalized end date remains NEEDS_REVIEW.
+    - Canonical does not publish a Microsoft-style named lifecycle policy; the
+      fixed_lifecycle value here describes only the published, dated maintenance windows
+      of the LTS release, not a vendor policy classification.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - The release-cycle page reports "Expanded security maintenance May 2032" for this
+      release. It states that ESM "extends the life of LTS releases by providing 10
+      years of security updates for the 'Main' repository and also adds 10 years of
+      security coverage for the 'Universe' repository", is "Available through Ubuntu
+      Pro", and "provides continued critical and high security patches after standard
+      security maintenance ends".
+    - The same page reports "Legacy add-on May 2037" for this release and states "At the
+      end of the 10 year ESM period, the Legacy add-on can be purchased to cover
+      additional 5 years of the lifetime of Ubuntu LTS, giving a total of 15 years
+      security maintenance and support for LTS releases."
+    - The Ubuntu Pro page states Ubuntu Pro "extends the life of every Ubuntu LTS from 5
+      years of standard security maintenance for the Main repository to 10 years for the
+      entire Ubuntu Archive (Main and Universe repositories)" and that "With the Legacy
+      add-on, this is extended an additional 5 years, giving you a 15 year security
+      maintenance and support commitment."
+    - The release notes state that "Additional security support is available with ESM
+      (Extended Security Maintenance)" without any date; the tier boundaries recorded
+      here come from the release-cycle and Ubuntu Pro pages only.
+    - The release-cycle page states "Ubuntu Pro subscriptions are free for personal use
+      on up to five machines"; commercial, production, and per-deployment coverage
+      eligibility is subscription-dependent and is not established for any host here.
+    - Standard security maintenance, Ubuntu Pro/ESM, and the Legacy add-on are recorded
+      as separate programs with separate conditions; they are not conflated, and no
+      subscription state is assumed for any host.
+    - No primary source checked states the exact day on which standard support ends or
+      extended coverage begins for this release, so the extended-support start boundary
+      remains UNKNOWN and the tier-dependent end boundary remains NEEDS_REVIEW.
+  source_evidence:
+  - publisher: Canonical
+    url: https://ubuntu.com/about/release-cycle
+    role: release_specific_standard_esm_and_legacy_maintenance_boundaries
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://documentation.ubuntu.com/release-notes/22.04/
+    role: release_notes_standard_maintenance_and_esm_statement_naming_the_edition
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://ubuntu.com/pro
+    role: ubuntu_pro_esm_subscription_and_legacy_add_on_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://canonical.com/blog/ubuntu-22-04-lts-released
+    role: exact_general_availability_date_and_release_naming
+    source_revision_date: '2022-04-21'
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://releases.ubuntu.com/jammy/
+    role: published_desktop_and_server_install_images_and_release_codename_for_the_series
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Ubuntu 22.04 LTS release (codename "Jammy
+    Jellyfish") as published by Canonical; they do not prove that any host has this
+    release installed or that any deployment receives any coverage tier.
+  - Canonical publishes month-level maintenance boundaries ("May 2027", "May 2032",
+    "May 2037" on the release-cycle page, and "April 2027" in the release notes); no
+    primary source checked states the exact end days, so every normalized boundary
+    remains NEEDS_REVIEW and no day is inferred.
+  - The two primary month-level standard maintenance boundaries for this release
+    disagree ("April 2027" in the release notes versus "May 2027" on the release-cycle
+    page). The conflict is preserved and not reconciled; the normalized boundary remains
+    NEEDS_REVIEW and cannot be turned into an affirmative lifecycle stage by time alone.
+  - The release-cycle page publishes maintenance windows per release, not per edition.
+    The Desktop and Server edition records in this batch file therefore carry the same
+    windows, and no checked source establishes edition-specific divergence.
+  - This record is scoped to the exact edition identity "Server". The release notes'
+    naming of Ubuntu Cloud and Ubuntu Core does not extend this record's scope to those
+    products; WSL, cloud images, Ubuntu Core, official flavours, and derivative
+    distributions remain outside this batch.
+  - The release-cycle page lists supported architectures for the release (amd64, armhf,
+    arm64, s390x, riscv64, ppc64el-p9), but per-architecture coverage mapping is not
+    normalized in this record and the record architecture remains UNKNOWN.
+  - Point-release images (for example 22.04.5) carry their own image dates; this record
+    is scoped to the exact identity "Ubuntu 22.04 LTS", and exact-identity matching must
+    not match a different version string.
+  - End of standard maintenance is a vendor maintenance fact, not evidence of
+    vulnerability, exposure, exploitation, or failed security controls.
+  - This repository's tested platform support, including its CI runners, is a separate
+    engineering claim that is not established by Canonical's lifecycle pages.
+
+- id: CANONICAL-UBUNTU-24-04-LTS-DESKTOP
+  product:
+    vendor: Canonical
+    name: Ubuntu 24.04 LTS
+    version: '24.04'
+    edition: Desktop
+    channel: LTS
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2024-04-25'
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - Canonical's release announcement is datelined "London, 25 April 2024" and
+      announces the release of Ubuntu 24.04 LTS, codenamed "Noble Numbat"; the recorded
+      start boundary is the documented general-availability date.
+    - The release-cycle page reports the release month as "Apr 2024" and lists "Standard security
+      maintenance May 2029" for this release.
+    - The Ubuntu 24.04 LTS release notes state that "Ubuntu 24.04 LTS will be security
+      maintained for 5 years until 31 May 2029" and that users "can choose to extend
+      this to 10 years with Ubuntu Pro or 12 years with the Legacy add-on". The
+      release-notes standard boundary is day-level "31 May 2029" and is consistent with
+      the release-cycle page's month-level "May 2029". This batch records month-level
+      boundaries as NEEDS_REVIEW and deliberately does not normalize the stated day; the
+      statement is preserved verbatim here, and no additional exact day is derived from
+      it for any other tier.
+    - Canonical does not publish a Microsoft-style named lifecycle policy; the
+      fixed_lifecycle value here describes only the published, dated maintenance windows
+      of the LTS release, not a vendor policy classification.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - The release-cycle page reports "Expanded security maintenance May 2034" for this
+      release. It states that ESM "extends the life of LTS releases by providing 10
+      years of security updates for the 'Main' repository and also adds 10 years of
+      security coverage for the 'Universe' repository", is "Available through Ubuntu
+      Pro", and "provides continued critical and high security patches after standard
+      security maintenance ends".
+    - The same page reports "Legacy add-on May 2039" for this release and states "At the
+      end of the 10 year ESM period, the Legacy add-on can be purchased to cover
+      additional 5 years of the lifetime of Ubuntu LTS, giving a total of 15 years
+      security maintenance and support for LTS releases."
+    - The Ubuntu Pro page states Ubuntu Pro "extends the life of every Ubuntu LTS from 5
+      years of standard security maintenance for the Main repository to 10 years for the
+      entire Ubuntu Archive (Main and Universe repositories)" and that "With the Legacy
+      add-on, this is extended an additional 5 years, giving you a 15 year security
+      maintenance and support commitment."
+    - Source terms for the Legacy add-on differ across three primary sources. The
+      2024-04-25 release announcement states "Ubuntu 24.04 LTS gets a 12 year commitment
+      for security maintenance and support" and "Ubuntu Pro subscribers can purchase an
+      extra two years with the Legacy Support add-on"; the release notes state users
+      "can choose to extend this to 10 years with Ubuntu Pro or 12 years with the Legacy
+      add-on"; while the release-cycle page checked 2026-11-07 reports "Legacy add-on
+      May 2039" and the Ubuntu Pro page reports an additional 5 years for a total of 15
+      years. All statements are preserved; the Legacy boundary is not normalized and
+      remains NEEDS_REVIEW.
+    - The release-cycle page states "Ubuntu Pro subscriptions are free for personal use
+      on up to five machines"; commercial, production, and per-deployment coverage
+      eligibility is subscription-dependent and is not established for any host here.
+    - Standard security maintenance, Ubuntu Pro/ESM, and the Legacy add-on are recorded
+      as separate programs with separate conditions; they are not conflated, and no
+      subscription state is assumed for any host.
+    - The release notes state an exact day only for the end of standard security
+      maintenance ("until 31 May 2029"); no primary source checked states the exact day
+      on which extended coverage begins or ends, so the extended-support start boundary
+      remains UNKNOWN and the tier-dependent end boundary remains NEEDS_REVIEW.
+  source_evidence:
+  - publisher: Canonical
+    url: https://ubuntu.com/about/release-cycle
+    role: release_specific_standard_esm_and_legacy_maintenance_boundaries
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://documentation.ubuntu.com/release-notes/24.04/
+    role: release_notes_standard_boundary_and_pro_legacy_extension_terms
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://ubuntu.com/pro
+    role: ubuntu_pro_esm_subscription_and_legacy_add_on_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://canonical.com/blog/canonical-releases-ubuntu-24-04-noble-numbat
+    role: exact_general_availability_date_naming_and_release_day_support_terms
+    source_revision_date: '2024-04-25'
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Ubuntu 24.04 LTS release (codename "Noble
+    Numbat") as published by Canonical; they do not prove that any host has this
+    release installed or that any deployment receives any coverage tier.
+  - Canonical publishes month-level maintenance boundaries ("May 2029", "May 2034",
+    "May 2039" on the release-cycle page); the release notes additionally state a
+    day-level standard boundary of "31 May 2029". The day-level statement is preserved
+    but not normalized; every normalized boundary remains NEEDS_REVIEW and no day is
+    inferred beyond the verbatim statement.
+  - Legacy add-on terms differ across three primary sources (the 2024-04-25
+    announcement and the release notes describe a 12-year commitment with the Legacy
+    add-on, while the release-cycle page checked 2026-11-07 and the Ubuntu Pro page
+    report an additional 5 years for a 15-year total with "Legacy add-on May 2039").
+    Which terms apply to a specific deployment depends on Canonical's subscription
+    terms and purchase date and is not resolved here; the boundary remains NEEDS_REVIEW.
+  - The release-cycle page publishes maintenance windows per release, not per edition.
+    The Desktop and Server edition records in this batch file therefore carry the same
+    windows, and no checked source establishes edition-specific divergence.
+  - This record is scoped to the exact edition identity "Desktop" as named in the
+    release announcement. WSL, confidential computing images, Ubuntu Core, official
+    flavours, and derivative distributions are outside this record's edition scope.
+  - The release-cycle page lists supported architectures for the release (amd64, armhf,
+    arm64, s390x, riscv64, ppc64el-p9), but per-architecture coverage mapping is not
+    normalized in this record and the record architecture remains UNKNOWN.
+  - Point-release images (for example 24.04.x) carry their own image dates; this record
+    is scoped to the exact identity "Ubuntu 24.04 LTS", and exact-identity matching must
+    not match a different version string.
+  - End of standard maintenance is a vendor maintenance fact, not evidence of
+    vulnerability, exposure, exploitation, or failed security controls.
+  - This repository's tested platform support, including its CI runners, is a separate
+    engineering claim that is not established by Canonical's lifecycle pages.
+
+- id: CANONICAL-UBUNTU-24-04-LTS-SERVER
+  product:
+    vendor: Canonical
+    name: Ubuntu 24.04 LTS
+    version: '24.04'
+    edition: Server
+    channel: LTS
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2024-04-25'
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - Canonical's release announcement is datelined "London, 25 April 2024" and
+      announces the release of Ubuntu 24.04 LTS, codenamed "Noble Numbat"; the recorded
+      start boundary is the documented general-availability date.
+    - The release-cycle page reports the release month as "Apr 2024" and lists "Standard security
+      maintenance May 2029" for this release.
+    - The Ubuntu 24.04 LTS release notes state that "Ubuntu 24.04 LTS will be security
+      maintained for 5 years until 31 May 2029" and that users "can choose to extend
+      this to 10 years with Ubuntu Pro or 12 years with the Legacy add-on". The
+      release-notes standard boundary is day-level "31 May 2029" and is consistent with
+      the release-cycle page's month-level "May 2029". This batch records month-level
+      boundaries as NEEDS_REVIEW and deliberately does not normalize the stated day; the
+      statement is preserved verbatim here, and no additional exact day is derived from
+      it for any other tier.
+    - Canonical does not publish a Microsoft-style named lifecycle policy; the
+      fixed_lifecycle value here describes only the published, dated maintenance windows
+      of the LTS release, not a vendor policy classification.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - The release-cycle page reports "Expanded security maintenance May 2034" for this
+      release. It states that ESM "extends the life of LTS releases by providing 10
+      years of security updates for the 'Main' repository and also adds 10 years of
+      security coverage for the 'Universe' repository", is "Available through Ubuntu
+      Pro", and "provides continued critical and high security patches after standard
+      security maintenance ends".
+    - The same page reports "Legacy add-on May 2039" for this release and states "At the
+      end of the 10 year ESM period, the Legacy add-on can be purchased to cover
+      additional 5 years of the lifetime of Ubuntu LTS, giving a total of 15 years
+      security maintenance and support for LTS releases."
+    - The Ubuntu Pro page states Ubuntu Pro "extends the life of every Ubuntu LTS from 5
+      years of standard security maintenance for the Main repository to 10 years for the
+      entire Ubuntu Archive (Main and Universe repositories)" and that "With the Legacy
+      add-on, this is extended an additional 5 years, giving you a 15 year security
+      maintenance and support commitment."
+    - Source terms for the Legacy add-on differ across three primary sources. The
+      2024-04-25 release announcement states "Ubuntu 24.04 LTS gets a 12 year commitment
+      for security maintenance and support" and "Ubuntu Pro subscribers can purchase an
+      extra two years with the Legacy Support add-on"; the release notes state users
+      "can choose to extend this to 10 years with Ubuntu Pro or 12 years with the Legacy
+      add-on"; while the release-cycle page checked 2026-11-07 reports "Legacy add-on
+      May 2039" and the Ubuntu Pro page reports an additional 5 years for a total of 15
+      years. All statements are preserved; the Legacy boundary is not normalized and
+      remains NEEDS_REVIEW.
+    - The release-cycle page states "Ubuntu Pro subscriptions are free for personal use
+      on up to five machines"; commercial, production, and per-deployment coverage
+      eligibility is subscription-dependent and is not established for any host here.
+    - Standard security maintenance, Ubuntu Pro/ESM, and the Legacy add-on are recorded
+      as separate programs with separate conditions; they are not conflated, and no
+      subscription state is assumed for any host.
+    - The release notes state an exact day only for the end of standard security
+      maintenance ("until 31 May 2029"); no primary source checked states the exact day
+      on which extended coverage begins or ends, so the extended-support start boundary
+      remains UNKNOWN and the tier-dependent end boundary remains NEEDS_REVIEW.
+  source_evidence:
+  - publisher: Canonical
+    url: https://ubuntu.com/about/release-cycle
+    role: release_specific_standard_esm_and_legacy_maintenance_boundaries
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://documentation.ubuntu.com/release-notes/24.04/
+    role: release_notes_standard_boundary_and_pro_legacy_extension_terms
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://ubuntu.com/pro
+    role: ubuntu_pro_esm_subscription_and_legacy_add_on_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Canonical
+    url: https://canonical.com/blog/canonical-releases-ubuntu-24-04-noble-numbat
+    role: exact_general_availability_date_naming_and_release_day_support_terms
+    source_revision_date: '2024-04-25'
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Ubuntu 24.04 LTS release (codename "Noble
+    Numbat") as published by Canonical; they do not prove that any host has this
+    release installed or that any deployment receives any coverage tier.
+  - Canonical publishes month-level maintenance boundaries ("May 2029", "May 2034",
+    "May 2039" on the release-cycle page); the release notes additionally state a
+    day-level standard boundary of "31 May 2029". The day-level statement is preserved
+    but not normalized; every normalized boundary remains NEEDS_REVIEW and no day is
+    inferred beyond the verbatim statement.
+  - Legacy add-on terms differ across three primary sources (the 2024-04-25
+    announcement and the release notes describe a 12-year commitment with the Legacy
+    add-on, while the release-cycle page checked 2026-11-07 and the Ubuntu Pro page
+    report an additional 5 years for a 15-year total with "Legacy add-on May 2039").
+    Which terms apply to a specific deployment depends on Canonical's subscription
+    terms and purchase date and is not resolved here; the boundary remains NEEDS_REVIEW.
+  - The release-cycle page publishes maintenance windows per release, not per edition.
+    The Desktop and Server edition records in this batch file therefore carry the same
+    windows, and no checked source establishes edition-specific divergence.
+  - This record is scoped to the exact edition identity "Server" as named in the
+    release announcement. WSL, confidential computing images, Ubuntu Core, official
+    flavours, and derivative distributions are outside this record's edition scope.
+  - The release-cycle page lists supported architectures for the release (amd64, armhf,
+    arm64, s390x, riscv64, ppc64el-p9), but per-architecture coverage mapping is not
+    normalized in this record and the record architecture remains UNKNOWN.
+  - Point-release images (for example 24.04.x) carry their own image dates; this record
+    is scoped to the exact identity "Ubuntu 24.04 LTS", and exact-identity matching must
+    not match a different version string.
+  - End of standard maintenance is a vendor maintenance fact, not evidence of
+    vulnerability, exposure, exploitation, or failed security controls.
+  - This repository's tested platform support, including its CI runners, is a separate
+    engineering claim that is not established by Canonical's lifecycle pages.

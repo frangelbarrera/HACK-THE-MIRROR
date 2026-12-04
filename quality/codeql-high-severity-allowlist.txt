@@ -1,0 +1,8 @@
+# Accepted high-severity (security-severity >= 7.0) CodeQL findings.
+# Each line is FINGERPRINT  # reason-for-approval.
+# Add entries ONLY via `sarif_baseline --approve-high FINGERPRINT --reason ...`;
+# never bulk-regenerate (Block D: --update must not auto-approve).
+py/incomplete-url-substring-sanitization:tests/test_llm_privacy.py:259:12:9c97fff11a82290d  # test fixture: assert 'modbus.org' in encoded — verifies a token appears in sanitized output, not URL sanitization. Verified 2026-11-15: engine/llm_privacy.py uses set {https,http} (not substring); no production path matches.
+py/incomplete-url-substring-sanitization:tests/test_llm_privacy.py:303:12:dd5596f2046dfba6  # test fixture: assert 'modbus.org' in result — same pattern, verifies token presence in sanitized output. Verified 2026-11-15.
+py/incomplete-url-substring-sanitization:tests/test_llm_privacy.py:711:12:dea0f8351719a94a  # test fixture: assert 'https://hostname01.plant.example.com/' in result — verifies an allow-listed URL appears in output. Not URL sanitization. Verified 2026-11-15.
+py/incomplete-url-substring-sanitization:tests/test_llm_privacy.py:712:12:5afadb0a67554ac5  # test fixture: assert 'https://hostnameapi.example.com/' in result — same pattern. Verified 2026-11-15.

@@ -1,0 +1,26 @@
+id: VUL-SOFTWARE-EOL
+name: Web, API, database, or identity software past the vendor support window
+severity: medium
+kind: lifecycle
+applicability: []
+summary: >-
+  Web, API, database, or identity software (application server, framework,
+  database engine, identity provider) is past the vendor's published support
+  window, so security fixes are no longer produced (CWE-1104, use of
+  unmaintained components). This is a lifecycle and hygiene condition, not a
+  confirmed vulnerability: no CVE is implied and version applicability of any
+  advisory remains UNKNOWN without the exact software version. The record is
+  documentation-only at runtime: the closed twin risk-attribute vocabulary
+  carries firmware_eol and legacy_os markers that are already consumed by
+  VUL-FIRMWARE-EOL and VUL-LEGACY-OS-EXPOSED, and no software-specific EOL
+  attribute exists, so reusing those flags here would duplicate those findings
+  instead of adding a web-domain condition. Vendor lifecycle and versioning
+  pages (for example the PostgreSQL five-year support policy) are the primary
+  sources for support-window determination.
+techniques: []
+mitigations:
+  - "Maintain a software lifecycle inventory with vendor end-of-support dates and plan upgrades before the window closes."
+  - "Isolate installations that cannot be upgraded yet and document compensating controls."
+references:
+  - "CWE-1104: Use of Unmaintained Third Party Components: https://cwe.mitre.org/data/definitions/1104.html"
+  - "PostgreSQL versioning policy (supported versions and end of life): https://www.postgresql.org/support/versioning/"

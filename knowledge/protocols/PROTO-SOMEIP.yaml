@@ -1,0 +1,60 @@
+# Protocol catalog: SOME/IP — Scalable service-Oriented MiddlewarE over IP
+#
+# Declarative, defensive documentation of the AUTOSAR SOME/IP in-vehicle
+# middleware. This record documents protocol security properties only; it does
+# NOT identify any deployed vehicle or ECU, and contains NO RPC payload
+# examples, service-instance enumeration recipes, or operational intrusion
+# procedures. Posture warnings describe modeled conditions that ENABLE
+# adversary technique candidates.
+id: PROTO-SOMEIP
+protocol: someip
+name: SOME/IP (AUTOSAR)
+default_port: null
+authentication: >-
+  Optional and deployment-specific. SOME/IP is an AUTOSAR automotive middleware
+  for IP-based in-vehicle networks, providing remote-procedure-call, event
+  notification, and service discovery (SOME/IP-SD). The baseline protocol
+  specification defines no protocol-native peer authentication, message
+  integrity, or confidentiality; it runs over plain TCP/UDP with configurable
+  port numbers (commonly chosen by the ECU integrator rather than fixed by the
+  standard, so default_port is recorded as null). Where protection is required,
+  deployments layer TLS (the specification describes a SOME/IP over TLS option)
+  and application-level access control; these are deployment facts that must be
+  modeled per twin. Do not infer that any service instance is reachable,
+  subscribable, or callable from protocol presence alone.
+posture_warnings:
+  - id: PW-SOMEIP-NOAUTH
+    condition:
+      - all_asset:
+          - service_protocol: [someip]
+            service_auth: [none]
+    enables: [T0869, T0882, T1692]
+    note: >-
+      A SOME/IP endpoint modeled with service_auth=none represents the
+      middleware without TLS or application-level access control. SOME/IP-SD
+      discovery plus RPC/event subscription over a standard application-layer
+      protocol make theft-of-operational-information (T0882),
+      standard-application-layer-protocol use (T0869) and unauthorized-message
+      injection (T1692) candidate techniques. This is a candidate mapping from
+      the protocol's service model, not an observation that a specific service
+      is callable; ECU-side service authorization and gateway policy may
+      constrain effective impact and are unknown unless separately modeled.
+  - id: PW-SOMEIP-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [someip]
+            service_auth: [none]
+          - reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0831, T0832, T0827]
+    note: >-
+      Additionally requires a modeled topology path from an IT or DMZ zone onto
+      the SOME/IP endpoint (e.g. via an exposed in-vehicle Ethernet switch port
+      reachable from a telematics or Wi-Fi interface). The path is
+      model-derived. VLAN segmentation, firewalls/ACLs, and ECU service
+      authorization may constrain effective reachability; their presence or
+      absence is unknown unless separately modeled. Technique mappings are
+      candidates, not proof of impact.
+references:
+  - "https://www.autosar.org/fileadmin/standards/R22-11/FO/AUTOSAR_PRS_SOMEIPProtocol.pdf"
+  - "https://some-ip.com"
+  - "https://attack.mitre.org/matrices/ics/"

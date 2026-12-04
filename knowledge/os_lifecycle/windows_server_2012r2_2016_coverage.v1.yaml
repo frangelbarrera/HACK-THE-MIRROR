@@ -1,0 +1,48 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-07'
+exhaustive_claim: false
+record_file: windows_server_2012r2_2016.v1.yaml
+coverage_statement: >-
+  Third bounded lifecycle batch: only the Standard and Datacenter editions of Windows
+  Server 2012 R2 and Windows Server 2016 (one record per edition) have product-specific
+  lifecycle records. Microsoft publishes exact support dates on product-specific
+  lifecycle pages; Extended Security Updates for 2012 R2 are a separate
+  availability-dependent add-on program that does not extend the product lifecycle, so
+  ESU terms are recorded as conditions only. This is not universal Windows Server or OT
+  operating-system coverage. Missing releases, editions, and channel variants must not
+  be inferred from the "Windows Server" family name or a host label.
+covered_records:
+- record_id: MS-WINDOWS-SERVER-2012-R2-STANDARD
+  product: Windows Server 2012 R2 (Standard edition)
+  status: documented_with_dates
+- record_id: MS-WINDOWS-SERVER-2012-R2-DATACENTER
+  product: Windows Server 2012 R2 (Datacenter edition)
+  status: documented_with_dates
+- record_id: MS-WINDOWS-SERVER-2016-STANDARD
+  product: Windows Server 2016 (Standard edition)
+  status: documented_with_dates
+- record_id: MS-WINDOWS-SERVER-2016-DATACENTER
+  product: Windows Server 2016 (Datacenter edition)
+  status: documented_with_dates
+not_yet_represented:
+- Windows Server 2012 (non-R2), Windows Server 2019, Windows Server 2022, and any
+  Windows Server 2025 release; no lifecycle record exists for them in this batch.
+- Windows Server Semi-Annual Channel versions 1709 through 20H2 and any Annual Channel
+  releases.
+- Essentials, Foundation, "for Embedded Systems", and MultiPoint Premium editions
+  listed on the checked product pages.
+- Azure Stack HCI, Azure Local, and other Microsoft server products beyond Windows
+  Server releases.
+- Windows client operating systems (including Home/Pro/Enterprise non-IoT editions)
+  and Windows IoT branches beyond the earlier windows_iot_ltsc.v1.yaml batch.
+- Linux distributions beyond the Ubuntu Desktop and Server edition records and the
+  Debian releases in the debian_stable_oldstable.v1.yaml batch (13 trixie stable and
+  12 bookworm oldstable), plus Debian LTS and third-party ELTS coverage beyond the
+  table values quoted in that batch.
+- macOS generations beyond the macos.v1.yaml batch (macOS 15 Sequoia, 14 Sonoma,
+  13 Ventura, and 12 Monterey), plus Apple security-release timelines for older
+  generations.
+- Per-architecture or per-installation-option lifecycle divergence for the covered
+  releases (for example Server Core or Nano Server variants).
+- This repository's tested platform support, including its CI runners, for any covered
+  or uncovered release.

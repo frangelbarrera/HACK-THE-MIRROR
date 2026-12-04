@@ -1,0 +1,3126 @@
+schema_version: 1
+reviewed_at: '2026-11-14'
+identity_policy:
+  required_for_vulnerability_match:
+  - vendor
+  - product_family
+  - exact_model_or_catalog_number
+  - firmware_or_software_version
+  optional_context:
+  - hardware_revision
+  - operating_system
+  - installed_components
+  - enabled_services
+  - network_zone
+  version_selectors:
+  - firmware
+  - software_version
+  rules:
+  - Do not infer exact model, catalog number, hardware revision or version from a
+    service port, protocol banner, hostname or product family.
+  - When an advisory specifies model, catalog number, catalog pattern or hardware
+    revision, require that discriminator before confirming applicability.
+  - Catalog numbers are exact identifiers by default; shell-style catalog patterns
+    are permitted only when explicitly supplied by a primary advisory source.
+  - Select firmware or software_version explicitly when the advisory identifies which
+    version is affected; never compare the wrong version domain.
+  - Unknown identity or version means applicability=unknown or potentially_affected,
+    not vulnerable or fixed.
+  - Use vendor product lifecycle and advisory tables as the primary source.
+  - The families[].products field is a descriptive inventory of the product family's
+    scope, not a vulnerability-match key. Vulnerability matching requires
+    exact_model_or_catalog_number and firmware_or_software_version from the
+    affected_products rows of curated CVE records, not family-level products entries.
+    The products field may contain mixed entry types — descriptive headers (e.g.
+    "Logix Platform", "WAGO PFC200 2nd Generation controller range"), product-line
+    names (e.g. "CompactLogix 5380"), exact article numbers (e.g. "750-8210"), and
+    bundled entries that group multiple catalog numbers in one string (e.g.
+    "ControlLogix 5580 standard controllers 1756-L81E 1756-L82E ..."). These
+    entry types are not normalized to a single granularity; each family documents
+    its products list and provenance in its notes field. Do not count products
+    entries as models, article numbers, or catalog references; do not infer
+    vulnerability applicability from a products entry without the exact identity
+    fields required by this policy.
+families:
+- id: ROCKWELL-LOGIX
+  vendor: Rockwell Automation
+  products:
+  - CompactLogix 5370
+  - Compact GuardLogix 5370
+  - ControlLogix 5570
+  - GuardLogix 5570
+  - CompactLogix 5380
+  - ControlLogix 5580
+  identity_fields:
+  - catalog_number
+  - firmware_major_minor_patch
+  - safety_variant
+  advisories:
+  - CVE-2021-22681
+  - CVE-2025-9124
+  - CVE-2026-11317
+  sources:
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell Logix umbrella family covering CompactLogix/ControlLogix/GuardLogix
+    generations 5370/5570/5380/5580. The ROCKWELL-PSIRT source is the Rockwell
+    Automation trust-center security advisories index; CISA-ICS-2026-09-01 is
+    the CISA advisory bulletin covering Rockwell products. Three CVEs are
+    listed in advisories (CVE-2021-22681, CVE-2025-9124, CVE-2026-11317);
+    their applicability is gated by exact catalog number and firmware version
+    in the CVE records. Exact installed model, firmware, safety variant and
+    configuration remain UNKNOWN without asset-specific evidence. The
+    model-level refinement for 5380/5580 is in ROCKWELL-LOGIX-PLATFORM-2026.
+- id: ROCKWELL-PANELVIEW
+  vendor: Rockwell Automation
+  products:
+  - PanelView Plus 7 Standard
+  - PanelView Plus 7 Performance Series A
+  - PanelView Plus 7 Performance Series B
+  identity_fields:
+  - catalog_number
+  - firmware_version
+  - series
+  advisories:
+  - CVE-2025-9066
+  sources:
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1752.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell PanelView Plus 7 family (Standard, Performance Series A/B). The
+    ROCKWELL-PSIRT source is the Rockwell trust-center advisories index. The
+    sources URL points to advisory SD1752 (the specific advisory for
+    CVE-2025-9066, published 2025-10-14); this advisory-specific URL is not
+    curated as a separate source_id because the CVE record already references
+    ROCKWELL-PSIRT and carries the SD1752 advisory metadata in its
+    vendor_advisory field. Exact installed catalog number, firmware version
+    and series remain UNKNOWN without asset-specific evidence.
+- id: ROCKWELL-FACTORYTALK-LOGIXAI
+  vendor: Rockwell Automation
+  products:
+  - FactoryTalk Analytics LogixAI
+  identity_fields:
+  - software_version
+  - host_os
+  - network_binding
+  advisories:
+  - CVE-2025-9364
+  sources:
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories/advisory.SD1748.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell FactoryTalk Analytics LogixAI. The ROCKWELL-PSIRT source is the
+    Rockwell trust-center advisories index. The sources URL points to advisory
+    SD1748 (the specific advisory for CVE-2025-9364, published 2025-09-09);
+    this advisory-specific URL is not curated as a separate source_id because
+    the CVE record already references ROCKWELL-PSIRT and carries the SD1748
+    advisory metadata in its vendor_advisory field. Exact installed software
+    version, host OS, network binding and configuration remain UNKNOWN without
+    asset-specific evidence.
+- id: SIEMENS-SIMATIC
+  vendor: Siemens
+  products:
+  - S7-1200 (pre-G2 — see SIEMENS-SIMATIC-S7-1200-G2 for second generation)
+  - S7-1500 (see SIEMENS-SIMATIC-S7-1500 for modular CPU article numbers)
+  - ET 200SP
+  - Drive Controller
+  - S7-PLCSIM Advanced
+  identity_fields:
+  - order_number
+  - hardware_revision
+  - firmware_version
+  advisories:
+  - CVE-2022-38465
+  - CVE-2025-40943
+  sources:
+  - https://cert-portal.siemens.com/productcert/
+  - https://docs.tia.siemens.cloud/r/en-us/v21/modbus-tcp-s7-1200-s7-1500-s7-1200-g2/modbus-tcp-for-the-library-versions-v4.0-and-later-of-the-s7-1200-cpus-and-as-of-v3.x-of-the-s7-1500-cpus-s7-1200-s7-1500-s7-1200-g2/mb_client-communicating-via-profinet-as-a-modbus-tcp-client-s7-1200-s7-1500-s7-1200-g2/description-of-mb_client-s7-1200-s7-1500-s7-1200-g2
+  - https://docs.tia.siemens.cloud/r/en-us/v21/modbus-tcp-s7-1200-s7-1500-s7-1200-g2/modbus-tcp-for-the-library-versions-v4.0-and-later-of-the-s7-1200-cpus-and-as-of-v3.x-of-the-s7-1500-cpus-s7-1200-s7-1500-s7-1200-g2/mb_server-communicating-via-profinet-as-a-modbus-tcp-server-s7-1200-s7-1500-s7-1200-g2/description-of-mb_server-s7-1200-s7-1500-s7-1200-g2
+  - https://support.industry.siemens.com/dl/files/925/59192925/att_901175/v3/s71500_communication_function_manual_en-US_en-US.pdf
+  source_ids:
+  - SIEMENS-PRODUCTCERT
+  - SIEMENS-S7-COMMUNICATIONS
+  - SIEMENS-S7-MANUALS
+  - SIEMENS-SIMATIC-MODBUS-CLIENT-V21
+  - SIEMENS-SIMATIC-MODBUS-SERVER-V21
+  - SIEMENS-SIMATIC-SECURE-MODBUS-TCP-MANUAL-2024
+  status: documented
+  automatic_testing: false
+  notes: >-
+    SIMATIC product-family umbrella record. The S7-1200 and S7-1500 entries
+    in products are descriptive headers that point to the sub-family records
+    with exact article numbers: SIEMENS-SIMATIC-S7-1200-G2 (second generation,
+    not hardware-compatible with pre-G2 S7-1200) and SIEMENS-SIMATIC-S7-1500
+    (modular CPU family with 38 article numbers in scope of the IEC 62443-4-2
+    conformity document). The umbrella is not a vulnerability-match key;
+    exact order number, hardware revision and firmware version are required
+    for applicability, as enforced by the identity_policy. ET 200SP, Drive
+    Controller and S7-PLCSIM Advanced do not have dedicated sub-family
+    records in this registry.
+
+    STEP 7 V21 documentation (11/2025) describes MB_CLIENT/MB_SERVER for
+    S7-1200/S7-1500 with CPU/library-specific support: S7-1200 FW V4.0 is
+    limited to library V3.1; S7-1200 FW V4.1+ and S7-1500 support the
+    documented library versions. MB_SERVER can expose mapped process-image
+    and holding-register areas to client read/write access. An optional IP
+    restriction exists; TCON_IP_v4 default 0.0.0.0 means any IP. These are
+    capabilities, not proof of an active server, writable mapping or open
+    access on a particular asset.
+
+    Siemens documents Secure OUC with Modbus TCP for S7-1500 CPU firmware
+    V2.5 or higher using TCON_IP_V4_SEC/TCON_QDN_SEC and TLS certificates.
+    The server can request a client X.509 certificate; ActivateSecureConn=false
+    permits unsecure TCP. This vendor implementation is not automatically
+    equated with Modbus Security TCP/802 or its certificate role-extension
+    authorization model. Exact order number, firmware, library, program
+    blocks, address map and certificate configuration remain required.
+- id: SIEMENS-SIMATIC-S7-1500
+  vendor: Siemens
+  products:
+  - SIMATIC S7-1500 modular controller family
+  - "CPU 1511 variants: CPU 1511-1 PN 6ES7511-1AL03-0AB0; CPU 1511F-1 PN 6ES7511-1FL03-0AB0; CPU 1511T-1 PN 6ES7511-1TL03-0AB0; CPU 1511TF-1 PN 6ES7511-1UL03-0AB0"
+  - "CPU 1513 variants: CPU 1513-1 PN 6ES7513-1AM03-0AB0; CPU 1513F-1 PN 6ES7513-1FM03-0AB0; CPU 1513R-1 PN 6ES7513-1RM03-0AB0"
+  - "CPU 1515 variants: CPU 1515-2 PN 6ES7515-2AN03-0AB0; CPU 1515F-2 PN 6ES7515-2FN03-0AB0; CPU 1515R-2 PN 6ES7515-2RN03-0AB0; CPU 1515T-2 PN 6ES7515-2TN03-0AB0; CPU 1515TF-2 PN 6ES7515-2UN03-0AB0"
+  - "CPU 1516 variants: CPU 1516-3 PN/DP 6ES7516-3AP03-0AB0; CPU 1516F-3 PN/DP 6ES7516-3FP03-0AB0; CPU 1516T-3 PN/DP 6ES7516-3TN00-0AB0; CPU 1516T-3 PN 6ES7516-3TP10-0AB0; CPU 1516TF-3 PN/DP 6ES7516-3UN00-0AB0; CPU 1516TF-3 PN 6ES7516-3UP10-0AB0"
+  - "CPU 1517 variants: CPU 1517-3 PN/DP 6ES7517-3AP00-0AB0; CPU 1517-3 PN 6ES7517-3AQ10-0AB0; CPU 1517F-3 PN/DP 6ES7517-3FP00-0AB0; CPU 1517F-3 PN 6ES7517-3FQ10-0AB0; CPU 1517H-3 PN 6ES7517-3HP00-0AB0; CPU 1517H-4 PN 6ES7517-4HQ10-0AB0; CPU 1517T-3 PN/DP 6ES7517-3TP00-0AB0; CPU 1517TF-3 PN/DP 6ES7517-3UP00-0AB0; CPU 1517T-3 PN 6ES7517-3TQ10-0AB0; CPU 1517TF-3 PN 6ES7517-3UQ10-0AB0"
+  - "CPU 1518 variants: CPU 1518-3 PN 6ES7518-3AT10-0AB0; CPU 1518F-3 PN 6ES7518-3FT10-0AB0; CPU 1518T-3 PN 6ES7518-3TT10-0AB0; CPU 1518TF-3 PN 6ES7518-3UT10-0AB0; CPU 1518-4 PN/DP 6ES7518-4AP00-0AB0; CPU 1518-4 PN/DP MFP 6ES7518-4AX00-1AB0; CPU 1518-4 PN/DP MFP with OPC UA RT license 6ES7518-4AX00-1AC0; CPU 1518-4F PN/DP 6ES7518-4FP00-0AB0; CPU 1518F-4 PN/DP MFP 6ES7518-4FX00-1AB0; CPU 1518F-4 PN/DP MFP with OPC UA RT license 6ES7518-4FX00-1AC0; CPU 1518HF-4 PN 6ES7518-4JP00-0AB0; CPU 1518HF-4 PN 6ES7518-4JT10-0AB0; CPU 1518T-4 PN/DP 6ES7518-4TP00-0AB0; CPU 1518TF-4 PN/DP 6ES7518-4UP00-0AB0"
+  identity_fields:
+  - exact_product_line
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - cpu_variant
+  - engineering_software_version
+  - installed_modules
+  sources:
+  - https://cache.industry.siemens.com/dl/files/966/109988966/att_1329476/v2/s71500_iec_62443_4_2_conformity_en-US_en-US.pdf
+  - https://sieportal.siemens.com/en-ww/products-services/10204209
+  - https://sieportal.siemens.com/en-ww/products-services/10315610?tree=CatalogTree
+  - https://sieportal.siemens.com/cs-cz/products-services/10239932
+  - https://sieportal.siemens.com/en-au/products-services/10508631?tree=catalogTree
+  source_ids:
+  - SIEMENS-S7-1500-IEC62443-CPU-MODEL-SCOPE
+  - SIEMENS-S7-1500-CPU1511-1-PN
+  - SIEMENS-S7-1500-TECHNOLOGY-CPU-CATALOG
+  - SIEMENS-ET200SP-1514SP-CPU-CATEGORY
+  - SIEMENS-ET200SP-1514SP-2-PN
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Bounded model-identity record derived from Siemens Product Information
+    A5E54384186-AB, 01/2026, Table 1-1, which lists SIMATIC S7-1500 CPU
+    product names and article numbers in the document's firmware V3.1-or-
+    newer scope. The table also covers ET 200SP and ET 200pro CPUs; this
+    record includes the 38 standard/fail-safe/technology/redundant/multi-
+    function rows retained as SIMATIC S7-1500 product variants. The document
+    also has ET 200SP/ET 200pro rows: 1510SP/1512SP, 1514SP F/standard/T/TF
+    variants, and 1513pro/1516pro entries are excluded from this modular
+    S7-1500 family. Current SiePortal pages place CPU 1514SP variants in
+    the ET 200SP CPU catalogue (including the exact 1514SP-2 PN product
+    page), notwithstanding their appearance in the 01/2026 document's
+    table. SIPLUS-specific rows in Table 1-2 are also excluded. The earlier
+    "42 rows" count in this note was an inaccurate intermediate count; the
+    verified count from the 01/2026 (revision AB) PDF Table 1-1 is 38
+    retained S7-1500 modular rows and 12 excluded ET 200SP/pro rows (50
+    total). The 05/2025 (revision AA) PDF is no longer retrievable at the
+    /v1/ URL; the /v2/ URL serves revision AB.
+
+    This is a bounded list from one dated manufacturer document, not a claim
+    of an exhaustive current catalog or product lifecycle. The firmware
+    condition describes the scope of that document and is not evidence that
+    an installed CPU runs firmware V3.1 or later. Standard, fail-safe,
+    technology, fault-tolerant and high-availability designations are
+    retained as product identifiers, not as proof of an installed safety
+    function, redundancy configuration or achieved security level.
+
+    Exact installed order number, hardware revision, firmware, TIA Portal
+    version, project configuration, installed modules, enabled services and
+    vulnerability applicability remain UNKNOWN without asset-specific
+    evidence. No CVE mapping or security certification claim is made by
+    this family record. The generic SIEMENS-SIMATIC family remains a
+    descriptive umbrella entry; S7-1200 G2 remains a separate generation.
+
+    Current catalog cross-check (2026-11-10): the SiePortal CPU 1511-1 PN
+    page identifies article 6ES7511-1AL03-0AB0 and currently lists HW FS04,
+    firmware V4.1, and STEP 7/TIA Portal V21 for firmware V4.1 (V18 for
+    firmware V3.0 or higher). These are catalog attributes for that order
+    number, not evidence of firmware or TIA Portal installed at a site.
+    The separate technology-CPU catalogue and ET 200SP category were used
+    to check the current product-line split; the 42-order-number list above
+    remains a bounded 05/2025 document scope, not an exhaustive current
+    catalogue or lifecycle declaration.
+
+- id: MICROSOFT-WINDOWS-OT
+  vendor: Microsoft
+  products:
+  - Windows 10 IoT Enterprise LTSC
+  - Windows 11 IoT Enterprise LTSC
+  - Windows Server
+  - Windows Server 2012 R2 Standard
+  - Windows Server 2012 R2 Datacenter
+  - Windows Server 2016 Standard
+  - Windows Server 2016 Datacenter
+  identity_fields:
+  - edition
+  - release
+  - build
+  - servicing_channel
+  - support_status
+  lifecycle_reference: https://learn.microsoft.com/en-us/lifecycle/
+  source_ids:
+  - MICROSOFT-WINDOWS-IOT-ENTERPRISE
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Microsoft Windows host-platform identity reference covering Windows 10
+    IoT Enterprise LTSC, Windows 11 IoT Enterprise LTSC and Windows Server.
+    The MICROSOFT-WINDOWS-IOT-ENTERPRISE source
+    (https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/overview)
+    documents Windows IoT Enterprise product and lifecycle information; the
+    lifecycle_reference URL (https://learn.microsoft.com/en-us/lifecycle/)
+    is the Microsoft Lifecycle index. The knowledge/os_lifecycle/ files
+    carry bounded lifecycle records for Windows 10 IoT Enterprise LTSC 2021,
+    Windows 11 IoT Enterprise LTSC 2024 and Windows Server 2012 R2/2016
+    (Standard/Datacenter) with per-record source_evidence URLs (Microsoft
+    Lifecycle product pages, release-health pages, IoT product articles);
+    those product-specific evidence URLs are not duplicated as source_ids
+    here. This family record establishes the Windows OT host-platform
+    identity class and its product/lifecycle source; it does not establish
+    that any host has Windows installed, that a specific release (e.g. LTSC
+    2021 vs LTSC 2024, Server 2012 R2 vs 2016) is deployed, or that any
+    servicing channel, edition or support status applies to a particular
+    installation. Exact installed edition, release, build, servicing channel
+    and support status remain UNKNOWN without asset-specific evidence. The
+    'Windows Server' generic entry was desglosed into the four specific
+    versions covered by bounded lifecycle records in os_lifecycle/
+    (Server 2012 R2 Standard/Datacenter, Server 2016 Standard/Datacenter);
+    later releases (2019/2022/2025) are not included because no bounded
+    lifecycle records exist for them. No CVE mapping or security posture
+    is inferred.
+- id: UBUNTU-OT-HOST
+  vendor: Canonical
+  products:
+  - Ubuntu LTS
+  identity_fields:
+  - release
+  - kernel
+  - package_versions
+  - esm_status
+  lifecycle_reference: https://ubuntu.com/about/release-cycle
+  source_ids:
+  - CANONICAL-UBUNTU-LIFECYCLE
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Ubuntu host-platform identity reference. The CANONICAL-UBUNTU-LIFECYCLE
+    source (https://ubuntu.com/about/release-cycle) publishes the
+    release-specific standard, ESM and Legacy add-on maintenance boundaries
+    for Ubuntu LTS releases. The knowledge/os_lifecycle/ubuntu_lts.v1.yaml
+    file carries bounded lifecycle records for Ubuntu 22.04 LTS and 24.04 LTS
+    (Desktop and Server editions) with per-record source_evidence URLs
+    (release announcements, release notes, Ubuntu Pro page, release images);
+    those product-specific evidence URLs are not duplicated as source_ids
+    here. This family record establishes the Ubuntu LTS host-platform
+    identity class and its lifecycle source; it does not establish that any
+    host has Ubuntu installed, that a specific release (e.g. 22.04 vs 24.04)
+    is deployed, or that any ESM/Pro subscription or coverage tier applies
+    to a particular installation. Exact installed release, kernel, package
+    versions, architecture, edition and ESM status remain UNKNOWN without
+    asset-specific evidence. No CVE mapping or security posture is inferred.
+- id: DEBIAN-OT-HOST
+  vendor: Debian
+  products:
+  - Debian Stable
+  identity_fields:
+  - release
+  - kernel
+  - package_versions
+  - lts_status
+  lifecycle_reference: https://www.debian.org/releases/
+  source_ids:
+  - DEBIAN-RELEASES
+  - DEBIAN-SECURITY
+  - DEBIAN-LTS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Debian host-platform identity reference. The Debian Project publishes
+    stable/oldstable release lifecycle overview (DEBIAN-RELEASES), security
+    advisories and tracker (DEBIAN-SECURITY), and LTS coverage documentation
+    (DEBIAN-LTS) at the cited URLs. These sources establish the release,
+    security and LTS program boundaries of Debian Stable as a host-platform
+    identity class; they do not establish that any host has Debian installed,
+    that a specific release (e.g. Debian 12 Bookworm) is deployed, or that
+    any package, architecture or LTS/ELTS coverage tier applies to a
+    particular installation. Exact installed release, kernel, package
+    versions, architecture and LTS/ELTS status remain UNKNOWN without
+    asset-specific evidence. No dedicated Debian os_lifecycle record file
+    exists in this repository; Debian Stable appears here as a
+    product-family identity reference only, not as a bounded lifecycle
+    record. The knowledge/os_lifecycle/ coverage files list Debian
+    stable/oldstable, Debian LTS and third-party ELTS coverage as
+    not-yet-represented.
+- id: ROCKWELL-RSLINX-CLASSIC
+  vendor: Rockwell Automation
+  products:
+  - RSLinx Classic
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell RSLinx Classic software family. The ROCKWELL-PSIRT source is the
+    Rockwell trust-center advisories index; CISA-ICS-2026-09-01 is the CISA
+    advisory bulletin. Exact installed software version, host OS and
+    installed components remain UNKNOWN without asset-specific evidence.
+- id: ROCKWELL-REDUNDANCY-CONFIGURATION
+  vendor: Rockwell Automation
+  products:
+  - Redundancy Module Configuration Tool
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell Redundancy Module Configuration Tool. The ROCKWELL-PSIRT source
+    is the Rockwell trust-center advisories index; CISA-ICS-2026-09-01 is the
+    CISA advisory bulletin. Exact installed software version, host OS and
+    installed components remain UNKNOWN without asset-specific evidence.
+- id: ROCKWELL-FACTORYTALK-ACTIVATION
+  vendor: Rockwell Automation
+  products:
+  - FactoryTalk Activation Manager
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell FactoryTalk Activation Manager. The ROCKWELL-PSIRT source is the
+    Rockwell trust-center advisories index; CISA-ICS-2026-09-01 is the CISA
+    advisory bulletin. Exact installed software version, host OS and
+    installed components remain UNKNOWN without asset-specific evidence.
+- id: ROCKWELL-HISTORIAN-ME
+  vendor: Rockwell Automation
+  products:
+  - FactoryTalk Historian ME
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-PSIRT
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Rockwell FactoryTalk Historian ME. The ROCKWELL-PSIRT source is the
+    Rockwell trust-center advisories index; CISA-ICS-2026-09-01 is the CISA
+    advisory bulletin. Exact installed software version, host OS and
+    installed components remain UNKNOWN without asset-specific evidence.
+    The identity_fields were corrected from hardware-centric fields
+    (exact_model_or_catalog_number, firmware_version, hardware_revision)
+    to software-centric fields (exact_software_version, host_os,
+    installed_components) to match the other Rockwell software families
+    (RSLinx Classic, Redundancy Configuration, FactoryTalk Activation),
+    since FactoryTalk Historian ME is a software product, not a hardware
+    controller.
+- id: SCHNEIDER-MODICON-M340
+  vendor: Schneider Electric
+  products:
+  - Modicon M340 Controller
+  - Modicon M340 Communication Modules
+  - BMXP341000 processor module
+  - BMXP342000 processor module
+  - BMXP342010 processor module
+  - BMXP342020 processor module
+  - BMXP342030 processor module (discontinued 2024-07-31)
+  - BMXP3420302 processor module (documented replacement for BMXP342030)
+  identity_fields:
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - installed_communication_modules
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+  - https://www.se.com/ww/en/work/support/cybersecurity/security-notifications/
+  - https://www.se.com/us/en/download/document/DIA6ED2110104EN/
+  - https://www.se.com/us/en/product/BMXP342000/processor-modicon-m340-max-1024-discrete-256-analog-io-modbus/
+  - https://www.se.com/us/en/product/BMXP342020/processor-module-m340-max-1024-discrete-and-256-analog-i-o-modbus-ethernet/
+  - https://www.se.com/us/en/product/BMXP342030/processor-module-m340-max-1024-discrete-%2B-256-analog-i-o-ethernet-canopen/
+  - https://www.se.com/us/en/product/BMXP3420302/processor-modicon-m340-max-1024-discrete-256-analog-io-canopen-ethernet/
+  - https://download.se.com/files?p_Doc_Ref=DCE_M340_M580_X80&p_File_Name=BBV4528900.24_DeclarationOfComformity_M580_M340_X80.pdf&p_enDocType=Declaration+of+conformity
+  source_ids:
+  - CISA-ICS-2026-09-17
+  - SCHNEIDER-M340-CPU-CATALOG-2025
+  - SCHNEIDER-M340-BMXP342000
+  - SCHNEIDER-M340-BMXP342020
+  - SCHNEIDER-M340-BMXP342030
+  - SCHNEIDER-M340-BMXP3420302
+  - SCHNEIDER-M340-EC-DECLARATION
+  - SCHNEIDER-SECURITY-NOTIFICATIONS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Model-level identity refinement for the Modicon M340 family. Schneider's
+    M340 catalog DIA6ED2110104EN version 5.1, released 2025-01-01, describes
+    the platform and its processor/communication/module architecture. The
+    manufacturer's product pages identify BMXP342000 and BMXP342020 as M340
+    processors and BMXP3420302 as a processor with CANopen and Ethernet.
+    The BMXP342030 page explicitly marks that exact catalog reference
+    discontinued on 2024-07-31 and names BMXP3420302 as its replacement.
+    Schneider's EU declaration BBV4528900.24 (2024-02-25) identifies Modicon
+    M340 and M580 industrial programmable controllers and lists product
+    model references; only M340-relevant CPU identifiers are represented here.
+
+    Product identity and catalog availability are not proof of an installed
+    module, active communication service, firmware revision or configuration.
+    The source pages do not establish firmware version scope for the listed
+    M340 CPU models. Hardware revision, firmware, installed modules and
+    vulnerability applicability remain UNKNOWN unless supported asset evidence
+    and a matching model/version-specific advisory are available. Do not
+    transfer M580 advisories to M340 CPUs.
+- id: SCHNEIDER-MODICON-M580
+  vendor: Schneider Electric
+  products:
+  - Modicon M580 PAC/controller platform
+  - BMENOC0302 communication module
+  - BMENOC0302H communication module for severe environments
+  identity_fields:
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - installed_communication_modules
+  sources:
+  - https://www.se.com/uk/en/product/BMENOC0302/communication-module-modicon-m580-performance-ethernet-ip-modbus-tcp/
+  - https://www.se.com/us/en/product/BMENOC0302/communication-module-modicon-m580-performance-ethernet-ip-modbus-tcp/
+  - https://www.se.com/us/en/product/BMENOC0302H/communication-module-modicon-m580-performance-ethernet-ip-modbus-tcp-for-severe-environments/
+  - https://www.se.com/us/en/download/document/NNZ44174/
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-21-194-02
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-26-260-04
+  source_ids:
+  - SCHNEIDER-BMENOC0302
+  - SCHNEIDER-BMENOC0302-HIGH-PERFORMANCE
+  - SCHNEIDER-BMENOC0302H-HIGH-PERFORMANCE
+  - SCHNEIDER-BMENOC0302-NNZ44174-GUIDE
+  - CISA-ICSA-21-194-02
+  - CISA-ICSA-26-260-04
+  status: documented
+  automatic_testing: false
+  notes: >-
+    BMENOC0302 and BMENOC0302H are M580 performance communication modules
+    with embedded EtherNet/IP and Modbus TCP server/client. Schneider
+    separately lists HTTPS, IPsec IKEv2, SNMPv3 and NTPv4 features; BMENOC0302H
+    also lists Hot Standby. These features do not establish that Modbus traffic
+    itself uses TLS or the Modbus Security TCP/802 profile. Guide NNZ44174
+    version 01 (2025-08-01) covers both modules. Exact module, firmware,
+    configuration, exposed services and memory map remain site-specific and
+    UNKNOWN without evidence.
+- id: MITSUBISHI-GX-WORKS3
+  vendor: Mitsubishi Electric
+  products:
+  - GX Works3
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+  - https://www.mitsubishielectric.com/en/psirt/
+  source_ids:
+  - CISA-ICS-2026-09-17
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Mitsubishi Electric GX Works3 engineering software. The CISA-ICS-2026-09-17
+    source is the CISA advisory bulletin covering Mitsubishi Electric products.
+    The mitsubishielectric.com/en/psirt/ URL is the Mitsubishi Electric PSIRT
+    landing page (not curated as a separate source_id; it is an index, not a
+    product-specific advisory). Exact installed software version, host OS and
+    installed components remain UNKNOWN without asset-specific evidence.
+- id: HITACHI-ENERGY-FACTS
+  vendor: Hitachi Energy
+  products:
+  - FACTS Control Platform
+  identity_fields:
+  - exact_model_or_catalog_number
+  - software_version
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+  - https://www.hitachienergy.com/products-and-solutions/substations
+  source_ids:
+  - CISA-ICS-2026-09-17
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Hitachi Energy FACTS Control Platform. The CISA-ICS-2026-09-17 source is
+    the CISA advisory bulletin covering Hitachi Energy products. The
+    hitachienergy.com URL is the substations product portfolio landing page
+    (not curated as a separate source_id; it is a portfolio index, not a
+    product-specific advisory). Exact installed model/catalog number,
+    software version and installed components remain UNKNOWN without
+    asset-specific evidence.
+- id: ABB-EDGENIUS
+  vendor: ABB
+  products:
+  - ABB Ability Edgenius
+  identity_fields:
+  - exact_software_version
+  - host_os
+  - installed_components
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+  - https://global.abb/group/en/technology/cyber-security
+  source_ids:
+  - CISA-ICS-2026-09-17
+  status: documented
+  automatic_testing: false
+  notes: >-
+    ABB Ability Edgenius edge analytics platform. The CISA-ICS-2026-09-17
+    source is the CISA advisory bulletin covering ABB products. The
+    global.abb/group/en/technology/cyber-security URL is the ABB group
+    cyber-security landing page (not curated as a separate source_id; it is
+    a corporate index, not a product-specific advisory). Exact installed
+    software version, host OS and installed components remain UNKNOWN without
+    asset-specific evidence.
+- id: ABB-AC-800M
+  vendor: ABB
+  products:
+  - AC 800M programmable automation controllers
+  - AC 800M Control Platform
+  - "AC 800M CPU units: PM851AK01, PM856AK01, PM857K01, PM857K02, PM858K01, PM858K02, PM860AK01, PM862K01, PM862K02, PM863K01, PM863K02, PM866AK01, PM866AK02, PM867K01, PM867K02, PM891K01, PM891K02"
+  identity_fields:
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - software_version
+  - installed_components
+  sources:
+  - https://www.abb.com/global/en/areas/automation/control-systems/compact-product-suite/engineering
+  - https://search.abb.com/library/Download.aspx?DocumentID=3BSE042578&LanguageCode=en&DocumentPartId=&Action=Launch
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-22-074-01
+  - https://compacthardwareselector.automation.abb.com/products/type/pm-ac-800m
+  - https://compacthardwareselector.automation.abb.com/product/pm857k02
+  - https://compacthardwareselector.automation.abb.com/product/pm867k02
+  - https://www.abb.com/global/en/areas/automation/control-systems/safety-systems/high-integrity-controllers
+  source_ids:
+  - ABB-AC800M-ENGINEERING
+  - ABB-AC800M-CONTROLLERS
+  - CISA-ICSA-22-074-01
+  - ABB-AC800M-CPU-HARDWARE-SELECTOR
+  - ABB-AC800M-PM857K02-PRODUCT-PAGE
+  - ABB-AC800M-PM867K02-PRODUCT-PAGE
+  - ABB-AC800M-HIGH-INTEGRITY-CONTROLLERS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Model-level identity refinement for the AC 800M controller family.
+    ABB's System 800xA hardware selector version 6.2 lists 17 CPU SKU
+    variants: PM851AK01, PM856AK01, PM857K01/K02, PM858K01/K02,
+    PM860AK01, PM862K01/K02, PM863K01/K02, PM866AK01/K02,
+    PM867K01/K02 and PM891K01/K02. The selector distinguishes redundant
+    K02 variants and marks PM857, PM863 and PM867 variants as High
+    Integrity. ABB's product pages identify PM857K02 as article
+    3BSE088386R1 and PM867K02 as article 3BSE081638R1. ABB states that
+    High Integrity functionality requires the applicable SM812 module
+    and SIL-certified software; the CPU SKU alone does not prove a
+    deployed safety configuration or safety function.
+
+    The registry records catalog identity only. Exact installed CPU,
+    module combinations, SM812 presence, engineering software release,
+    controller firmware, application configuration, enabled services,
+    deployment and advisory applicability remain UNKNOWN without
+    asset-specific evidence. CISA ICSA-22-074-01 concerns specified
+    OPC Server for AC 800M software scope and is not a blanket finding
+    against every AC 800M CPU model.
+
+- id: ROCKWELL-LOGIX-PLATFORM-2026
+  vendor: Rockwell Automation
+  products:
+  - Logix Platform
+  - ControlLogix
+  - CompactLogix
+  - GuardLogix
+  - 'CompactLogix 5380 standard controllers: 5069-L306ER, 5069-L306ERM, 5069-L310ER, 5069-L310ERM, 5069-L310ER-NSE, 5069-L320ER, 5069-L320ERM, 5069-L320ERP, 5069-L330ER, 5069-L330ERM, 5069-L340ER, 5069-L340ERM, 5069-L340ERP, 5069-L350ERM, 5069-L380ERM, 5069-L3100ERM'
+  - 'Compact GuardLogix 5380 SIL 2/SIL 3 controller catalog families (5069-L306ER* through 5069-L3100ER* variants documented in 5069-TD0020-EN-P)'
+  - 'ControlLogix 5580 standard controllers: 1756-L81E, 1756-L82E, 1756-L83E, 1756-L84E, 1756-L85E'
+  - 'ControlLogix 5580 conformal-coated controllers: 1756-L81EK, 1756-L82EK, 1756-L83EK, 1756-L84EK, 1756-L85EK'
+  - 'ControlLogix-XT 5580 controllers: 1756-L81EXT, 1756-L82EXT, 1756-L83EXT, 1756-L84EXT, 1756-L85EXT'
+  - 'ControlLogix 5580 NSE controllers: 1756-L81E-NSE, 1756-L82E-NSE, 1756-L83E-NSE, 1756-L84E-NSE, 1756-L85E-NSE'
+  - 'ControlLogix 5580 process controllers: 1756-L81EP, 1756-L83EP, 1756-L85EP'
+  - 'GuardLogix 5580 safety controllers: 1756-L81ES, 1756-L82ES, 1756-L83ES, 1756-L84ES, 1756-L85ES'
+  identity_fields:
+  - exact_model_or_catalog_number
+  - firmware_version
+  - hardware_revision
+  - safety_variant
+  - conformal_coating_variant
+  - XT_or_NSE_variant
+  sources:
+  - https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+  - https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/compactlogix-5380-controllers.html
+  - https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/1756controllogix5580.html
+  - https://literature.rockwellautomation.com/idc/groups/literature/documents/td/5069-td002_-en-p.pdf
+  - https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td001_-en-p.pdf
+  - https://www.rockwellautomation.com/en-us/products/details.5069-L320ER.html
+  - https://www.rockwellautomation.com/en-us/products/details.1756-L81E.html
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-24-226-09
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-26-244-05
+  - https://www.rockwellautomation.com/en-us/trust-center/security-advisories.html
+  source_ids:
+  - ROCKWELL-LOGIX-5380-5580
+  - ROCKWELL-COMPACTLOGIX-5380-TECHNICAL-DATA
+  - ROCKWELL-CONTROLLOGIX-5580-TECHNICAL-DATA
+  - ROCKWELL-COMPACTLOGIX-5380-5069-L320ER
+  - ROCKWELL-CONTROLLOGIX-5580-1756-L81E
+  - ROCKWELL-CONTROLLOGIX-5580-PRODUCT-PAGE
+  - ROCKWELL-PSIRT
+  - CISA-ICSA-24-226-09
+  - CISA-ICSA-26-244-05
+  - CISA-ICS-2026-09-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Model-level identity refinement for CompactLogix/Compact GuardLogix 5380
+    and ControlLogix/GuardLogix 5580. Rockwell Technical Data 5069-TD0020-EN-P
+    (November 2023) enumerates the CompactLogix 5380 and Compact GuardLogix
+    5380 catalog-number families; Technical Data 1756-TD001W-EN-P
+    (October 2025) enumerates ControlLogix 5580 and GuardLogix 5580 standard,
+    safety, XT, NSE, process and conformal-coated variants. The exact model
+    discriminator is required; do not infer a model from family, port or
+    firmware alone. CompactLogix 5480, ControlLogix 5570 and 5590 remain
+    separate identities, not silently folded into these two model ranges.
+
+    The official product pages identify 5069-L320ER as a CompactLogix 5380
+    controller and 1756-L81E as a ControlLogix 5580 controller. Download
+    listings and product capabilities do not establish installed firmware
+    or enabled services. Firmware, hardware revision, installed modules,
+    deployment, configuration and advisory applicability remain UNKNOWN
+    without asset-specific evidence.
+- id: SIEMENS-INDUSTRIAL-EDGE-DEVICE-KIT
+  vendor: Siemens
+  products:
+  - Industrial Edge Device Kit - arm64
+  - Industrial Edge Device Kit - x86-64
+  advisories: [CVE-2026-44414, CVE-2026-44415]
+  identity_fields:
+  - exact_product_line
+  - architecture
+  - software_version
+  sources:
+  - https://cert-portal.siemens.com/productcert/html/ssa-377139.html
+  - https://www.siemens.com/cert/advisories
+  source_ids:
+  - SIEMENS-SSA-377139
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Siemens Industrial Edge Device Kit family. The SIEMENS-SSA-377139 source
+    (https://cert-portal.siemens.com/productcert/html/ssa-377139.html) is the
+    Siemens ProductCERT advisory page for this product. The
+    https://www.siemens.com/cert/advisories URL is the Siemens CERT advisories
+    index (not curated as a separate source_id; it is a landing page, not a
+    product-specific advisory). Exact installed architecture (arm64 vs x86-64),
+    software version and configuration remain UNKNOWN without asset-specific
+    evidence.
+- id: SIEMENS-SIMATIC-WINCC
+  vendor: Siemens
+  products:
+  - SIMATIC WinCC V7.5
+  - SIMATIC WinCC V8.0
+  - SIMATIC WinCC V8.1
+  advisories: [CVE-2026-59241]
+  identity_fields:
+  - exact_product_line
+  - software_version
+  - database_role_configuration
+  sources:
+  - https://cert-portal.siemens.com/productcert/html/ssa-550198.html
+  - https://www.siemens.com/cert/advisories
+  source_ids:
+  - SIEMENS-SSA-550198
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Siemens SIMATIC WinCC family (V7.5, V8.0, V8.1). The SIEMENS-SSA-550198
+    source (https://cert-portal.siemens.com/productcert/html/ssa-550198.html)
+    is the Siemens ProductCERT advisory page for this product. The
+    https://www.siemens.com/cert/advisories URL is the Siemens CERT advisories
+    index (not curated as a separate source_id; it is a landing page, not a
+    product-specific advisory). Exact installed WinCC version, database role
+    configuration and patch level remain UNKNOWN without asset-specific
+    evidence.
+- id: HONEYWELL-CONTROLEDGE-RTU
+  vendor: Honeywell
+  products:
+  - ControlEdge RTU
+  - "ControlEdge 2020 non-redundant controller: SC-UCMX02"
+  - "ControlEdge 2020 redundant controller: SC-UCNN11"
+  - "ControlEdge 2020 mixed I/O module: SC-UMIX01"
+  - "ControlEdge 2020 expansion end plates: SC-TEPR01 (right), SC-TEPL01 (left)"
+  - "Series C Foundation Fieldbus interface module FIM4: CC-PFB402"
+  - "Series C FIM4 IOTA: CC-TFB402"
+  - "Controller-resident licenses: SP-IHARTP, SP-MRUN01, SP-IWIO01, SP-LEPIU1"
+  - "Configuration-tool licenses: SP-EBLDR1, SP-MCALC1"
+  identity_fields:
+  - exact_product_line
+  - exact_model_or_catalog_number
+  - controller_role
+  - firmware_version
+  - installed_modules
+  - configuration_tool_version
+  - installed_license_catalog_numbers
+  - enabled_services
+  sources:
+  - https://process.honeywell.com/us/en/products/process-automation/remote-terminal-units-rtu/controledge-rtu
+  - https://prod-edam.honeywell.com/content/dam/honeywell-edam/pmt/hps/products/pmc/modular-systems/total-care-remote-services/pmt-hps-ControlEdge-RTU-Specifications-CE03-100-R174.pdf?download=false
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-20-175-02
+  - https://automation.honeywell.com/
+  source_ids:
+  - HONEYWELL-CONTROLEDGE-RTU
+  - HONEYWELL-CONTROLEDGE-RTU-SC03-300-R174
+  - HONEYWELL-INDUSTRIAL-AUTOMATION
+  - CISA-ICSA-20-175-02
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Model-level identity refinement for the ControlEdge 2020 RTU platform.
+    Honeywell specification SC03-300-174, Release 174, Version 1.0,
+    December 2022, lists SC-UCMX02 as the non-redundant controller with
+    28 mixed onboard I/O and 256 MB DRAM; SC-UCNN11 is the redundant
+    controller. SC-UMIX01 is a 28-channel mixed I/O module; SC-TEPR01
+    and SC-TEPL01 are right/left expansion end plates. The same sheet
+    lists Series C Foundation Fieldbus FIM4 module CC-PFB402 and IOTA
+    CC-TFB402, plus controller-resident and configuration-tool license
+    catalog numbers. These component and license identifiers are not
+    controller model substitutes.
+
+    Section 2.10.4 of the December 2022 sheet lists an ISASecure /
+    IEC 62443 conformity scope of Security Level 2 for SC-UCMX02 with
+    firmware R160 and SC-UCNN11 with firmware R150. This statement is
+    limited to those exact model/firmware pairs and the source document;
+    it is not evidence that a deployed controller runs those firmware
+    releases, that its required configuration is present, or that any
+    security level has been achieved on a particular installation.
+    Do not transfer the R160/R150 statement to other firmware releases,
+    hardware revisions or controller models.
+
+    The existing CISA ICSA-20-175-02 remains limited to the RTU release
+    scope stated by that advisory (R101, R110, R140, R150 and R151).
+    It is not extended to the firmware variants in the Honeywell
+    specification. Exact installed controller SKU, hardware/firmware,
+    I/O and FIM modules, licenses, ControlEdge Builder version,
+    configuration, enabled services and advisory applicability remain
+    UNKNOWN without asset-specific evidence.
+
+    The automation.honeywell.com Industrial Automation division portal
+    (checked 2026-11-14; HONEYWELL-INDUSTRIAL-AUTOMATION) features ControlEdge
+    RTU as its remote-terminal-unit product: portfolio-level corroboration
+    of the product line only. Honeywell's process-automation pages are
+    served from process.honeywell.com (e.g. the ControlEdge RTU product page
+    cited above; HONEYWELL-PROCESS-AUTOMATION), and the division portal
+    carries no Experion or DCS content; do not treat the division portal as
+    evidence of any installed RTU configuration.
+
+- id: EMERSON-DELTAV
+  vendor: Emerson
+  products:
+  - DeltaV automation platform
+  identity_fields:
+  - exact_product_line
+  - software_version
+  - installed_components
+  - host_os
+  sources:
+  - https://www.emerson.com/en/automation-systems/deltav
+  - https://www.emerson.com/en/automation-systems/distributed-control-systems-dcs/deltav-distributed-control-system
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-22-181-03
+  source_ids:
+  - EMERSON-DELTAV
+  - EMERSON-DELTAV-DCS
+  - CISA-ICSA-22-181-03
+  status: documented
+  automatic_testing: false
+  notes: >-
+    DeltaV platform identity only. CISA advisory applicability is component and
+    version scoped; exact DCS/SIS/SCADA component, software version and patch
+    state remain unknown without asset evidence.
+- id: EMERSON-OVATION
+  vendor: Emerson
+  products:
+  - Ovation automation platform
+  identity_fields:
+  - exact_product_line
+  - software_version
+  - installed_components
+  - host_os
+  sources:
+  - https://www.emerson.com/en/automation-systems/ovation
+  - https://www.emerson.com/en/automation-systems/distributed-control-systems-dcs/ovation-distributed-control-system
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-24-158-02
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-19-148-01
+  source_ids:
+  - EMERSON-OVATION
+  - EMERSON-OVATION-DCS
+  - CISA-ICSA-24-158-02
+  - CISA-ICSA-19-148-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Ovation platform identity only. The cited advisories are feature-pack,
+    controller and version specific; no applicability is inferred for an
+    unknown installation.
+- id: YOKOGAWA-CENTUM
+  vendor: Yokogawa
+  products:
+  - CENTUM process control platform
+  - CENTUM VP
+  - CENTUM CS/CS 3000
+  identity_fields:
+  - exact_product_line
+  - software_version
+  - installed_components
+  - host_os
+  sources:
+  - https://www.yokogawa.com/us/solutions/products-and-services/control/control-and-safety-system/distributed-control-systems-dcs/centum-vp/
+  - https://www.yokogawa.com/us/solutions/solutions/safety-risk-compliance/plant-security/product-security/
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-24-172-01
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-26-057-09
+  source_ids:
+  - YOKOGAWA-CENTUM-VP
+  - YOKOGAWA-PRODUCT-SECURITY
+  - CISA-ICSA-24-172-01
+  - CISA-ICSA-26-057-09
+  status: documented
+  automatic_testing: false
+  notes: >-
+    CENTUM family and generation context only. Exact release, controller,
+    Vnet/IP package, software component and patch state are required before any
+    advisory applicability claim.
+- id: BECKHOFF-TWINCAT
+  vendor: Beckhoff Automation
+  products:
+  - TwinCAT 3
+  - Beckhoff IPC/CX controllers
+  - EtherCAT terminals
+  identity_fields:
+  - exact_product_line
+  - model
+  - software_version
+  - build
+  - firmware_version
+  - installed_components
+  sources:
+  - https://www.beckhoff.com/en-us/products/automation/twincat/
+  - https://www.beckhoff.com/en-us/products/i-o/ethercat/
+  - https://infosys.beckhoff.com/content/1033/tc3_overview/9309844363.html
+  - https://www.ethercat.org/en/technology.html
+  source_ids:
+  - BECKHOFF-TWINCAT
+  - BECKHOFF-TWINCAT-NIC-DOCUMENTATION
+  - BECKHOFF-ETHERCAT
+  - ETHERCAT-ETG
+  status: documented
+  automatic_testing: false
+  notes: >-
+    TwinCAT is a PC-based automation software suite and is not an exact
+    hardware model. EtherCAT is recorded as the associated industrial Ethernet
+    technology, not proof that an unknown installation uses a particular
+    EtherCAT topology, controller, NIC or runtime configuration.
+- id: PHOENIX-PLCnext
+  vendor: Phoenix Contact
+  products:
+  - PLCnext Control
+  - AXC F 3152 (article 1069208)
+  - AXC F 2152 (article 2404267)
+  - PLCnext Engineer
+  - Axioline I/O
+  identity_fields:
+  - exact_product_line
+  - model
+  - software_version
+  - firmware_version
+  - installed_components
+  sources:
+  - https://www.phoenixcontact.com/en-pc/products/plcs-controllers-and-i-os
+  - https://www.phoenixcontact.com/en-pc/products/controller-axc-f-3152-1069208
+  - https://www.plcnext-community.net/about-plcnext-technology/plcnext-engineer/
+  - https://www.phoenixcontact.com/pi/products/2404267/pdf
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-19-155-01
+  source_ids:
+  - PHOENIX-PLCnext
+  - PROFIBUS-PROFINET-PI
+  - PHOENIX-AXCF3152
+  - PHOENIX-AXCF2152
+  - PHOENIX-PLCNEXT-ENGINEER
+  - CISA-ICSA-19-155-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Family and model identity only. Phoenix Contact documents PLCnext Control
+    and the listed article numbers separately. CISA ICSA-19-155-01 scopes its
+    findings to AXC F 2152 firmware 1.x and named articles; it does not establish
+    applicability to the whole PLCnext family or an unspecified installation.
+
+    The PLCnext Engineer engineering-software source is the
+    plcnext-community.net page to which the phoenixcontact.com/plcnextengineer
+    vanity URL redirects (two-hop 302 chain verified 2026-11-14;
+    PHOENIX-PLCNEXT-ENGINEER). The phoenixcontact.com product pages for
+    article 1046008 were bot-blocked from the research environment on that
+    date, so the community page is the registered canonical URL.
+- id: OMRON-SYSMAC
+  vendor: OMRON
+  products:
+  - Sysmac automation platform
+  - NX/NJ controllers
+  - NJ501/NJ101 CPU Units
+  - "NJ501 CPU Unit models: NJ501-1500, NJ501-1400, NJ501-1300"
+  - NX102 CPU Units
+  - "NX102 standard CPU Unit models: NX102-1200, NX102-1100, NX102-1000, NX102-9000"
+  - "NX102 Database Connection CPU Unit models: NX102-1220, NX102-1120, NX102-1020, NX102-9020"
+  - "NX102 time-series data collection variants: NX102-1220-DH, NX102-1120-DH, NX102-1020-DH, NX102-9020-DH"
+  - NX701 Database Connection CPU Units
+  - "NX701 OPC UA CPU Unit models: NX701-1700, NX701-1600"
+  - "NX701 Database Connection models: NX701-1720, NX701-1620"
+  - "NX701 time-series data collection variants: NX701-1720-DH, NX701-1620-DH"
+  - Sysmac Studio engineering software
+  identity_fields:
+  - exact_product_line
+  - model
+  - software_version
+  - firmware_version
+  - installed_components
+  sources:
+  - https://www.ia.omron.com/support/guide/454/introduction.html
+  - https://www.ia.omron.com/products/family/3077/specification.html
+  - https://www.ia.omron.com/products/family/3075/lineup.html
+  - https://www.ia.omron.com/products/family/3705/lineup.html
+  - https://www.ia.omron.com/products/family/3698/lineup.html
+  - https://www.ia.omron.com/products/family/3436/lineup.html
+  - https://www.ia.omron.com/products/family/3436/download/catalog.html
+  - https://assets.omron.eu/downloads/latest/manual/en/w588_nj_nx-series_opc_ua_cpu_units_users_manual_en.pdf
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-22-314-08
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-22-179-02
+  source_ids:
+  - OMRON-SYSMAC-CONTROLLERS
+  - OMRON-NJ501-CPU-LINEUP
+  - OMRON-NX102-CPU-LINEUP
+  - OMRON-NX701-CPU-LINEUP
+  - OMRON-NX701-OPC-UA-CPU-LINEUP
+  - OMRON-NX701-CPU-CATALOG-INDEX
+  - OMRON-NJNX-OPC-UA-CPU-USER-MANUAL
+  - OMRON-SYSMAC-STUDIO-SOFTWARE
+  - CISA-ICSA-22-314-08
+  - CISA-ICSA-22-179-02
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Model-level identity refinement for selected NJ/NX controller families.
+    OMRON's NJ501 lineup (last updated 2024-12-09) lists NJ501-1500,
+    NJ501-1400 and NJ501-1300. The NX102 lineup (last updated 2026-04-14)
+    lists standard CPU models NX102-1200/-1100/-1000/-9000 and Database
+    Connection models NX102-1220/-1120/-1020/-9020; the corresponding
+    -DH variants are identified as products equipped with a time-series
+    data collection system. The NX701 Database Connection lineup (last
+    updated 2024-12-16) lists NX701-1720 and NX701-1620 with matching
+    -DH time-series data collection variants. The separate NX701 CPU Unit
+    lineup identifies OPC UA-supported standard CPU models NX701-1700 and
+    NX701-1600. Keep these 1[]00 models distinct from the 1[]20 Database
+    Connection models. The W588 OPC UA User's Manual applies to NX701-1□□□
+    Unit Version 1.24 or later and Sysmac Studio Version 1.44 or later. It
+    documents OPC UA server capability but does not prove that the service
+    is configured or enabled on an asset. These lists identify catalog
+    models only and do not prove installed hardware, firmware or service
+    exposure.
+
+    The existing /products/family/3077/specification.html URL is the
+    Sysmac Studio Ver.1 automation software page, not a PLC specification
+    page; OMRON last updated it 2026-10-01. Sysmac Studio is an integrated
+    engineering environment for NJ/NX/NY controllers. Exact installed
+    software version and host qualification remain separate identity data.
+    Protocol and controller capability statements do not establish that
+    EtherCAT, EtherNet/IP, OPC UA or any other service is enabled or exposed.
+
+    NJ/NX controller model, hardware/firmware revision, installed modules,
+    Sysmac Studio version, configuration, deployment and advisory
+    applicability remain UNKNOWN without asset-specific evidence. The
+    cited CISA advisories retain their own product/version scope and are
+    not extended to every NJ/NX CPU in this family.
+
+- id: WAGO-PFC
+  vendor: WAGO
+  products:
+  - WAGO PFC controllers
+  - PFC200
+  - PFC300
+  - WAGO-I/O-SYSTEM
+  - WAGO edge controllers
+  identity_fields:
+  - exact_product_line
+  - model
+  - software_version
+  - firmware_version
+  - enabled_services
+  sources:
+  - https://www.wago.com/us/products/automation-technology
+  - https://www.wago.com/us/pfc200
+  - https://www.wago.com/global/products/automation-technology/discover-plcs/pfc300
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-20-065-01
+  source_ids:
+  - WAGO-AUTOMATION
+  - WAGO-PFC200
+  - WAGO-PFC300
+  - CISA-ICSA-20-065-01
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Family and variant identity only. WAGO product pages document PFC200 and
+    PFC300 capabilities and interfaces at product/variant scope. CISA ICSA-20-
+    065-01 concerns specified WAGO I/O-CHECK and PFC100/PFC200 scope; it does
+    not establish vulnerability applicability to PFC300 or an unspecified
+    controller, firmware or deployment.
+
+- id: GENERIC-CONSUMER-SMART-TV
+  vendor: UNKNOWN
+  products:
+  - Network-connected smart television (consumer IoT device class)
+  identity_fields:
+  - exact_model_or_catalog_number
+  - software_version
+  - installed_components
+  sources:
+  - https://www.etsi.org/deliver/etsi_en/303600_303699/303645/03.01.03_60/en_303645v030103p.pdf
+  - https://csrc.nist.gov/pubs/ir/8425/final
+  source_ids:
+  - ETSI-EN-303645-2024
+  - NIST-IR-8425
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Generic consumer-IoT class only. ETSI identifies smart televisions as
+    consumer IoT examples and NIST IR 8425 defines a consumer IoT cybersecurity
+    profile. These sources do not identify a vendor, exact model, firmware,
+    software support status, vulnerability or privacy behavior for any device.
+    Those details remain UNKNOWN until independently evidenced.
+- id: OPENPLC-RUNTIME
+  vendor: OpenPLC
+  products:
+  - OpenPLC Runtime version 2
+  - OpenPLC Runtime version 3
+  - OpenPLC Runtime version 4
+  identity_fields:
+  - exact_product_line
+  - runtime_generation
+  - software_version
+  - host_os
+  - target_hardware
+  sources:
+  - https://github.com/thiagoralves/OpenPLC_v2
+  - https://github.com/thiagoralves/OpenPLC_v3
+  - https://github.com/Autonomy-Logic/openplc-runtime
+  - https://github.com/Autonomy-Logic/openplc-runtime/releases/tag/v4.3.2
+  - https://github.com/Autonomy-Logic/openplc-runtime/blob/main/docs/SECURITY.md
+  - https://github.com/Autonomy-Logic/openplc-runtime/blob/main/docs/EDITOR_INTEGRATION.md
+  source_ids:
+  - OPENPLC-RUNTIME-V2-GITHUB
+  - OPENPLC-RUNTIME-V3-GITHUB
+  - OPENPLC-RUNTIME-V4-GITHUB
+  - OPENPLC-RUNTIME-V4-RELEASE-4-3-2
+  - OPENPLC-RUNTIME-V4-SECURITY
+  - OPENPLC-RUNTIME-V4-EDITOR-INTEGRATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Family-level identity only. Official repositories identify Runtime
+    generations 2, 3 and 4; the v3 repository states that v3 is end of life
+    and replaced by v4. Runtime v4 is a headless service with a Python/Flask
+    REST API and a C/C++ PLC execution core. Vendor documentation describes
+    an HTTPS REST endpoint on TCP/8443 with JWT authentication and support
+    for amd64, arm64 and armv7 binaries. The Editor integration documentation
+    describes program upload, compilation, execution start/stop, status and
+    log retrieval, plus a WebSocket debug interface that can force variables.
+    Treat this as an engineering/operational control plane, not passive
+    read-only telemetry or a network-discovery interface.
+
+    Vendor documentation states that default TLS certificates are self-signed
+    and the Editor integration defaults to disabling certificate verification
+    unless configured otherwise. HTTPS alone therefore does not establish
+    authenticated server identity in that default arrangement. The vendor
+    security page also documents no API rate limiting, no account lockout,
+    limited audit trail, no encryption or integrity guarantee for the stored
+    source project, and unauthenticated disclosure of project name/timestamp
+    through UDP discovery on port 33333. These are vendor-published statements
+    checked on 2026-11-09, not independent tests of a deployed installation.
+
+    Runtime v4.3.2 was published on 2026-11-02 and was the latest stable
+    release returned by the upstream release listing checked on 2026-11-09.
+    Release metadata does not prove an installed asset version. Exact runtime
+    release/build, host OS, target hardware, configuration, exposed services,
+    patch state and deployment remain UNKNOWN until supported asset evidence
+    supplies them. No CVE or advisory applicability is asserted by this
+    family record.
+
+- id: OPENPLC-EDITOR
+  vendor: OpenPLC
+  products:
+  - OpenPLC Editor v4 desktop IDE
+  identity_fields:
+  - exact_product_line
+  - software_version
+  - host_os
+  - host_architecture
+  - target_runtime_generation
+  - installed_components
+  sources:
+  - https://github.com/Autonomy-Logic/openplc-editor
+  - https://github.com/Autonomy-Logic/openplc-editor/blob/main/package.json
+  - https://github.com/Autonomy-Logic/openplc-editor/releases/tag/v4.3.4
+  - https://github.com/Autonomy-Logic/openplc-runtime/blob/main/docs/EDITOR_INTEGRATION.md
+  source_ids:
+  - OPENPLC-EDITOR-V4-README
+  - OPENPLC-EDITOR-V4-PACKAGE
+  - OPENPLC-EDITOR-V4-RELEASE-4-3-4
+  - OPENPLC-RUNTIME-V4-EDITOR-INTEGRATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Separate desktop engineering IDE, not the PLC runtime. The Editor repository
+    identifies the application as an IDE for creating programs for OpenPLC
+    Runtime. Package metadata checked on 2026-11-09 identifies version 4.3.4,
+    publisher Autonomy Logic and license GPL-3.0-only; the v4.3.4 release was
+    published on 2026-11-03. The project README describes Windows, macOS and
+    Linux release builds for x64 and ARM64. Node.js 22 is listed for the
+    development/preview workflow and is not asserted as an end-user runtime
+    prerequisite.
+
+    The Runtime integration document describes separate v3 and v4 upload
+    formats and Runtime v4 communication over HTTPS with JWT. The Editor
+    controls an engineering workflow; the paired Runtime exposes program
+    upload, execution control and debugging. Neither the Editor version nor
+    its presence establishes the Runtime version, installed target, active
+    connection, firmware, vulnerabilities or deployment state. Those remain
+    UNKNOWN without operator-supplied asset evidence.
+
+
+- id: MITSUBISHI-MELSEC-PLC
+  vendor: Mitsubishi Electric
+  products:
+  - MELSEC iQ-R Series programmable controllers
+  - MELSEC iQ-F Series compact programmable controllers
+  - MELSEC-Q Series programmable controllers
+  - MELSEC-L Series programmable controllers
+  - MELSEC-F Series programmable controllers
+  - MELSEC iQ-R CPU modules R00CPU, R01CPU, R02CPU, R04CPU, R08CPU, R16CPU, R32CPU, R120CPU
+  - MELSEC iQ-R network CPU modules R04ENCPU, R08ENCPU, R16ENCPU, R32ENCPU, R120ENCPU
+  - MELSEC iQ-F CPU modules FX5U, FX5UC, FX5UJ, FX5S
+  - MELSEC-Q universal CPU models Q03UDVCPU, Q04UDVCPU, Q06UDVCPU, Q13UDVCPU, Q26UDVCPU
+  - MELSEC-L CPU models L02SCPU, L02CPU, L06CPU, L26CPU
+  - MELSEC-F legacy CPU families FX3S, FX3G, FX3GC, FX3U, FX3UC
+  identity_fields:
+  - exact_product_line
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - software_version
+  - installed_communication_modules
+  sources:
+  - https://www.mitsubishielectric.com/fa/products/cnt/plc/
+  - https://www.mitsubishielectric.com/fa/products/cnt/plcr/pmerit/cpu/cpu.html
+  - https://www.mitsubishielectric.com/fa/products/cnt/plcf/pmerit/cpu/index.html
+  - https://fa-faq.mitsubishielectric.com/fa/products/cnt/plcq/pmerit/cpu/index.html
+  - https://us.mitsubishielectric.com/fa/en/products/cnt/programmable-controllers/melsec-l-series/cpu/
+  - https://us.mitsubishielectric.com/fa/en/products/cnt/programmable-controllers/selection-guide/
+  - https://www.mitsubishielectric.com/psirt/vulnerability/index.html
+  source_ids:
+  - MITSUBISHI-MELSEC-PORTFOLIO
+  - MITSUBISHI-MELSEC-IQR-CPU
+  - MITSUBISHI-MELSEC-IQF-CPU
+  - MITSUBISHI-MELSEC-Q-CPU
+  - MITSUBISHI-MELSEC-L-CPU
+  - MITSUBISHI-PLC-SELECTION-GUIDE
+  - MITSUBISHI-PSIRT-VULNERABILITY-INDEX
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Product identity record for Mitsubishi Electric MELSEC programmable
+    controller families. Official product pages identify iQ-R, iQ-F, Q, L
+    and F series and list the CPU model identifiers above. iQ-R includes
+    general-purpose and embedded-network CPU variants; iQ-F CPU documentation
+    identifies FX5U, FX5UC, FX5UJ and FX5S; Q and L CPU pages provide their
+    respective model lists. The selection guide identifies FX3S, FX3G/FX3GC
+    and FX3U/FX3UC as MELSEC-F generation variants. These are catalog identities,
+    not evidence that any specific model is installed or connected.
+
+    Mitsubishi's PSIRT vulnerability index and disclosure policy establish
+    the vendor's advisory publication channel, not vulnerability applicability
+    to any particular MELSEC model. No CVE or advisory mapping is asserted
+    by this record. Exact catalog number, hardware revision, firmware,
+    engineering software version, modules and configuration remain UNKNOWN
+    unless supported asset evidence supplies them. Lifecycle status is not
+    inferred for the entire series; consult exact model-level sales-status
+    data and the applicable regional catalog.
+
+- id: SIEMENS-SIMATIC-S7-1200-G2
+  vendor: Siemens
+  products:
+  - SIMATIC S7-1200 G2 programmable logic controller
+  - CPU 1212C standard CPU variants
+  - CPU 1214C standard CPU variants
+  - CPU 1212FC fail-safe CPU variants
+  - CPU 1214FC fail-safe CPU variants
+  - 6ES7212-1BG50-0XB0
+  - 6ES7212-1AG50-0XB0
+  - 6ES7212-1HG50-0XB0
+  - 6ES7214-1BH50-0XB0
+  - 6ES7214-1AH50-0XB0
+  - 6ES7214-1HH50-0XB0
+  - 6ES7212-1AF50-0XB0
+  - 6ES7212-1HF50-0XB0
+  - 6ES7214-1AF50-0XB0
+  - 6ES7214-1HF50-0XB0
+  identity_fields:
+  - exact_product_line
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - TIA_Portal_version
+  - installed_modules
+  sources:
+  - https://support.industry.siemens.com/cs/attachments/109972011/S71200_G2_system_manual_en-US.pdf
+  - https://www.siemens.com/en-us/products/simatic/s7-1200-g2/
+  - https://sieportal.siemens.com/en-ww/products-services/10594019?tree=CatalogTree
+  source_ids:
+  - SIEMENS-S7-1200-G2-SYSTEM-MANUAL
+  - SIEMENS-S7-1200-G2-PRODUCT-PAGE
+  - SIEMENS-S7-1200-G2-CPU-CATALOG
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Separate second-generation product identity. Siemens System Manual
+    A5E52923928-AA, V1.0 (01/2025), lists CPU 1212C, CPU 1214C, fail-safe
+    CPU 1212FC and CPU 1214FC variants with the exact article numbers above.
+    The same manual states TIA Portal V20 and later supports configuration
+    and programming of S7-1200 G2; older TIA Portal versions do not support
+    this family. Siemens' product page explicitly states S7-1200 G2 is not
+    hardware-compatible with the previous S7-1200 family. Do not normalize
+    G2 and earlier S7-1200 hardware as interchangeable or treat their
+    firmware/version domains as shared.
+
+    These are manufacturer product identifiers, not evidence of a deployed
+    CPU. Installed article number, hardware revision, firmware, TIA Portal
+    version, configuration, modules and vulnerability applicability remain
+    UNKNOWN unless supplied by asset evidence. No CVE or advisory mapping
+    is asserted by this identity record.
+
+- id: ROCKWELL-CONTROLLOGIX-5590
+  vendor: Rockwell Automation
+  products:
+  - ControlLogix 5590 standard/safety controllers
+  - ControlLogix 5590 controllers 1756-L902TS, 1756-L905TS, 1756-L908TS, 1756-L915TS, 1756-L925TS, 1756-L950TS, 1756-L980TS, 1756-L9SP
+  - ControlLogix-XT 5590 controllers 1756-L902TSXT, 1756-L905TSXT, 1756-L908TSXT, 1756-L915TSXT, 1756-L925TSXT, 1756-L950TSXT, 1756-L980TSXT, 1756-L9SPXT
+  - ControlLogix-XT 5590 process controllers 1756-L905TPSXT, 1756-L915TPSXT, 1756-L950TPSXT, 1756-L980TPSXT
+  identity_fields:
+  - exact_model_or_catalog_number
+  - hardware_revision
+  - firmware_version
+  - safety_variant
+  - XT_environmental_variant
+  - installed_communication_modules
+  sources:
+  - https://literature.rockwellautomation.com/idc/groups/literature/documents/td/1756-td001_-en-p.pdf
+  - https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/1756-controllogix-5590.html
+  - https://www.rockwellautomation.com/en-us/products/details.1756-L902TS.html
+  - https://www.rockwellautomation.com/en-us/products/details.1756-L902TSXT.html
+  source_ids:
+  - ROCKWELL-CONTROLLOGIX-5580-TECHNICAL-DATA
+  - ROCKWELL-CONTROLLOGIX-5590-PRODUCT-PAGE
+  - ROCKWELL-CONTROLLOGIX-5590-1756-L902TS
+  - ROCKWELL-CONTROLLOGIX-5590-1756-L902TSXT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Distinct ControlLogix generation. Rockwell Technical Data publication
+    1756-TD001W-EN-P (October 2025) lists ControlLogix 5590 standard
+    controllers 1756-L902TS, L905TS, L908TS, L915TS, L925TS, L950TS,
+    L980TS and L9SP; XT models append XT; process XT models use the
+    1756-L...TPSXT identifiers. Rockwell's product page describes the
+    5590 as a new ControlLogix generation and provides product-level
+    information for the 1756-L902TS and 1756-L902TSXT examples.
+
+    This family must not be normalized as 5580 or 5570 based only on the
+    shared 1756 prefix or ControlLogix brand. The exact catalog number is
+    required to distinguish standard, safety, XT and process variants.
+    Installed hardware revision, firmware, Studio 5000 version, actual
+    enabled services, configuration and advisory applicability remain
+    UNKNOWN without asset-specific evidence. Product catalog material does
+    not prove a deployed controller or its cybersecurity posture.
+
+- id: FREERTOS-RTOS
+  vendor: FreeRTOS
+  products:
+  - FreeRTOS kernel
+  - FreeRTOS LTS libraries
+  identity_fields:
+  - exact_release
+  - library_components
+  - port_or_board
+  - toolchain
+  - target_architecture
+  - vendor_fork
+  sources:
+  - https://www.freertos.org/
+  - https://www.freertos.org/Why-FreeRTOS/FAQs/Long-term-support/
+  - https://developer.freertos.org/Documentation/03-Libraries/01-Library-overview/03-LTS-libraries/01-LTS-libraries
+  - https://www.freertos.org/Documentation/02-Kernel/01-About-the-FreeRTOS-kernel/03-Download-freeRTOS/01-DownloadFreeRTOS
+  source_ids:
+  - FREERTOS-OVERVIEW
+  - FREERTOS-LTS
+  - FREERTOS-LTS-LIBRARIES
+  - FREERTOS-DOWNLOAD-LTS-PACKAGE
+  status: documented
+  automatic_testing: false
+  notes: >-
+    FreeRTOS kernel identity is separate from LTS library coverage, vendor
+    ports, board support and application qualification. The reviewed LTS
+    library page identifies the 202604.00 LTS set, last updated 2026-04-29,
+    with listed components maintained at least until 2028-04-30; it also
+    states that the kernel and TCP stack retain their original quality
+    requirements rather than the LTS library checklist. The separate
+    Download FreeRTOS page lists package 202604.01 as an LTS package
+    containing the LTS libraries, kernel and IoT libraries without example
+    projects. The 202604.00 library-set version and 202604.01 download-package
+    version are distinct published identifiers. Neither proves that a
+    particular firmware image, vendor port, board support package or
+    deployed target uses either release. Exact release, components, target
+    architecture and deployment remain UNKNOWN without asset evidence.
+- id: SIEMENS-SIMATIC-IPC-OS
+  vendor: Siemens
+  products:
+  - SIMATIC IPC operating-system packages
+  - Windows 11 IoT Enterprise 2024 LTSC packages for SIMATIC IPC
+  - SIMATIC Industrial OS
+  identity_fields:
+  - exact_ip_model
+  - os_package_or_release
+  - architecture
+  - driver_bundle
+  - qualification_scope
+  sources:
+  - https://support.industry.siemens.com/cs/document/109978320/simatic-ipc-operating-system-packages-with-windows-11-iot-enterprise-2024-ltsc?dti=0&dl=en&lc=de-UZ
+  - https://support.industry.siemens.com/cs/document/109978461/simatic-industrial-os-4-1?dti=0&lc=en-US
+  - https://support.industry.siemens.com/cs/attachments/109978878/ipc_industrial_os_product_information_enUS_en-US.pdf
+  - https://sieportal.siemens.com/en-ae/products-services/10398862
+  - https://sieportal.siemens.com/en-th/products-services/10527609
+  - https://sieportal.siemens.com/en-ww/products-services/10543414?tree=CatalogTree
+  - https://sieportal.siemens.com/en-au/products-services/10573683?tree=CatalogTree
+  - https://cache.industry.siemens.com/dl/files/190/109817190/att_1135086/v4/simatic_ipc_windows_11_user_manual_enUS_en-US.pdf
+  source_ids:
+  - SIEMENS-IPC-OS-PACKAGES
+  - SIEMENS-SIMATIC-INDUSTRIAL-OS-4-1
+  - SIEMENS-SIMATIC-INDUSTRIAL-OS-4-1-PRODUCT-INFO
+  - SIEMENS-SIMATIC-IPC-OS-PACKAGE-PORTFOLIO
+  - SIEMENS-SIMATIC-IPC-BX-21A-OS-PACKAGE
+  - SIEMENS-SIMATIC-IPC-RW-545A-OS-PACKAGE
+  - SIEMENS-SIMATIC-IPC-RC-545A-OS-PACKAGE
+  - SIEMENS-SIMATIC-IPC-WINDOWS11-MANUAL
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Siemens package and qualification identity only. The January 2025
+    SIMATIC Industrial OS V4.1 product information identifies article
+    6ES7648-6LA81-0YA8 and explicitly releases IPC127E, IPC547G, PX-39A,
+    IPC227E, IPC647E, BX-59A, IPC227G/277G, RS-828A, IPC427E/477E,
+    BX-39A and BX-21A. IPC227E requires BIOS V20.0x.07 or later and
+    specified C-States/xHCI settings; older E-series devices were not
+    tested. Current SiePortal product pages separately list Windows 11
+    IoT Enterprise LTSC 2024 package numbers: 6ES7648-6WE11-2YA0 for
+    BX-21A and 6ES7648-6WF11-0YA0 for RC-545A/RW-545A. License-only
+    COA variants include 6ES7648-6WE21-0YA0 (IPC Entry) and
+    6ES7648-6WE21-2YA0 (IPC High-End). These are OS-package order
+    numbers, not IPC hardware models. Siemens Windows 11 operating
+    instructions 08/2025 describe the factory image's software and
+    driver categories. None of these records proves the installed OS
+    image, exact driver bundle, BIOS, patch state or application
+    compatibility of an individual asset.
+
+    Direct retrieval check on 2026-11-10: Siemens support article 109978320
+    (Windows 11 IoT Enterprise 2024 LTSC) and article 109978461 (Industrial
+    OS 4.1) returned HTTP 403. The companion 109978878 product-information
+    attachment appeared in Siemens' official search index, but direct PDF
+    screenshot retrieval also returned 403; its indexed text was not
+    visually verified. The exact Windows 11 package variants above remain
+    supported by their separate model-specific SiePortal product records.
+    Keep the blocked support articles as open retrieval items and do not
+    treat the indexed attachment as a substitute for a visually inspected
+    qualification document.
+
+- id: BR-AUTOMATION-X20-PLC
+  vendor: B&R Industrial Automation
+  products:
+  - B&R X20 PLC system
+  - X20CP1485-1 standard CPU
+  - X20cCP1684 coated CPU
+  - X20cCP3687X coated CPU
+  identity_fields:
+  - exact_model_or_material_number
+  - X20_or_X20c_variant
+  - firmware_version
+  - Automation_Studio_version
+  - installed_interface_modules
+  sources:
+  - https://www.br-automation.com/en/downloads/control-and-io-systems/x20-system/data-sheets/x20-plc/
+  - https://www.br-automation.com/en-us/products/plc-systems/x20-system/x20-plc/x20cp1485-1/
+  - https://www.br-automation.com/en/products/plc-systems/x20-system-coated/x20-plc/
+  source_ids:
+  - BR-X20-CPU-DATASHEETS
+  - BR-X20CP1485-1
+  - BR-X20-COATED-PLC
+  status: documented
+  automatic_testing: false
+  notes: >-
+    B&R identifies X20CP1485-1 as an X20 CPU with Ethernet, POWERLINK,
+    USB and X2X Link interfaces; its product page lists the specific
+    technical and environmental attributes. The coated X20c product page
+    separately lists X20cCP1684 and X20cCP3687X. Keep standard X20 and
+    coated X20c variants distinct. The X20 CPU datasheet index lists
+    English version 1.20 dated 2025-04-25, but its linked PDF could not
+    be retrieved in this review; no additional CPU order numbers were
+    transcribed from that PDF. Exact installed model, firmware, Automation
+    Studio version, interface modules and vulnerability applicability
+    remain UNKNOWN without asset evidence.
+
+- id: BOSCH-REXROTH-CTRLX-CORE
+  vendor: Bosch Rexroth
+  products:
+  - ctrlX CORE X2
+  - ctrlX CORE X3
+  - ctrlX COREplus X3
+  - ctrlX COREplus X5
+  - ctrlX COREplus X7
+  identity_fields:
+  - exact_product_designation
+  - type_code
+  - material_number
+  - hardware_revision
+  - ctrlX_OS_version
+  - installed_apps_and_function_packages
+  - runtime_release
+  sources:
+  - https://apps.boschrexroth.com/microsites/ctrlx-automation/en/portfolio/ctrlx-core/
+  - https://apps.boschrexroth.com/microsites/ctrlx-automation/files/ctrlx/Downloadable%20Assets/Product%20Information/ctrlX%20CORE/DC-AE_ctrlX_CORE_Product_information_EN_202411_media.pdf
+  - https://docs.automation.boschrexroth.com/pdf/document/ID1723541_130434617?filename=ctrlX+CORE+X2+X3+Controls%2C+Operating+Instructions&lang=eng
+  source_ids:
+  - BOSCH-REXROTH-CTRLX-CORE-PORTFOLIO
+  - BOSCH-REXROTH-CTRLX-CORE-PRODUCT-INFO
+  - BOSCH-REXROTH-CTRLX-CORE-X2X3-MANUAL
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Bosch Rexroth's portfolio page and November 2024 product information
+    identify ctrlX CORE X3, ctrlX COREplus X3, X5 and X7; the March 2025
+    Edition 08 operating instructions cover ctrlX CORE X2/X3 and explain
+    the COREX-C type-code scheme. The example type plate shows material
+    number R911401940 as an example only, not as the material number for
+    all units. Function packages, installed apps, runtime release,
+    ctrlX OS version, exact device type code and material number must be
+    collected from the individual asset; no deployed configuration,
+    EtherCAT topology, security posture or vulnerability applicability
+    is inferred from family identity.
+
+- id: ABB-AC500-V3-PLC
+  vendor: ABB
+  products:
+  - ABB AC500 V3 PLC platform
+  - PM5630-2ETH
+  - PM5650-2ETH
+  - PM5670-2ETH
+  - PM5675-2ETH
+  - PM5680-2ETH
+  - PM5685-2ETH
+  - PM5630-2ETH-XC
+  - PM5650-2ETH-XC
+  - PM5670-2ETH-XC
+  - PM5675-2ETH-XC
+  identity_fields:
+  - exact_processor_module_type
+  - order_code_and_product_revision
+  - terminal_base_model
+  - firmware_version
+  - automation_builder_version
+  - installed_communication_and_safety_modules
+  - XC_variant
+  sources:
+  - https://en.help.plc.abb.com/plc_product_family.html
+  - https://en.help.plc.abb.com/differentiation_v2_v3.html
+  - https://en.help.plc.abb.com/PM56XX.html
+  - https://en.help.plc.abb.com/PM56XX_ordering_data.html
+  - https://en.help.plc.abb.com/PM56XX_technical_data.html
+  source_ids:
+  - ABB-AC500-PLC-FAMILY
+  - ABB-AC500-V2-V3-DISTINCTION
+  - ABB-AC500-V3-PM56XX-MODELS
+  - ABB-AC500-V3-PM56XX-ORDERING
+  - ABB-AC500-V3-PM56XX-TECHNICAL-DATA
+  status: documented
+  automatic_testing: false
+  notes: >-
+    ABB documents AC500 (Standard), AC500-eCo, AC500-S and AC500-XC as
+    distinct product groups. This family is bounded to AC500 V3 processor
+    modules, not AC500 V2, AC500-eCo or a claim that a safety function is
+    present or configured. ABB distinguishes V2 processor types as PM plus
+    three digits (for example PM595) and V3 as PM plus four digits (for
+    example PM5670). The current processor lineup lists standard PM5630-
+    2ETH, PM5650-2ETH, PM5670-2ETH, PM5675-2ETH, PM5680-2ETH and
+    PM5685-2ETH, plus XC variants PM5630-2ETH-XC, PM5650-2ETH-XC,
+    PM5670-2ETH-XC and PM5675-2ETH-XC. The R0378 order codes are:
+    PM5630 1SAP 131 000 R0378; PM5650 1SAP 141 000 R0378; PM5670
+    1SAP 151 000 R0378; PM5675 1SAP 151 500 R0378; PM5680
+    1SAP 152 000 R0378; PM5685 1SAP 152 500 R0378; XC PM5630
+    1SAP 331 000 R0378; XC PM5650 1SAP 341 000 R0378; XC PM5670
+    1SAP 351 000 R0378; XC PM5675 1SAP 351 500 R0378. ABB's ordering
+    page lists revision R0378 as Active and R0278 as Limited/replaced
+    where that earlier revision exists. R037x requires BootFW/CPUFW V3.6.x
+    or later, cannot be used below V3.6.0, and applications using a new
+    R037x processor revision require Automation Builder 2.6.0 or later.
+    These are revision-scoped vendor requirements, not evidence of the
+    firmware or engineering-software version installed on an asset. The
+    XC suffix identifies ABB's extreme-conditions variant and does not
+    prove that an installed cabinet meets any environmental rating.
+    Exact processor type, full order code, production revision, terminal
+    base, installed modules, firmware and project version remain asset-
+    specific identity requirements.
+- id: WAGO-PFC200-G2
+  vendor: WAGO
+  products:
+  - WAGO PFC200 2nd Generation (G2) controller range, 750-8x1x
+  - "750-8210 — PFC200 G2 4ETH"
+  - "750-8210/025-000 — PFC200 G2 4ETH T"
+  - "750-8210/040-000 — PFC200 G2 4ETH XTR"
+  - "750-8211 — PFC200 G2 2ETH 2SFP"
+  - "750-8211/040-000 — PFC200 G2 2ETH 2SFP T"
+  - "750-8211/040-001 — PFC200 G2 2ETH 2SFP Tele T"
+  - "750-8212 — PFC200 G2 2ETH RS"
+  - "750-8212/000-100 — PFC200 G2 2ETH RS BACnet/IP"
+  - "750-8212/025-000 — PFC200 G2 2ETH RS T"
+  - "750-8212/025-001 — PFC200 G2 2ETH RS Tele T"
+  - "750-8212/025-002 — PFC200 G2 2ETH RS ECO Tele T"
+  - "750-8212/040-000 — PFC200 G2 2ETH RS XTR"
+  - "750-8212/040-001 — PFC200 G2 2ETH RS Tele XTR"
+  - "750-8212/040-010 — PFC200 G2 2ETH M12 RS XTR"
+  - "750-8213 — PFC200 G2 2ETH CAN"
+  - "750-8213/040-010 — PFC200 G2 2ETH M12 CAN XTR"
+  - "750-8214 — PFC200 G2 2ETH RS CAN"
+  - "750-8215 — PFC200 G2 4ETH CAN USB"
+  - "750-8216 — PFC200 G2 2ETH RS CAN DPS"
+  - "750-8216/025-000 — PFC200 G2 2ETH RS CAN DPS T"
+  - "750-8216/025-001 — PFC200 G2 2ETH RS CAN DPS Tele T"
+  - "750-8216/040-000 — PFC200 G2 2ETH RS CAN DPS XTR"
+  identity_fields:
+  - exact_product_line
+  - exact_catalog_number
+  - hardware_variant_suffix
+  - generation
+  - firmware_version
+  - runtime_version
+  - engineering_environment
+  - enabled_interfaces
+  sources:
+  - https://www.wago.com/us/pfc200
+  - https://downloadcenter.wago.com/api/uploads/2026_04_30_Release_Notes_750_8x1x_d0696a9a8d.pdf
+  source_ids:
+  - WAGO-PFC200
+  - WAGO-PFC200-G2-RELEASE-NOTES-2026-04-30
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Generation-scoped identity subset under the broader WAGO-PFC portfolio.
+    The filename-dated 2026-04-30 WAGO release notes contain a Supported PLC
+    table for the PFC100/200 second-generation 750-8x1x range and enumerate
+    the 22 PFC200 G2 article numbers recorded above, including the listed
+    T, Tele, BACnet/IP, ECO Tele, XTR, M12, CAN and DPS suffix variants.
+    PFC100 and PFC300 entries in the same document are not included here.
+    The table's CODESYS Runtime marker is release-document compatibility
+    metadata, not evidence that an installed controller runs that firmware
+    or runtime. This bounded table is not an exhaustive lifecycle statement
+    or proof that unlisted PFC200 G2 articles do not exist. Exact installed
+    catalog number, suffix, hardware revision, firmware, runtime, project,
+    application and enabled interfaces remain UNKNOWN without asset-specific
+    evidence. No CVE mapping or security posture is inferred.
+- id: MOXA-NPORT
+  vendor: Moxa Inc.
+  products:
+  - NPort serial device servers (general device servers)
+  - "NPort 5100 Series one-port models: NPort 5110, NPort 5110-T, NPort 5130, NPort 5150"
+  - "NPort 5100A Series one-port models: NPort 5110A, NPort 5110A-T, NPort 5130A, NPort 5130A-T, NPort 5150A, NPort 5150A-T"
+  - "NPort 5200 Series two-port models: NPort 5210, NPort 5210-T, NPort 5230, NPort 5230-T, NPort 5232, NPort 5232-T, NPort 5232I, NPort 5232I-T"
+  - "NPort 5200A Series two-port models: NPort 5210A, NPort 5210A-T, NPort 5230A, NPort 5230A-T, NPort 5250A, NPort 5250A-T"
+  - "NPort 5400 Series four-port models: NPort 5410, NPort 5430, NPort 5430I, NPort 5450, NPort 5450-T, NPort 5450I, NPort 5450I-T"
+  - "NPort 5600 Series rackmount models: NPort 5610-8, NPort 5610-8-48V, NPort 5610-16, NPort 5610-16-48V, NPort 5630-8, NPort 5630-16, NPort 5650-8, NPort 5650-8-T, NPort 5650-8-M-SC, NPort 5650-8-S-SC, NPort 5650-8-HV-T, NPort 5650-16, NPort 5650-16-T, NPort 5650-16-M-SC, NPort 5650-16-S-SC, NPort 5650-16-HV-T"
+  - "NPort 5600-DT Series eight-port models: NPort 5610-8-DT, NPort 5610-8-DT-T, NPort 5610-8-DT-J, NPort 5650-8-DT, NPort 5650-8-DT-T, NPort 5650-8-DT-J, NPort 5650I-8-DT, NPort 5650I-8-DT-T"
+  - "NPort 5000AI-M12 Series M12-connector models: NPort 5150AI-M12, NPort 5150AI-M12-CT, NPort 5150AI-M12-T, NPort 5150AI-M12-CT-T, NPort 5250AI-M12, NPort 5250AI-M12-CT, NPort 5250AI-M12-T, NPort 5250AI-M12-CT-T, NPort 5450AI-M12, NPort 5450AI-M12-CT, NPort 5450AI-M12-T, NPort 5450AI-M12-CT-T"
+  - "NPort P5150A Series one-port PoE models: NPort P5150A, NPort P5150A-T"
+  identity_fields:
+  - exact_product_line
+  - model
+  - firmware_version
+  sources:
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5100a-series
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-233328-nport-5000-series-firmware-improper-validation-of-integrity-check-vulnerability
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-246328-nport-5100a-series-store-xss-vulnerability
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-22-207-04
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/b4a07eff-9d07-421d-8ea9-7bc9278b35c0/moxa-manual-for-nport-5000-series-manual-v7.6.pdf
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-17-320-01
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5200-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5200a-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5400-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5600-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5600-dt-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-5000ai-m12-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/general-device-servers/nport-p5150a-series
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-18-200-04
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-257331-cve-2025-15017-active-debug-code-vulnerability-in-serial-device-servers
+  source_ids:
+  - MOXA-NPORT-5100-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5100A-SERIES-PRODUCT-PAGE
+  - MOXA-MPSA-233328
+  - MOXA-MPSA-246328
+  - CISA-ICSA-22-207-04
+  - MOXA-NPORT-5000-SERIES-USERS-MANUAL
+  - CISA-ICSA-17-320-01
+  - MOXA-NPORT-5200-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5200A-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5400-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5600-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5600-DT-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-5000AI-M12-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-P5150A-SERIES-PRODUCT-PAGE
+  - CISA-ICSA-18-200-04
+  - MOXA-MPSA-257331
+  status: documented
+  automatic_testing: false
+  notes: >-
+    First Moxa product-family record (batch 2), originally scoped to the
+    one-port NPort general device server series 5100 and 5100A and expanded
+    in place (batch 3, same day) to the other NPort general-device-server
+    series of the NPort 5000 and 5000A generations documented by the
+    registered NPort 5000 Series User's Manual v7.6 coverage table: the
+    two-port 5200 and 5200A series, the four-port 5400 series, the 5600
+    rackmount and 5600-DT series, the M12-connector 5000AI-M12 series and
+    the one-port PoE P5150A series. Model identity is taken from Moxa's
+    official series product pages (checked 2026-11-11): the NPort 5100
+    series lists NPort 5110, 5110-T, 5130 and 5150, the NPort 5100A series
+    lists NPort 5110A, 5110A-T, 5130A, 5130A-T, 5150A and 5150A-T, the
+    NPort 5200 series lists NPort 5210, 5210-T, 5230, 5230-T, 5232,
+    5232-T, 5232I and 5232I-T, the NPort 5200A series lists NPort 5210A,
+    5210A-T, 5230A, 5230A-T, 5250A and 5250A-T, the NPort 5400 series
+    lists NPort 5410, 5430, 5430I, 5450, 5450-T, 5450I and 5450I-T, the
+    NPort 5600 rackmount series lists sixteen 5610/5630/5650-8 and -16
+    models with -48V, -T, -M-SC, -S-SC and -HV-T variants, the NPort
+    5600-DT series lists NPort 5610-8-DT, 5610-8-DT-T, 5610-8-DT-J,
+    5650-8-DT, 5650-8-DT-T, 5650-8-DT-J, 5650I-8-DT and 5650I-8-DT-T,
+    the NPort 5000AI-M12 series lists twelve 5150AI/5250AI/5450AI-M12
+    models with -CT and -T variants, and the NPort P5150A series lists
+    NPort P5150A and P5150A-T. The A-series and non-A model numbers are
+    distinct products and must not be conflated. The bare 5610/5630/5650
+    numbers on the rackmount page are interface-family labels, not models.
+    Not cataloged in this record: the NPort IA5000, IA5000A and
+    IA5000-G2 industrial device-server series (now cataloged in the
+    separate MOXA-IA5000 family record added by batch 4), the IA5000A-I/O
+    and IAW5000A-I/O combo device-server series (combo and wireless
+    subcategories with their own v5.0 manual, both phased out; now
+    cataloged in the separate MOXA-IA5000A-IAW5000A-IO family record
+    added by batch 5), the wireless W2150A/W2250A series and
+    its phased-out W2150/2250 Plus predecessor, the NPort Express series,
+    the NPort 5600-DT-G2 series (own official page, not listed in the
+    manual v7.6 coverage table), the manual's NPort 5610-8-DTL/5650-8-DTL
+    series grouping (enumerated only on Moxa's phased-out products list,
+    re-checked 2026-11-12), the NPort 6000 and S9000 series, P5250A (a
+    Declaration-of-Conformity title mention only), Moxa MGate gateways
+    and EDS switches (separate product families). The remaining
+    uncataloged series stay candidates for separate future batches.
+
+    Advisory context is recorded without curating any CVE record:
+    MPSA-233328 (CVE-2023-4929, V1.2, all firmware versions of the NPort
+    5000 Series; its 18 per-series affected rows cover every series
+    cataloged in this record, including the 5400-generation
+    hardware-revision rows; Moxa states it could not be fixed due to
+    design restrictions and recommends hardening), MPSA-257331
+    (CVE-2025-15017, active debug code with a physical-access vector,
+    released 2025-12-31 with revision 1.1 on 2026-10-20, extending the
+    recorded advisory history into 2025; its "NPort 5000 Series"
+    affected row — which lists the 5100 and 5100A series among the other
+    5000-generation series, with no P5150A row — carries firmware all
+    versions with no fix and mitigations only) and MPSA-246328
+    (CVE-2024-3576, NPort 5100A web-server stored XSS, firmware v1.6 and
+    prior) show that Moxa publishes NPort advisories with per-series
+    model and firmware granularity, and CISA ICSA-22-207-04 scopes
+    CVE-2022-2043/CVE-2022-2044 to exactly "NPort 5110: Firmware
+    Versions 2.10" while CISA ICSA-18-200-04 scopes CVE-2018-10632 to
+    exactly "NPort 5210, 5230, and 5232 Versions 2.9 build 17030709 and
+    prior". These advisory scopes are vendor/CISA statements about product
+    versions, not claims that any modeled asset is deployed, affected or
+    patched, and this record deliberately carries no advisories field.
+
+    All nine series product pages were live and showed no end-of-sale
+    notice when checked 2026-11-11, and none of the cataloged series
+    appears in Moxa's phased-out products list (re-checked 2026-11-12:
+    the list's NPort-family entries are the 5600-DTL, IA5000A-I/O,
+    IAW5000A-I/O, W2150A/W2250A and Z2150/Z3150 series plus the
+    W2150/2250 Plus and the embedded-module MiiNePort W1 - the
+    IA5000A-I/O and IAW5000A-I/O series are cataloged in the separate
+    MOXA-IA5000A-IAW5000A-IO record (batch 5) and the other list entries
+    remain uncataloged; the batch-3 note naming only the W2150/2250 Plus
+    was an incomplete enumeration, corrected in batch 4); lifecycle
+    status per model and hardware revision is otherwise not asserted. Catalog
+    identity only: this record does not establish that any NPort device is
+    deployed, reachable, or running any particular firmware, and no
+    vulnerability applicability is inferred from family or model presence.
+    Exact installed model, hardware revision, firmware version,
+    configuration and network exposure remain UNKNOWN without
+    asset-specific evidence.
+
+    Enrichment (2026-11-11, later the same day, from the parallel audit
+    session): the family now also cites the NPort 5000 Series User's
+    Manual (Version 7.6, August 2025; 22,512,251 bytes; sha256
+    914b11f6316ad856e57a19d36c91c1061e2e042423ce3a64cc16afcf695f46a8,
+    downloaded through the manual link exposed on the official NPort 5100
+    series product page — the CDN requires a browser-like request and
+    returns 403 to a plain automated GET) and CISA advisory
+    ICSA-17-320-01. The manual documents vendor default administrator
+    credentials for the web and Telnet consoles (pages 13, 45 and 47) and
+    a default pre-shared key for the export/import configuration file
+    (page 18); the literal values are intentionally not reproduced in
+    repository files. They are vendor-published factory defaults to be
+    verified against the cited manual pages, and a deployment that
+    retains them matches the documented default-credential posture
+    concept (VUL-DEFAULT-CREDS), not any specific CVE claim. The manual
+    also documents configuration-dependent protections: Accessible IP
+    address settings (pp. 32-33), password and login policy (p. 37) and
+    system log settings (p. 44). ICSA-17-320-01 (last revised
+    2017-11-16) covers CVE-2017-16719, CVE-2017-16715 and CVE-2017-14028
+    for exactly NPort 5110 versions 2.2, 2.4, 2.6 and 2.7, NPort 5130
+    version 3.7 and prior, and NPort 5150 version 3.7 and prior, with
+    Moxa firmware updates as the primary mitigation; its scope is not
+    extended to the 5100A series or any other sub-series, generation or
+    repository-modeled asset. Per-source evidence for both additions:
+    research/evidence/2026-11-11-moxa-nport-family-enrichment.json.
+
+    Series expansion (2026-11-11, batch 3, same day as batch 2 and its
+    enrichment): the family record now catalogs the two-port NPort
+    5200/5200A, four-port NPort 5400, rackmount and compact eight-port
+    NPort 5600/5600-DT, M12-connector NPort 5000AI-M12 and PoE NPort
+    P5150A series with exact model strings from the official Moxa series
+    pages, cross-checked against the manual's Section 1 coverage-table
+    groupings (NPort 5000 generation: NPort 5210/5230/5232, 5410/5430/5450,
+    5610/5630/5650, 5610-8-DT/5650-8-DT series; NPort 5000A generation:
+    NPort 5210A/5230A/5250A, 5150AI-M12/5250AI-M12/5450AI-M12, P5150A
+    series). Model strings that the manual's series-level groupings do not
+    enumerate (all -T wide-temperature variants, the isolated
+    5232I/5430I/5450I/5650I models, the 5400-generation 5450-T, the 5600
+    rackmount -48V/-T/-M-SC/-S-SC/-HV-T variants and the 16-port models,
+    the 5600-DT -J and -T variants, the 5000AI-M12 -CT and -T variants,
+    and P5150A-T) rely on the official series pages as their sole primary
+    source. The manual (re-downloaded and hash-verified for this batch:
+    sha256 914b11f6316ad856e57a19d36c91c1061e2e042423ce3a64cc16afcf695f46a8,
+    22512251 bytes) also documents series-specific applicability
+    boundaries inside the family: the password-only console login and the
+    excluded web-console export/import and system log settings apply to
+    the 5100, 5200 and IA5000 series; SNMPv3 is available on the
+    4/8/16-port models only; and firmware-gated features (encrypted
+    configuration export/import, SHA256/AES256 sensitive-data encryption)
+    carry per-series minimum firmware versions recorded in the manual, not
+    in this record. Two further advisory sources were added (CISA
+    ICSA-18-200-04 and Moxa MPSA-257331, both re-verified live for this
+    batch) and the MPSA-233328 source note was updated to its V1.2 18-row
+    affected table. Per-source evidence with verified model tables, page
+    titles, lifecycle checks and advisory quotes:
+    research/evidence/2026-11-11-moxa-nport-5200-5400-5600-batch.json.
+
+- id: MOXA-IA5000
+  vendor: Moxa Inc.
+  products:
+  - NPort IA serial device servers (industrial device servers)
+  - "NPort IA5000 Series one- and two-port models: NPort IA-5150, NPort IA-5150-T, NPort IA-5150I, NPort IA-5150I-T, NPort IA-5150-M-SC, NPort IA-5150-M-SC-T, NPort IA-5150I-M-SC, NPort IA-5150I-M-SC-T, NPort IA-5150-S-SC, NPort IA-5150-S-SC-T, NPort IA-5150I-S-SC, NPort IA-5150I-S-SC-T, NPort IA-5150-M-ST, NPort IA-5150-M-ST-T, NPort IA-5250, NPort IA-5250-T, NPort IA-5250I, NPort IA-5250I-T"
+  - "NPort IA5000A Series one-, two- and four-port models: NPort IA5150A, NPort IA5150A-T, NPort IA5150AI, NPort IA5150AI-T, NPort IA5150A-IEX, NPort IA5150A-T-IEX, NPort IA5150AI-IEX, NPort IA5150AI-T-IEX, NPort IA5250A, NPort IA5250A-T, NPort IA5250AI, NPort IA5250AI-T, NPort IA5250A-IEX, NPort IA5250A-T-IEX, NPort IA5250AI-IEX, NPort IA5250AI-T-IEX, NPort IA5450A, NPort IA5450A-T, NPort IA5450AI, NPort IA5450AI-T"
+  - "NPort IA5000-G2 Series models: NPort IA5150-G2, NPort IA5150-G2-T, NPort IA5150I-G2, NPort IA5150I-G2-T, NPort IA5150-M-SC-G2, NPort IA5150-M-SC-G2-T, NPort IA5150-S-SC-G2, NPort IA5150-S-SC-G2-T, NPort IA5150-SFP-G2, NPort IA5150-SFP-G2-T, NPort IA5250-G2, NPort IA5250-G2-T, NPort IA5250I-G2, NPort IA5250I-G2-T, NPort IA5250-TB-G2, NPort IA5250-TB-G2-T, NPort IA5250I-TB-G2, NPort IA5250I-TB-G2-T, NPort IA5450-G2, NPort IA5450-G2-T, NPort IA5450I-G2, NPort IA5450I-G2-T, NPort IA5450-TB-G2, NPort IA5450-TB-G2-T, NPort IA5450I-TB-G2, NPort IA5450I-TB-G2-T"
+  identity_fields:
+  - exact_product_line
+  - model
+  - hardware_version
+  - firmware_version
+  sources:
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/industrial-device-servers/nport-ia5000-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/industrial-device-servers/nport-ia5000a-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/industrial-device-servers/nport-ia5000-g2-series
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/d336f867-a9fe-4dd5-8452-765fe08f7d47/moxa-nport-ia5000-g2-series-manual-v1.2.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/c0877dc1-09f4-469b-aa61-b42cfe951975/moxa-pdn-0000445507-nport-ia5000-ia5000a-series-notification-v1.1.pdf
+  - https://www.moxa.com/en/support/product-support/security-advisory/nport-ia5000a-serial-device-servers-vulnerabilities
+  - https://www.moxa.com/en/support/product-support/security-advisory/nport-ia5450a-series-serial-device-servers-vulnerability
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/b4a07eff-9d07-421d-8ea9-7bc9278b35c0/moxa-manual-for-nport-5000-series-manual-v7.6.pdf
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-233328-nport-5000-series-firmware-improper-validation-of-integrity-check-vulnerability
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-257331-cve-2025-15017-active-debug-code-vulnerability-in-serial-device-servers
+  source_ids:
+  - MOXA-NPORT-IA5000-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-IA5000A-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-IA5000-G2-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-IA5000-G2-SERIES-USERS-MANUAL
+  - MOXA-PDN-0000445507
+  - MOXA-MPSA-210401
+  - MOXA-MPSA-190703
+  - MOXA-NPORT-5000-SERIES-USERS-MANUAL
+  - MOXA-MPSA-233328
+  - MOXA-MPSA-257331
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Second Moxa product-family record (batch 4), created as a separate
+    record for the NPort IA industrial device-server family that the
+    MOXA-NPORT record's exclusion notes reserved as its recommended next
+    product batch. Model identity is taken from Moxa's official series
+    product pages (checked 2026-11-12): the NPort IA5000 series page
+    ("NPort IA5000 Series - Industrial Device Servers", "1 and 2-port
+    serial device servers for industrial automation") lists the eighteen
+    hyphenated IA-5xxx models (one- and two-port, RJ45 and multi-mode
+    SC, single-mode SC and multi-mode ST fiber variants, 2 kV serial
+    isolation on the I models, wide-temperature -T models), the NPort
+    IA5000A series page lists the twenty IA5xxxA models (one, two and
+    four serial ports; AI isolation models; -T wide-temperature and -IEX
+    IECEx hazardous-location variants; the four-port IA5450A models have
+    no -IEX variants), and the NPort IA5000-G2 series page lists the
+    twenty-six second-generation models (terminal-block -TB and SFP-slot
+    fiber variants; operating temperatures -10 to 60 C standard and -40
+    to 75 C on -T models). The hyphenated IA-5150, compact IA5150A and
+    -G2 generation suffix forms are distinct product identities and must
+    not be conflated. The IA5000 and IA5000A series are grouped in the
+    registered NPort 5000 Series User's Manual v7.6 coverage table as
+    the single family row "NPort IA5000/IA5000A" (rows "NPort
+    IA5150/IA5250 Series" and "NPort IA5150A/IA5250A/IA5450A Series";
+    the manual was re-downloaded and hash-verified for this batch), so
+    the -T, I, AI, -IEX and fiber model strings rely on the series pages
+    as their sole primary source. The IA5000-G2 series is absent from
+    that manual and is documented by its own User's Manual v1.2
+    (February 2026; 13545159 bytes; sha256
+    37e75361a46f13d65c1ff02fe4e3dc68ff70d163c084cc625f73d57e2eb1f997),
+    whose supported-models coverage table lists the same twenty-six
+    models as the series page. The bare "NPort IA5100A/IA5200A" and
+    "NPort IA5400A" strings on the IA5000A page are
+    hazardous-location certification-grouping labels, not orderable
+    models, and "NPort IA5000I" appears only inside a
+    Declaration-of-Conformity title; none of them is cataloged.
+
+    The IA5000-G2 series is included although, like the deferred NPort
+    5600-DT-G2 series, it is absent from the manual v7.6 coverage table.
+    The asymmetry is deliberate and recorded here: unlike 5600-DT-G2, the
+    IA5000-G2 series is named inside the NPort 5000 Series affected row
+    of the registered MPSA-257331 advisory (alongside NPort IA5000 and
+    NPort IA5000A), is the replacement generation designated by Product
+    Discontinuance Notification moxa-pdn-0000445507 v1.1 with a
+    per-model replacement mapping, and is documented by its own
+    hash-registered manual v1.2 whose coverage table matches the official
+    series page model for model.
+
+    Lifecycle (vendor statements only): the IA5000 and IA5000A series
+    pages are live and still list their models but carry a "Not
+    recommended for new design" status with "Recommended replacement:
+    NPort IA5000-G2 Series" and the Product Discontinuance Notification
+    moxa-pdn-0000445507 v1.1 (letter dated 2026-07-15; 618281 bytes;
+    sha256
+    a59ac5ff4685dc3e9acd89c6636bcc9846c06206f1865675b42564d72870ba20):
+    EoL phase starting 2026-05-01, last-buy 2027-03-31, last shipment
+    2027-09-30, End of Service 2033-03-31, an EOL-to-replacement model
+    mapping to the IA5000-G2 series ("Available now"), and the stated
+    rationale that the replacement platform is IEC 62443-4-1/-4-2
+    compliant. The IA5000-G2 series page showed no end-of-life,
+    phased-out or not-recommended-for-new-design notice when checked
+    2026-11-12. Per-model lifecycle and hardware-revision status are
+    otherwise not asserted, and discontinued or NRND status is not
+    evidence that any deployed unit is unpatched or out of support.
+
+    Not cataloged in this record: the NPort IA5000A-I/O series (combo
+    device servers with 6 or 12 digital I/Os, four models per its
+    datasheet v1.7 ordering table, Moxa's combo-device-servers
+    subcategory, documented by its own v5.0 manual and phased out per its
+    page's "End of life product" banner with replacement "NPort
+    IA5150A/IA5250A + ioLogik E1200 Series") and the wireless NPort
+    IAW5000A-I/O series (wireless-device-servers subcategory, phased out
+    with replacement "NPort W2150A-W4/W2250A-W4 + ioLogik E1200 Series"),
+    both now cataloged in the separate MOXA-IA5000A-IAW5000A-IO family
+    record added by batch 5 (the earlier wireless-exclusion wording
+    mirrored the MOXA-NPORT record's W-series exclusion; that record's
+    scope is unchanged and the new record is defined by the shared
+    v5.0-manual pairing rather than by a transfer of this record's scope),
+    the W-series wireless servers, MGate gateways, EDS
+    switches, the NPort Express, 5600-DT-G2 and phased-out 5600-DTL
+    series, the NPort 6000 and S9000 terminal-server families, and the
+    ioLogik remote-I/O products named in the I/O-series replacement
+    banners. These remain candidates for separate future batches.
+
+    Advisory context is recorded without curating any CVE record:
+    MPSA-233328 (CVE-2023-4929, V1.2) carries six IA-family affected
+    rows - "NPort IA5000 Series (hardware version 2.0 and later)" and
+    "(hardware version 1.x)", "NPort IA5000A Series (NPort IA5450A
+    Series)" and "(NPort IA5150A/IA5250A Series)", "NPort IA5000A-I/O
+    Series" and "NPort IAW5000A-I/O Series" - all "All firmware
+    versions", unfixable per Moxa with hardening recommended; the
+    IA5000A-I/O and IAW5000A-I/O rows belong to the series cataloged in
+    the separate MOXA-IA5000A-IAW5000A-IO record and the IA5000 rows
+    carry hardware-version partitions. MPSA-257331
+    (CVE-2025-15017, V1.1) groups "NPort IA5000 Series, NPort IA5000A
+    Series and NPort IA5000-G2 Series" inside its NPort 5000 Series row
+    with "Firmware all versions" and mitigations only (it does not name
+    the I/O series). MPSA-210401 (V1.0, CVE-2020-27149, CVE-2020-27150,
+    CVE-2020-27184 and CVE-2020-27185) is scoped exactly to "NPort
+    IA5150A/IA5250A Series | Firmware Version 1.4 or lower" and "NPort
+    IA5450A Series | Firmware version 1.7 or lower" with
+    firmware-upgrade solutions, and MPSA-190703 (V1.0, no CVE published)
+    is scoped exactly to "NPort IA5450A Series | Firmware Version 1.5 or
+    lower" (an Ethernet frame padding information leak with a firmware
+    update as the solution); both fences are preserved exactly as
+    stated. These advisory scopes are vendor statements about product
+    versions, not claims that any modeled asset is deployed, affected or
+    patched, and this record deliberately carries no advisories field.
+
+    The NPort 5000 Series User's Manual v7.6 documents family-wide
+    vendor default administrator credentials for the web and Telnet
+    consoles and a default pre-shared key for the export/import
+    configuration file (pages 13, 18, 45 and 47); the literal values are
+    intentionally not reproduced in repository files, following the same
+    convention as the MOXA-NPORT record. The NPort IA5000 series shares
+    the 5100/5200-series configuration boundaries documented in that
+    manual (password-only console login, exclusion from web-console
+    export/import with configuration encryption unavailable, and no
+    system-log settings), while SNMPv3 is documented for the 4/8/16-port
+    models only and firmware-gated features carry per-series minimum
+    firmware versions recorded in the manual, not in this record.
+    Catalog identity only: this record does not establish that any IA
+    device is deployed, reachable, or running any particular firmware,
+    and no vulnerability applicability is inferred from family or model
+    presence. Exact installed model, hardware revision, firmware
+    version, configuration and network exposure remain UNKNOWN without
+    asset-specific evidence. Per-source evidence with verified model
+    tables, page titles, lifecycle checks, advisory quotes and the
+    manual hashes: research/evidence/2026-11-12-moxa-ia5000-batch.json.
+- id: MOXA-IA5000A-IAW5000A-IO
+  vendor: Moxa Inc.
+  products:
+  - NPort IA5000A-I/O and IAW5000A-I/O combo device servers (wired and wireless device servers with built-in digital I/O, phased out)
+  - "NPort IA5000A-I/O Series combo models (1 or 2 serial ports; 6 or 12 digital I/Os): NPort IA5150A-6I/O, NPort IA5150A-12I/O, NPort IA5250A-6I/O, NPort IA5250A-12I/O"
+  - "NPort IAW5000A-I/O Series wireless regional models (1 or 2 serial ports; 6 or 12 digital I/Os; -CN/-EU/-JP/-US regional WLAN channel variants): NPort IAW5150A-6I/O-CN, NPort IAW5150A-6I/O-EU, NPort IAW5150A-6I/O-JP, NPort IAW5150A-6I/O-US, NPort IAW5150A-12I/O-CN, NPort IAW5150A-12I/O-EU, NPort IAW5150A-12I/O-JP, NPort IAW5150A-12I/O-US, NPort IAW5250A-6I/O-CN, NPort IAW5250A-6I/O-EU, NPort IAW5250A-6I/O-JP, NPort IAW5250A-6I/O-US, NPort IAW5250A-12I/O-CN, NPort IAW5250A-12I/O-EU, NPort IAW5250A-12I/O-JP, NPort IAW5250A-12I/O-US"
+  identity_fields:
+  - exact_product_line
+  - model
+  - firmware_version
+  sources:
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/combo-device-servers/nport-ia5000a-i-o-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers/wireless-device-servers/nport-iaw5000a-i-o-series
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/3964c92b-c33b-462e-aa42-fa5f1e483cba/moxa-nport-ia5000a-i-o-series-datasheet-v1.7.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/ce3bb5cd-944b-4099-9ee6-683a3045fdcb/moxa-nport-iaw5000a-i-o-series-datasheet-v2.0.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/356a278c-1ef9-48a2-99fc-f3a091893cbd/moxa-nport-ia5000a-i-o-series-manual-v5.0.pdf
+  - https://www.moxa.com/en/support/product-support/security-advisory/nport-iaw5000a-io-serial-device-servers-vulnerabilities
+  - https://www.moxa.com/en/support/product-support/security-advisory/nport-iaw5000a-io-serial-device-server-vulnerabilities
+  - https://www.moxa.com/en/support/product-support/security-advisory/nport-iaw5000a-io-serial-device-servers-vulnerabilities-(1)
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-230304-nport-iaw5000a-i-o-series-hardcoded-credential-vulnerability
+  - https://www.moxa.com/en/support/product-support/security-advisory/moxas-response-regarding-the-key-reinstallation-attacks-kracks-vulnerability
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-21-187-01
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-20-287-01
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-233328-nport-5000-series-firmware-improper-validation-of-integrity-check-vulnerability
+  source_ids:
+  - MOXA-NPORT-IA5000A-IO-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-IAW5000A-IO-SERIES-PRODUCT-PAGE
+  - MOXA-NPORT-IA5000A-IO-SERIES-DATASHEET
+  - MOXA-NPORT-IAW5000A-IO-SERIES-DATASHEET
+  - MOXA-NPORT-IA5000A-IO-IAW5000A-IO-SERIES-USERS-MANUAL
+  - MOXA-MPSA-200702
+  - MOXA-MPSA-210501
+  - MOXA-MPSA-211102
+  - MOXA-MPSA-230304
+  - MOXA-MCSA-171002
+  - CISA-ICSA-21-187-01
+  - CISA-ICSA-20-287-01
+  - MOXA-MPSA-233328
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Third Moxa product-family record (batch 5), created for the phased-out NPort IA5000A-I/O
+    (combo) and IAW5000A-I/O (wireless) device-server series with built-in digital I/O that the
+    MOXA-NPORT and MOXA-IA5000 exclusion notes reserved as future batch candidates. One record
+    covers both series because the vendor documents them as a single unit: the shared "NPort
+    IA5000A-I/O / NPort IAW5000A-I/O User's Manual" v5.0 (April 2019; 17,182,619 bytes; sha256
+    febe8a804ba5ce70ca2c43df3b5ebcf5b0e0a62c969e06096cab14a06c6e0294; downloaded for this batch
+    from both series pages' manual links and byte-identical under both CDN URLs) covers both
+    series under one cover, the shared QIG v2.1 is named for both series, and Moxa's
+    discontinuance letter PDN# 0000384198 discontinues both series in one notification. The
+    IA5000A-I/O series sits in Moxa's combo-device-servers subcategory and the IAW5000A-I/O
+    series in the wireless-device-servers subcategory, and each series page is dual-listed under
+    both subcategory paths with a per-path canonical URL and per-path title (the combo-path IA
+    page and the wireless-path IAW page are the taxonomy-intent URLs registered here; the two
+    alternate live URLs and their observed titles are recorded in the evidence file). The
+    earlier wireless-exclusion precedent (the MOXA-NPORT record's W-series exclusion and its
+    mirror in MOXA-IA5000) barred wireless series inside the wired-server records; that purpose
+    is preserved here because those two records keep their scope unchanged and this new record
+    is defined by the vendor's own shared documentation unit rather than by a transfer of the
+    wired series' scope.
+
+    Model identity is taken from the official Moxa series datasheets' ordering-information
+    tables, not from the series pages: both series pages publish no model table (verified
+    2026-11-12 - the page HTML carries zero model-table entries and zero IAW5150A/IAW5250A
+    model strings; the only model-like strings on the pages are CAD download labels that omit
+    the "/O" slash and, on the IAW page, carry the wired-series IA prefix, and the manual's
+    runtime default-server-name strings mix "NPortIA5150A-6I/O" and "NPort IA5250A-6I/O" forms
+    with a serial-number suffix - those label forms are asset file names or runtime names, not
+    orderable model identities, and are deliberately not cataloged). The NPort IA5000A-I/O
+    Series datasheet v1.7 (2,555,569 bytes; sha256
+    169668490dd111ef8fae2987068ebbcfc409ce19e2480fc34bd3e19397594d23; content updated Jan 07,
+    2022, site-published Apr 23, 2022) lists exactly four combo models - NPort IA5150A-6I/O
+    (1 serial port, 4 DIs, 2 DOs), NPort IA5150A-12I/O (1 serial port, 8 DIs, 4 DOs), NPort
+    IA5250A-6I/O (2 serial ports, 4 DIs, 2 DOs) and NPort IA5250A-12I/O (2 serial ports, 8 DIs,
+    4 DOs) - and the NPort IAW5000A-I/O Series datasheet v2.0 (1,572,593 bytes; sha256
+    3385a90171a02b5abaf43b05a8ec26a8c83c7a019266af811bc2eb3898d3f354; updated Jun 20, 2022)
+    lists exactly sixteen wireless regional models - NPort IAW5150A-6I/O and IAW5150A-12I/O
+    (1 serial port), NPort IAW5250A-6I/O and IAW5250A-12I/O (2 serial ports), each in the -CN,
+    -EU, -JP and -US regional WLAN-channel variants the ordering table enumerates
+    (802.11a/b/g/n). NPort IA5150A-6I/O (combo, with digital I/O), NPort IA5150A (industrial
+    device server without I/O, cataloged in MOXA-IA5000) and NPort IAW5150A-6I/O (wireless) are
+    distinct product identities and must not be conflated. The regional suffixes are distinct
+    orderable identities (per-region WLAN channel sets per the datasheet's ordering-table
+    column); no radio-domain, regulatory or deployment-geography semantics beyond that column
+    are asserted.
+
+    Lifecycle (vendor statements only): both series pages carry an "End of life product"
+    banner - "Please note that the NPort IA5000A-I/O Series has been phased out, and has been
+    replaced by the NPort IA5150A/IA5250A + ioLogik E1200 Series." and "Please note that the
+    NPort IAW5000A-I/O Series has been phased out, and has been replaced by the NPort
+    W2150A-W4/W2250A-W4 + ioLogik E1200 Series." (verbatim, checked 2026-11-12) - and both
+    series are listed on Moxa's phased-out products page (re-checked 2026-11-12; the list's
+    NPort-family entries are the 5600-DTL, IA5000A-I/O, IAW5000A-I/O, W2150A/W2250A and
+    Z2150/Z3150 series plus the W2150/2250 Plus and the embedded-module MiiNePort W1). A
+    Moxa-authored Product Discontinuance Notification letter (PDN# 0000384198, form HQ-PD.150
+    v2.1, dated December 30, 2022; discontinuing both series with the process beginning
+    February 5, 2023 and last-buy orders before July 31, 2023, with a per-model replacement
+    table matching the datasheet model lists) exists, but moxa.com hosts no discoverable copy
+    of it (the discontinuance URL 404s and no PDN link appears on either series page), so
+    only a distributor-hosted mirror of the letter is retrievable; that mirror is deliberately
+    NOT registered as a source record (every registered source URL is a publisher-domain
+    artifact) and its date-level lifecycle facts are therefore not carried in this record -
+    the mirror is documented, hash-recorded (sha256
+    f0ac852f56b0184869828b8a1da375511c36ab077e0619352947c7c7d1f8e7d6) and cross-checked against
+    the datasheet model lists in the evidence file only. EoL start, last-buy, last-shipment
+    and end-of-service dates for these series therefore remain UNKNOWN in this record, and
+    discontinued status is not evidence that any deployed unit is unpatched or out of support.
+    Per-model lifecycle and hardware-revision status are otherwise not asserted.
+
+    Advisory context is recorded without curating any CVE record (twelve unique CVEs appear
+    across these advisories: CVE-2020-25153/-25190/-25192/-25194/-25196/-25198,
+    CVE-2021-32968/-32970/-32974/-32976, CVE-2023-4204 and CVE-2023-4929; MPSA-211102 and
+    MCSA-171002 publish no CVE). A full sweep of all 210 advisory URLs in Moxa's sitemap
+    (2026-11-12) found exactly six Moxa advisories naming either series. MPSA-233328
+    (CVE-2023-4929, V1.2) is the only advisory carrying an "NPort IA5000A-I/O Series"
+    affected row, together with an "NPort IAW5000A-I/O Series" row - both "All firmware
+    versions.", unfixable per Moxa ("Due to design restrictions, we could not fix this
+    vulnerability in NPort 5000 Series.") with hardening recommended; it is a reused
+    registered source cited by id. The other five Moxa advisories are IAW5000A-I/O-scoped
+    only, with fences preserved verbatim per advisory and never merged: MPSA-200702 (V1.2;
+    "Firmware Version 2.1 or lower"; the six CVE-2020-251xx vulnerabilities plus
+    BDU-2020-04049..04054 and ICSA-20-287-01 references; firmware-download solution),
+    MPSA-210501 (V1.0; "Firmware Version 2.2 or lower"; web-server buffer overflow,
+    stack-based buffer overflow, improper input validation and OS command injection;
+    CVE-2021-32974 plus ten BDU references; security patch via Moxa Technical Support),
+    MPSA-211102 (V1.0; "Firmware Version 1.2 or lower."; hard-coded cryptographic key issues;
+    BDU references only; solution: download firmware v2.2 or higher, the old v1.2 being no
+    longer downloadable from moxa.com), MPSA-230304 (V1.0; "Firmware version 2.2 and prior" -
+    the affected-table fence; the page's summary sentence says "prior to v2.2"; CVE-2023-4204,
+    a hardcoded credential, CWE-798, with no CVSS stated on the advisory page; security patch
+    via Moxa Technical Support; the advisory's Products Confirmed Not Vulnerable list names
+    verbatim "NPort 5000 (all series), NPort 6000 (all series), NPort Express Series, NPort
+    IA5000 (all series), NPort P5150A Series, NPort S8000 Series, NPort S9000 (all series)" -
+    the wired IA5000A-I/O series is named in neither the affected table nor that enumeration,
+    so no reading of that list is asserted here) and MCSA-171002 (V1.0, 2017; the KRACKs
+    response, CERT Vulnerability Note VU#228519; "NPort IAW5000A-I/O Series | Firmware
+    Version 1.0 or prior" is this record's only row from that multi-family advisory, whose
+    other rows - the W2150A/W2250A, AWK, TAP, WAC, ioLogik, MGate and computer rows - are out
+    of scope and uncataloged). CISA ICSA-20-287-01 (released 2020-10-13) and ICSA-21-187-01
+    (released 2021-07-06) cover the same IAW5000A-I/O fences ("NPort: Firmware Version 2.1 or
+    lower" with the product identity carried by the advisory title "MOXA NPort IAW5000A-I/O
+    Series" and the vendor-fix sentence, and "NPort IAW5000A-I/O Series firmware Version 2.2
+    or earlier" respectively); no CISA ICS advisory names the IA5000A-I/O series (exhaustive
+    CSAF-corpus enumeration, re-verified 2026-11-12), and the registered CISA records carry
+    the canonical cisa.gov URLs with their load-bearing content from CISA's own CSAF JSON
+    artifacts (cisa.gov is bot-blocked from the research sandbox; the disclosed retrieval
+    paths are in the evidence file). All these scopes are vendor and CISA statements about
+    product versions, not claims that any modeled asset is deployed, affected or patched, and
+    no vulnerability applicability is inferred from family or model presence.
+
+    The NPort IA5000A-I/O / IAW5000A-I/O User's Manual v5.0 (April 2019) documents vendor
+    default administrator credentials for the web and Telnet consoles (web-console first
+    login, chapter 5, pp. 5-6 to 5-7; restated for the Linux Real TTY hardware setup, p. 5-21)
+    and SNMP read/write community defaults (p. 13-4), plus a default cipher key for the
+    export pre-shared key (p. 13-13) - literal values intentionally not reproduced in
+    repository files, following the VUL-DEFAULT-CREDS convention. Configuration-dependent
+    protections documented in that manual: an Accessible IP allow list (p. 13-2), password
+    change with factory-reset-only recovery (p. 13-15), console enable/disable settings with
+    the HTTP, HTTPS, Telnet and SSH consoles documented as default-enabled (p. 13-11), system
+    log event selection with auto-warning e-mail and SNMP-trap alerting (pp. 13-6 to 13-10),
+    and an export/import configuration function whose exported file is encrypted by a
+    pre-shared key (pp. 13-13 and 13-14) - unlike the NPort 5100/5200-series group in the
+    registered manual v7.6, which the MOXA-IA5000 record records as excluded from web-console
+    export/import with configuration encryption unavailable. For the wireless IAW5000A-I/O
+    series the manual documents WLAN profile security with default authentication "Open
+    System" and default encryption "Disable" (options Open System, Shared Key, WPA, WPA-PSK,
+    WPA2, WPA2-PSK with Disable, WEP, TKIP and AES-CCMP encryption, pp. 8-15 to 8-20; Ad-hoc
+    mode permits Open System only), RADIUS authentication (p. 13-5) and reverse-terminal
+    authentication defaulting to none (p. 9-22). RealCOM-mode data encryption is documented as
+    available only for the NPort 6000 Series (p. 5-19) - not for these series - and the
+    IoT/cloud chapters are gated on firmware v2.0 and later (pp. 6-1 and 10-1).
+    Firmware-version-gated features and per-model firmware status remain UNKNOWN without
+    asset-specific evidence.
+
+    Not cataloged in this record: the replacement products named in the phase-out banners and
+    the discontinuance letter (the NPort IA5150A/IA5250A industrial device-server models,
+    already cataloged in MOXA-IA5000; the NPort W2150A-W4/W2250A-W4 wireless servers and the
+    ioLogik E1200 remote-I/O products), the wireless W-series servers and their phased-out
+    W2150A/W2250A and W2150/2250 Plus predecessors, the Z2150/Z3150 series, MGate gateways,
+    EDS switches, the NPort Express, 5600-DT-G2 and 5600-DTL series, the NPort 6000 and S9000
+    terminal-server families, the MiiNePort embedded modules, and every series cataloged in
+    the MOXA-NPORT and MOXA-IA5000 records. These remain candidates for separate future
+    batches. Catalog identity only: this record does not establish that any NPort I/O device
+    is deployed, reachable, or running any particular firmware, and no vulnerability
+    applicability is inferred from family or model presence. Exact installed model, hardware
+    revision, firmware version, configuration and network exposure remain UNKNOWN without
+    asset-specific evidence. Per-source evidence with verified ordering tables, page titles,
+    EOL banners, advisory fences and the three document hashes:
+    research/evidence/2026-11-12-moxa-ia5000a-io-iaw5000a-io-batch.json.
+
+- id: MOXA-MGATE-MB3170-MB3270
+  vendor: Moxa Inc.
+  products:
+  - MGate MB3170/MB3270 advanced serial-to-Ethernet Modbus gateways (first generation) and MGate MB3170-G2/MB3270-G2/MB3470-G2 second-generation Modbus gateways (protocol gateways)
+  - "MGate MB3170/MB3270 Series one- and two-port models: MGate MB3170, MGate MB3170I, MGate MB3270, MGate MB3270I, MGate MB3170-T, MGate MB3170I-T, MGate MB3270-T, MGate MB3270I-T, MGate MB3170-M-SC, MGate MB3170-M-ST, MGate MB3170-S-SC, MGate MB3170I-M-SC, MGate MB3170I-S-SC, MGate MB3170-M-SC-T, MGate MB3170-M-ST-T, MGate MB3170-S-SC-T, MGate MB3170I-M-SC-T, MGate MB3170I-S-SC-T"
+  - "MGate MB3170-G2/MB3270-G2/MB3470-G2 Series one-, two- and four-port models: MGate MB3170-G2, MGate MB3170-G2-T, MGate MB3170-M-SC-G2, MGate MB3170-M-SC-G2-T, MGate MB3170-M-ST-G2, MGate MB3170-M-ST-G2-T, MGate MB3170-S-SC-G2, MGate MB3170-S-SC-G2-T, MGate MB3170-SFP-G2, MGate MB3170-SFP-G2-T, MGate MB3170I-G2, MGate MB3170I-G2-T, MGate MB3270-G2, MGate MB3270-G2-T, MGate MB3270-TB-G2, MGate MB3270-TB-G2-T, MGate MB3270I-G2, MGate MB3270I-G2-T, MGate MB3270I-TB-G2, MGate MB3270I-TB-G2-T, MGate MB3470-G2, MGate MB3470-G2-T, MGate MB3470-TB-G2, MGate MB3470-TB-G2-T, MGate MB3470I-G2, MGate MB3470I-G2-T, MGate MB3470I-TB-G2, MGate MB3470I-TB-G2-T"
+  identity_fields:
+  - exact_product_line
+  - model
+  - hardware_version
+  - firmware_version
+  sources:
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/protocol-gateways/modbus-tcp-gateways/mgate-mb3170-mb3270-series
+  - https://www.moxa.com/en/products/industrial-edge-connectivity/protocol-gateways/modbus-tcp-gateways/mgate-mb3170-g2-mb3270-g2-mb3470-g2-series
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/c07041ed-3e3e-463a-8333-5a76c15a2f07/moxa-mgate-mb3170-mb3270-series-datasheet-v2.1.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/3db604ae-4d5e-47ab-b42e-0905444625ce/moxa-mgate-mb3170-g2-mb3270-g2-mb3470-g2-series-datasheet-v1.2.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/69de17dc-3980-4ea9-a178-607ce93d5a16/moxa-mgate-mb3000-series-manual-v13.4.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/911aeb9a-60eb-437e-8b64-5693e9396a86/moxa-mgate-mb3170-g2-mb3270-g2-mb3470-g2-series-manual-v1.1.pdf
+  - https://cdn-cms-frontdoor-dfc8ebanh6bkb3hs.a02.azurefd.net/getmedia/7c94cdcc-ec77-4beb-aadd-6314c10dcd3c/moxa-pdn-0000455295-mgate-mb3170-mb3270-series-notification-v1.0.pdf
+  - https://www.moxa.com/en/support/product-support/security-advisory/mgate-mb3000-5100-series-w5000-protocol-gateway-vulnerabilities
+  - https://www.moxa.com/en/support/product-support/security-advisory/mb3710-3180-3270-3280-3480-3660-vulnerabilities
+  - https://www.moxa.com/en/support/product-support/security-advisory/mgate-mb3180-3280-3480-3170-3270-vulnerability
+  - https://www.moxa.com/en/support/product-support/security-advisory/mgate-mb3170-mb3270-mb3280-mb3480-protocol-gateways-vulnerability
+  - https://www.moxa.com/en/support/product-support/security-advisory/mpsa-269540-cve-2026-86325,-cve-2026-86326-two-vulnerabilities-in-protocol-gateways
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-20-056-01
+  - https://www.cisa.gov/news-events/ics-advisories/icsa-16-196-02
+  source_ids:
+  - MOXA-MGATE-MB3170-MB3270-SERIES-PRODUCT-PAGE
+  - MOXA-MGATE-MB3170-G2-MB3270-G2-MB3470-G2-SERIES-PRODUCT-PAGE
+  - MOXA-MGATE-MB3170-MB3270-SERIES-DATASHEET
+  - MOXA-MGATE-MB3170-G2-MB3270-G2-MB3470-G2-SERIES-DATASHEET
+  - MOXA-MGATE-MB3000-SERIES-USERS-MANUAL
+  - MOXA-MGATE-MB3170-G2-MB3270-G2-MB3470-G2-SERIES-USERS-MANUAL
+  - MOXA-PDN-0000455295
+  - MOXA-MPSA-160601
+  - MOXA-MPSA-190902
+  - MOXA-MPSA-200202
+  - MOXA-MPSA-220203
+  - MOXA-MPSA-269540
+  - CISA-ICSA-20-056-01
+  - CISA-ICSA-16-196-02
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Fourth Moxa product-family record (batch 7), created as a separate
+    record for the MGate MB3170/MB3270 advanced Modbus-gateway lineage that
+    the MOXA-NPORT, MOXA-IA5000 and MOXA-IA5000A-IAW5000A-IO records'
+    exclusion notes reserved under "MGate gateways ... (separate product
+    families)". Model identity is taken from Moxa's official series product
+    pages and datasheets (checked 2026-11-14): the MGate MB3170/MB3270
+    series page ("MGate MB3170/MB3270 Series - Modbus TCP Gateways", hero
+    "1 and 2-port advanced serial-to-Ethernet Modbus gateways") lists
+    exactly the eighteen first-generation models (MGate MB3170, MB3170I,
+    MB3270, MB3270I base and -T wide-temperature models and the -M-SC,
+    -M-ST, -S-SC fiber variants with -T variants; 2 kV serial isolation on
+    the I models), and the MGate MB3170-G2/MB3270-G2/MB3470-G2 series page
+    ("... compliant with IEC62443-4-2" per its hero text) lists exactly the
+    twenty-eight second-generation models (adding the four-port MB3470-G2
+    family, the -TB terminal-block and -SFP small-form-factor fiber
+    variants, and the isolated MB3170I-G2/MB3270I-G2/MB3470I-G2 and
+    TB-I models). Both model lists are triple-verified against the
+    per-model page URLs in Moxa's official sitemap (18 and 28, empty slug
+    diffs) and the datasheet ordering tables (datasheet v2.1 for the G1
+    series, datasheet v1.2 dated Jul 28, 2026 for the G2 series). The bare
+    MGate MB3170, MB3170I, MB3270 and MB3270I strings, their -G2
+    counterparts and the -T/-TB/-SC/-ST/-SFP suffixed forms are distinct
+    product identities and must not be conflated. The family-level manuals
+    group but do not enumerate these variants: the MGate MB3000 Modbus
+    Gateway User's Manual v13.4 (July 2025, hash-registered) covers the
+    whole MB3000 line with hardware chapters for MB3180/MB3280/MB3480 and
+    "MB3170, MB3170I" / "MB3270, MB3270I", and the MGate MB3000-G2 Series
+    manual v1.1 (November 2025, hash-registered) groups the G2 models as
+    MB3170-G2, MB3270-G2 and MB3470-G2 - so the -T, -TB and fiber model
+    strings rely on the series pages and datasheets as their sole primary
+    sources, the same asymmetry the MOXA-IA5000 record documents for its
+    variants. The G1 manual states the advanced models allow both Ethernet
+    and serial servers/slaves to be controlled by both Ethernet and serial
+    clients/masters; the G2 manual carries Moxa's IEC 62443-4-1
+    secure-development-lifecycle and IEC 62443-4-2 design-adherence
+    statements, which are vendor process statements about the product line
+    and not certification evidence for any deployed unit.
+
+    Lifecycle (vendor statements only): the G1 series page carries an
+    orange "NRND - Not recommended for new design" banner, and Product
+    Discontinuance Notification PDN# 0000455295 v1.0 (letter dated
+    2026-09-30, hash-registered) sets End of Life starting 2028-01-01,
+    last-buy 2027-12-31, final production ending Q4 2027, last shipment
+    2028-12-31 and End of Service 2033-12-31, with a per-model
+    EOL-to-replacement mapping to the G2 series (the DB9 G2 models
+    "Available now", the TB models "By March 2027", the -I-S-SC/-I-M-SC
+    variants "By request...contact Moxa") and the explicit statement that
+    a 4-port model (the MGate MB3470-G2 Series) has been added with no G1
+    counterpart. The stated rationales are "Sustainable Cybersecurity
+    Through a Hardware Upgrade" (G1 hardware limits for modern
+    cryptography and secure boot) and "Long-term Supply Sustainability".
+    The G1 series is not on Moxa's phased-out products list (checked
+    2026-11-14; the list carries only the wireless MGate W5108/W5208
+    series and a JP-market MB3X80 mention inside a phased-out
+    power-adapter description), consistent with the last-buy phase. The
+    G2 series page showed no NRND, end-of-life or phased-out banner when
+    checked 2026-11-14, and its datasheet v1.2 is dated Jul 28, 2026.
+    Per-model lifecycle and hardware-revision status are otherwise not
+    asserted, and NRND or EOL status is not evidence that any deployed
+    unit is unpatched or out of support.
+
+    Advisory history (context only, no CVE records curated; every fence
+    preserved verbatim and never merged across sources): MPSA-160601
+    (V1.0, 2016-06-01, authorization bypass CWE-287 / CVE-2016-5804, "MGate
+    MB3170/MB3270 Series | Firmware Version 2.4 or lower"; the registered
+    CISA ICSA-16-196-02 record carries divergent fences "MB3170: <=v2.5"
+    and "MB3270: <=v2.7" for the same advisory - divergence recorded, not
+    reconciled), MPSA-190902 (V1.0, 2019-09-25, nine vulnerabilities
+    CVE-2019-9095 through CVE-2019-9104 with the same "Firmware Version
+    4.0 or lower" fences as CISA ICSA-20-056-01's product tree, solutions
+    via new firmware downloads and the recommendation to disable HTTP and
+    Telnet), MPSA-200202 (V1.0, 2020-03-03, improper authentication
+    CWE-287 with empty username/password administrator login, "MGate
+    MB3170 Series | Firmware Version 2.5 or lower" and "MGate MB3270
+    Series | Firmware Version 2.8 or lower"), MPSA-220203 (V1.1, released
+    2022-02-17 per the page's release-date field with the V1.1 revision
+    dated 2025-08-05 in the revision history - both recorded, not
+    reconciled; channel accessible by non-endpoint CWE-300 MITM, "MGate
+    MB3170 Series | Firmware Version 4.2 or lower." and "MGate MB3270
+    Serie | Firmware Version 4.2 or lower." with the solution "Upgrade to
+    the firmware version 4.3 or later" and "Products Confirmed Not
+    Affected: MGate MB3180 Series"; the page's reference line is N/A and
+    an NVD keyword search associates CVE-2022-27048 with it, recorded as
+    channel context only), and MPSA-269540 (V1.0, 2026-10-02, the current
+    advisory over the G1 series: CVE-2026-86325 stack-based buffer
+    overflow in the account-management interface with the fences "MGate
+    MB3170 Series | Firmware v4.7 and earlier" and "MGate MB3270 Series |
+    Firmware v4.7 and earlier" and the security-patch solution v4.7.1,
+    plus the group row of CVE-2026-86326 "MGate 3000 Series and MGate
+    5000 Series ... All firmware versions" with the Security Hardening
+    Guide mitigation - surfaced by the adversarial-critic pass over this
+    batch's diff after the initial sweep had missed it). CISA's own CSAF
+    caveat ("This CSAF advisory was extracted from unstructured data and
+    may contain inaccuracies.") applies to both registered CISA records,
+    and the ICSA-20-056-01 CSAF is internally inconsistent for
+    CVE-2019-9099 (prose 9.8 vs structured baseScore 7.5 - both preserved,
+    neither reconciled). None of the five registered advisories explicitly
+    names the second-generation MB3170-G2/MB3270-G2/MB3470-G2 models; for
+    MPSA-269540's CVE-2026-86326 group row it is not stated whether the
+    "MGate 3000 Series" label encompasses the MB3000-G2 generation, and
+    no applicability is inferred in either direction - a registry
+    observation, not a security claim of any kind.
+
+    Not cataloged in this record: the basic MGate MB3180/MB3280/MB3480
+    gateway series and the multiport MGate MB3660 series (named in the
+    same MPSA affected tables and in CISA ICSA-21-357-01's product tree -
+    retained as exclusion context, not registered), the phased-out
+    wireless MGate W5108/W5208 series, the MGate 5100-series gateways
+    (5101-PBM-MN, 5102-PBM-PN, 5103, 5105-MB-EIP, 5109, 5111, 5114,
+    5118, 5119, 5121, 5122, 5123, 5134, 5135/5435, 5192, 5216 and 5217),
+    the fieldbus MGate 4101-MB-PBS series, the ioLogik E2200 remote-I/O
+    family named by MPSA-257316/257317, EDS switches, and every series
+    cataloged in the MOXA-NPORT, MOXA-IA5000 and
+    MOXA-IA5000A-IAW5000A-IO records. These remain candidates for
+    separate future batches. Catalog identity only: this record does not
+    establish that any MGate gateway is deployed, reachable, or running
+    any particular firmware, and no vulnerability applicability is
+    inferred from family or model presence. Exact installed model, hardware
+    revision, firmware version, configuration and network exposure remain
+    UNKNOWN without asset-specific evidence. Per-source evidence with
+    verified model tables, page titles, NRND banner, PDN lifecycle dates,
+    advisory fences, CSAF product trees and nine hash-registered
+    artifacts:
+    research/evidence/2026-11-14-sources-batch-7.json.
+- id: F5-NGINX
+  vendor: F5 / NGINX
+  products:
+  - NGINX Open Source
+  - NGINX Plus
+  identity_fields:
+  - software_version
+  - exact_product_line
+  advisories:
+  - CVE-2025-23419
+  - CVE-2026-123634
+  - CVE-2026-132779
+  sources:
+  - https://nginx.org/en/security_advisories.html
+  source_ids:
+  - NGINX-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Web server / reverse proxy family added in the 2026-11-30 web, API, and
+    identity knowledge expansion. The NGINX security advisories page was
+    fetched live and lists the CVE identifiers recorded in advisories with
+    per-version vulnerable/not-vulnerable tables; applicability of each stays
+    UNKNOWN without the exact installed software version and build. No lab
+    testing is claimed; a banner, port, or product name is not a confirmed
+    vulnerability, and this record is not a runtime lookup table.
+- id: APACHE-HTTPD
+  vendor: The Apache Software Foundation
+  products:
+  - Apache HTTP Server 2.4
+  identity_fields:
+  - software_version
+  - installed_components
+  advisories:
+  - CVE-2026-119618
+  - CVE-2026-106023
+  - CVE-2026-42528
+  sources:
+  - https://httpd.apache.org/security/vulnerabilities_24.html
+  source_ids:
+  - APACHE-HTTPD-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Apache HTTP Server 2.4 family added in the 2026-11-30 web, API, and
+    identity knowledge expansion. The vendor vulnerabilities_24 page was
+    fetched live and lists the recorded CVE identifiers with severity and
+    fixed-in releases; module-level applicability (mod_http2, mod_md, mod_dav)
+    additionally requires the exact version and enabled modules. Applicability
+    stays UNKNOWN without the exact software version. No lab testing is
+    claimed; catalog identity only.
+- id: OPENSSL
+  vendor: OpenSSL Software Foundation
+  products:
+  - OpenSSL 3.x
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories:
+  - CVE-2026-84782
+  - CVE-2026-84785
+  - CVE-2026-121482
+  sources:
+  - https://openssl-library.org/news/vulnerabilities
+  source_ids:
+  - OPENSSL-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    OpenSSL 3.x family added in the 2026-11-30 web, API, and identity
+    knowledge expansion. The openssl-library.org vulnerabilities index was
+    fetched live (the former openssl.org/news/vulnerabilities.html URL
+    301-redirects to it) and lists the recorded CVE identifiers with severity
+    and affected version ranges. Applicability stays UNKNOWN without the exact
+    library version; OpenSSL is a dependency embedded in many server products,
+    so family presence never transfers to a host product. No lab testing is
+    claimed; catalog identity only.
+- id: POSTGRESQL
+  vendor: PostgreSQL Global Development Group
+  products:
+  - PostgreSQL (supported major releases)
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories:
+  - CVE-2026-116336
+  - CVE-2026-120153
+  - CVE-2024-10979
+  sources:
+  - https://www.postgresql.org/support/security/
+  - https://www.postgresql.org/support/versioning/
+  source_ids:
+  - POSTGRESQL-SECURITY
+  - POSTGRESQL-VERSIONING
+  status: documented
+  automatic_testing: false
+  notes: >-
+    PostgreSQL database family added in the 2026-11-30 web, API, and identity
+    knowledge expansion. The vendor security page was fetched live and lists
+    the recorded CVE identifiers for supported releases; the versioning page
+    documents the five-year support window per major version (used for
+    VUL-SOFTWARE-EOL support-window reasoning). Applicability stays UNKNOWN
+    without the exact server version. No lab testing is claimed; catalog
+    identity only.
+- id: MARIADB
+  vendor: MariaDB Foundation
+  products:
+  - MariaDB Server
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories: []
+  sources:
+  - https://mariadb.com/kb/en/security/
+  source_ids:
+  - MARIADB-SECURITY
+  status: documented
+  automatic_testing: false
+  notes: >-
+    MariaDB Server family added in the 2026-11-30 web, API, and identity
+    knowledge expansion. The vendor security knowledge-base index was fetched
+    live and lists no CVE identifiers (it links to a separate CVE page), so
+    advisories stays empty instead of citing unverified identifiers. Version
+    applicability of any MariaDB advisory stays UNKNOWN without the exact
+    server version. No lab testing is claimed; catalog identity only.
+- id: REDIS
+  vendor: Redis Ltd.
+  products:
+  - Redis OSS
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories: []
+  sources:
+  - https://redis.io/docs/latest/operate/oss_and_stack/management/security/
+  source_ids:
+  - REDIS-SECURITY-DOCUMENTATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Redis OSS family added in the 2026-11-30 web, API, and identity knowledge
+    expansion. The vendor security documentation was fetched live (security
+    model, network security, protected mode, authentication/ACLs, TLS
+    support) and lists no CVE identifiers, so advisories stays empty. The
+    vendor guidance that Redis must only be reachable by trusted clients
+    grounds the VUL-DATABASE-ON-UNTRUSTED-INTERFACE scoping. Version
+    applicability stays UNKNOWN without the exact software version. No lab
+    testing is claimed; catalog identity only.
+- id: KEYCLOAK
+  vendor: Red Hat / CNCF
+  products:
+  - Keycloak server
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories: []
+  sources:
+  - https://www.keycloak.org/docs/latest/server_admin/index.html
+  source_ids:
+  - KEYCLOAK-SERVER-ADMIN-DOCUMENTATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Keycloak identity provider family added in the 2026-11-30 web, API, and
+    identity knowledge expansion. The Server Administration guide was fetched
+    live (realm SSL/TLS modes, password policies, brute-force detection,
+    server hardening: CSRF, clickjacking, SSRF, key rotation) and lists no CVE
+    identifiers, so advisories stays empty. Version applicability stays
+    UNKNOWN without the exact server version. No lab testing is claimed;
+    catalog identity only.
+- id: KUBERNETES-API
+  vendor: CNCF
+  products:
+  - Kubernetes API server
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories: []
+  sources:
+  - https://kubernetes.io/docs/concepts/security/overview/
+  source_ids:
+  - KUBERNETES-SECURITY-DOCUMENTATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Kubernetes API server family added in the 2026-11-30 web, API, and
+    identity knowledge expansion. The vendor security overview was fetched
+    live (control-plane protection, Secret API, Pod Security Standards,
+    admission control, audit logging) and lists no CVE identifiers itself; it
+    links to separate disclosure pages, so advisories stays empty. Version
+    applicability stays UNKNOWN without the exact server version. No lab
+    testing is claimed; catalog identity only.
+- id: FORTINET-FORTIGATE
+  vendor: Fortinet
+  products:
+  - FortiGate
+  - FortiOS
+  identity_fields:
+  - firmware_version
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2026-126259
+  - CVE-2026-126253
+  - CVE-2026-121528
+  sources:
+  - https://www.fortiguard.com/psirt
+  source_ids:
+  - FORTINET-PSIRT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Enterprise firewall and VPN family (FortiGate appliances running FortiOS,
+    including SSL-VPN and management-plane components) added in the
+    2026-11-30 enterprise network expansion. The FortiGuard PSIRT advisories
+    index was fetched live and pairs FG-IR advisory identifiers with inline
+    CVE identifiers and affected version ranges; the advisories list records
+    only CVE identifiers visible on that fetched page. Version applicability
+    stays UNKNOWN without the exact firmware version and build; a banner,
+    port, or product name is not a confirmed vulnerability. No lab testing
+    is claimed; catalog identity only, not a runtime lookup table.
+- id: PALOALTO-PANOS
+  vendor: Palo Alto Networks
+  products:
+  - PAN-OS
+  - GlobalProtect
+  identity_fields:
+  - software_version
+  - exact_software_version
+  - host_os
+  - installed_components
+  advisories:
+  - CVE-2026-0331
+  - CVE-2026-0322
+  - CVE-2026-0315
+  sources:
+  - https://security.paloaltonetworks.com/
+  source_ids:
+  - PALOALTO-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Enterprise firewall and remote-access VPN family (PAN-OS firewall
+    operating system and the GlobalProtect client, whose advisories are
+    host-OS-specific) added in the 2026-11-30 enterprise network expansion.
+    The vendor advisories index was fetched live and lists CVE identifiers
+    inline with affected/not-affected version tables; the advisories list
+    records only identifiers visible on that fetched page. Version
+    applicability stays UNKNOWN without the exact software version and
+    host OS for client components; a banner, port, or product name is not a
+    confirmed vulnerability. No lab testing is claimed; catalog identity
+    only, not a runtime lookup table.
+- id: ISC-BIND
+  vendor: Internet Systems Consortium
+  products:
+  - BIND 9
+  identity_fields:
+  - software_version
+  - exact_software_version
+  advisories:
+  - CVE-2026-19630
+  - CVE-2026-3039
+  - CVE-2025-40778
+  sources:
+  - https://www.isc.org/bind/
+  - https://kb.isc.org/docs/aa-00913
+  source_ids:
+  - ISC-BIND-PRODUCT
+  - ISC-BIND-VULN-MATRIX
+  status: documented
+  automatic_testing: false
+  notes: >-
+    DNS server family (BIND 9 authoritative and recursive name server) added
+    in the 2026-11-30 enterprise network expansion. Two vendor pages were
+    fetched live: the BIND 9 product page (supported branches and explicit
+    branch end-of-life dates; no CVE identifiers on that page) and the BIND 9
+    Software Vulnerability Matrix (CVE-to-fixed-version mapping per branch),
+    from which the advisories list records only identifiers visible on the
+    fetched page. Version applicability stays UNKNOWN without the exact
+    server version. DNS recursion offered to untrusted networks is a
+    configuration condition of this family that the current closed twin
+    risk-attribute vocabulary and predicate grammar cannot express (no
+    DNS-specific attribute exists), so it is recorded here as a note instead
+    of a fabricated posture record. No lab testing is claimed; catalog
+    identity only.
+- id: UBIQUITI-UNIFI
+  vendor: Ubiquiti
+  products:
+  - UniFi Network
+  - UniFi OS
+  identity_fields:
+  - firmware_version
+  - exact_software_version
+  - model
+  advisories: []
+  sources:
+  - https://www.ui.com/support/security-rewards/about/
+  source_ids:
+  - UBIQUITI-SECURITY-PROGRAM
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Wi-Fi and gateway family (UniFi Network application and UniFi OS on
+    UniFi gateways and access points) added in the 2026-11-30 enterprise
+    network expansion. The vendor security page https://www.ui.com/security
+    was fetched live and resolves through two 301 redirects to the canonical
+    Security Rewards Program page (reporting channel and disclosure rules),
+    which lists no CVE identifiers and no published advisories, so
+    advisories stays empty and version applicability of any Ubiquiti
+    advisory remains UNKNOWN without the exact software or firmware version.
+    Wi-Fi posture conditions such as an open SSID or management traffic on a
+    user VLAN cannot be expressed with the existing predicate grammar (no
+    wireless-specific attribute exists), so they are recorded here as notes
+    instead of fabricated posture records. No lab testing is claimed;
+    catalog identity only.
+- id: AMAZON-WEB-SERVICES
+  vendor: Amazon Web Services
+  products:
+  - Amazon EC2
+  - Amazon S3
+  - AWS Identity and Access Management
+  identity_fields:
+  - software_version
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2026-134070
+  - CVE-2026-135414
+  - CVE-2026-134069
+  sources:
+  - https://aws.amazon.com/security/security-bulletins/
+  source_ids:
+  - AWS-SECURITY-BULLETINS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Public cloud family (Amazon EC2 compute, Amazon S3 object storage, and
+    AWS Identity and Access Management) added in the 2026-11-30 public cloud
+    expansion. The AWS security bulletins index was fetched live and pairs
+    AWS bulletin identifiers with inline CVE identifiers; the advisories
+    list records only CVE identifiers visible on that fetched page. Version
+    or configuration applicability stays UNKNOWN without the exact service
+    version and the enabled configuration; an account name, hostname, or
+    open port is not a confirmed vulnerability. Managed-service posture
+    conditions (public object-storage policies, security-group exposure, IAM
+    policy misconfiguration) cannot be expressed with the existing predicate
+    grammar, so they are recorded as notes instead of fabricated posture
+    records. No lab testing is claimed; catalog identity only, not a runtime
+    lookup table.
+- id: MICROSOFT-AZURE
+  vendor: Microsoft
+  products:
+  - Microsoft Azure
+  - Azure Resource Manager
+  identity_fields:
+  - software_version
+  - exact_software_version
+  - installed_components
+  advisories: []
+  sources:
+  - https://msrc.microsoft.com/update-guide
+  source_ids:
+  - MICROSOFT-MSRC-UPDATE-GUIDE
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Public cloud family (Microsoft Azure services and the Azure Resource
+    Manager control plane) added in the 2026-11-30 public cloud expansion.
+    The MSRC Security Update Guide was fetched live; it is a
+    JavaScript-driven portal whose advisory table loads dynamically and
+    showed no CVE identifiers on the fetched page, so advisories stays empty
+    and version or configuration applicability of any Microsoft advisory
+    remains UNKNOWN without the exact service version and the enabled
+    configuration. An account name, hostname, or open port is not a
+    confirmed vulnerability. Public exposure of the Azure management API is
+    already covered by VUL-ADMIN-INTERFACE-EXPOSED and is not duplicated
+    here. No lab testing is claimed; catalog identity only, not a runtime
+    lookup table.
+- id: GOOGLE-CLOUD
+  vendor: Google
+  products:
+  - Google Cloud
+  - Google Kubernetes Engine
+  identity_fields:
+  - software_version
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2026-123633
+  - CVE-2026-114938
+  - CVE-2026-99288
+  sources:
+  - https://docs.cloud.google.com/support/bulletins
+  source_ids:
+  - GOOGLE-CLOUD-SUPPORT-BULLETINS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Public cloud family (Google Cloud services and Google Kubernetes Engine)
+    added in the 2026-11-30 public cloud expansion. The Google Cloud support
+    bulletins page (canonical URL after redirect) was fetched live and pairs
+    GCP bulletin identifiers with inline CVE identifiers; the advisories list
+    records only CVE identifiers visible on that fetched page. Google
+    Kubernetes Engine is the Google-managed Kubernetes service, not a
+    duplicate of the upstream KUBERNETES-API family record: that record is
+    the CNCF API server, while GKE control-plane versions and node images
+    are managed and patched by Google, so upstream Kubernetes advisories do
+    not map one-to-one onto GKE. Version or configuration applicability
+    stays UNKNOWN without the exact service version and the enabled
+    configuration; an account name, hostname, or open port is not a
+    confirmed vulnerability. No lab testing is claimed; catalog identity
+    only, not a runtime lookup table.
+- id: DOCKER-ENGINE
+  vendor: Docker
+  products:
+  - Docker Engine
+  - Docker Desktop
+  identity_fields:
+  - software_version
+  - exact_software_version
+  - host_os
+  - installed_components
+  advisories: []
+  sources:
+  - https://docs.docker.com/engine/security/
+  source_ids:
+  - DOCKER-ENGINE-SECURITY-DOCS
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Container runtime family (Docker Engine daemon and Docker Desktop)
+    added in the 2026-11-30 public cloud expansion. The Docker Engine
+    security documentation page was fetched live (daemon attack surface,
+    kernel capabilities, content trust, mandatory TLS for daemon API
+    endpoints); it is conceptual configuration guidance with no CVE
+    identifiers, so advisories stays empty and release-notes pages were not
+    cited as if they were advisories. Version or configuration applicability
+    stays UNKNOWN without the exact engine or desktop version and the
+    enabled configuration (daemon socket or TCP exposure, rootless mode,
+    user namespaces); an open daemon port is not a confirmed vulnerability.
+    Public exposure of the daemon API is already covered by
+    VUL-ADMIN-INTERFACE-EXPOSED and is not duplicated here. No lab testing
+    is claimed; catalog identity only, not a runtime lookup table.
+- id: PHILIPS-MEDICAL
+  vendor: Philips
+  products:
+  - Philips patient monitoring
+  - Philips medical imaging
+  identity_fields:
+  - model
+  - firmware_version
+  - exact_software_version
+  - installed_components
+  advisories: []
+  sources:
+  - https://www.philips.com/a-w/security/product-security.html
+  source_ids:
+  - PHILIPS-PRODUCT-SECURITY
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Medical device family (Philips patient monitoring and medical imaging)
+    added in the 2026-11-30 medical device expansion. The vendor product
+    security hub was fetched live; it is program-level documentation with no
+    CVE identifiers on the fetched page, so advisories stays empty and
+    version applicability is UNKNOWN without the exact model and firmware or
+    software version. A hostname, open port, or vendor name is not a
+    confirmed vulnerability. This record is not lab-tested support and is
+    not a clinical-safety claim; clinical-environment conditions that cannot
+    be expressed with the existing predicate grammar are recorded as notes
+    instead of fabricated posture records. No lab testing is claimed;
+    catalog identity only, not a runtime lookup table.
+- id: MEDTRONIC
+  vendor: Medtronic
+  products:
+  - Medtronic implantable and hospital devices
+  identity_fields:
+  - model
+  - firmware_version
+  - exact_software_version
+  advisories: []
+  sources:
+  - https://www.medtronic.com/en-us/e/product-security.html
+  source_ids:
+  - MEDTRONIC-PRODUCT-SECURITY
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Medical device family (Medtronic implantable and hospital devices) added
+    in the 2026-11-30 medical device expansion. The vendor product security
+    page ("Cybersecurity is patient safety") was fetched live; it is
+    program-level documentation with no CVE identifiers on the fetched page,
+    so advisories stays empty and version applicability is UNKNOWN without
+    the exact model and firmware or software version. A hostname, open port,
+    or vendor name is not a confirmed vulnerability. This record is not
+    lab-tested support and is not a clinical-safety claim; no device-specific
+    attack techniques or exploitation detail are described here, and
+    clinical-environment conditions that cannot be expressed with the
+    existing predicate grammar are recorded as notes instead of fabricated
+    posture records. No lab testing is claimed; catalog identity only, not a
+    runtime lookup table.
+- id: SIEMENS-HEALTHINEERS
+  vendor: Siemens Healthineers
+  products:
+  - Siemens Healthineers imaging
+  - Siemens Healthineers laboratory diagnostics
+  identity_fields:
+  - model
+  - firmware_version
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2026-114938
+  - CVE-2026-109618
+  - CVE-2026-109619
+  sources:
+  - https://www.siemens-healthineers.com/support-documentation/cybersecurity
+  source_ids:
+  - SIEMENS-HEALTHINEERS-CSIRT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Medical device family (Siemens Healthineers imaging and laboratory
+    diagnostics) added in the 2026-11-30 medical device expansion. The
+    vendor cybersecurity support page was fetched live and publishes
+    SSA/SHSA advisories with CVE identifiers visible inline; the advisories
+    list records only CVE identifiers visible on that fetched page. The
+    vendor value "Siemens Healthineers" is deliberately distinct from the
+    industrial-automation "Siemens" families already in the registry; the
+    two are not merged. Version applicability is UNKNOWN without the exact
+    model and firmware or software version; a hostname, open port, or vendor
+    name is not a confirmed vulnerability. This record is not lab-tested
+    support and is not a clinical-safety claim; no device-specific attack
+    techniques are described here. No lab testing is claimed; catalog
+    identity only, not a runtime lookup table.
+- id: BOSCH-VEHICLE
+  vendor: Robert Bosch GmbH
+  products:
+  - Bosch vehicle ECUs
+  - Bosch automotive control units
+  identity_fields:
+  - model
+  - firmware_version
+  - exact_software_version
+  - installed_components
+  advisories: []
+  sources:
+  - https://psirt.bosch.com/
+  - https://psirt.bosch.com/security-advisories/
+  source_ids:
+  - BOSCH-PSIRT-ABOUT
+  - BOSCH-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Automotive family (Bosch vehicle ECUs and automotive control units)
+    added in the 2026-11-30 automotive product expansion. The vendor value
+    "Robert Bosch GmbH" is deliberately distinct from the industrial
+    automation "Bosch Rexroth" family BOSCH-REXROTH-CTRLX-CORE; the records
+    are not merged. The Bosch PSIRT pages were fetched live; the advisories
+    index pairs BOSCH-SA advisory identifiers with CVE identifiers and named
+    affected products, but no entry on the fetched page is tied to a vehicle
+    or automotive control-unit product, so advisories stays empty rather
+    than citing component-library CVEs (OpenJDK, PHP, OpenSSL, Brotli) that
+    the fetched pages do not tie to a named automotive product. Version
+    applicability is UNKNOWN without the exact ECU hardware and firmware
+    version; a VIN, banner, or open port is not a confirmed vulnerability.
+    This record is not lab-tested support and is not a claim that a vehicle
+    was assessed; no vehicle attack techniques are described. The vehicle
+    bus and diagnostic protocol profiles PROTO-CAN, PROTO-UDS, PROTO-DOIP,
+    and PROTO-SOMEIP under knowledge/protocols/ are separate protocol
+    records, not vehicle coverage. No lab testing is claimed; catalog
+    identity only, not a runtime lookup table.
+- id: KIA-VEHICLE
+  vendor: Kia
+  products:
+  - Kia vehicles
+  - Kia connected-vehicle services
+  identity_fields:
+  - model
+  - exact_software_version
+  - installed_components
+  advisories: []
+  sources:
+  - https://www.kia.com/us/en/vulnerability
+  source_ids:
+  - KIA-PRODUCT-SECURITY
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Automotive family (Kia vehicles and Kia connected-vehicle services)
+    added in the 2026-11-30 automotive product expansion. The Kia
+    cybersecurity vulnerability reporting program page (United States) was
+    fetched live; it states an explicit scope covering "Kia vehicle
+    vulnerabilities" (Kia vehicles in the United States), Kia websites, and
+    digital services including the Kia Access app, with a coordinated
+    disclosure policy and no bounty program. The fetched page lists no CVE
+    identifiers, so advisories stays empty and version applicability is
+    UNKNOWN without the exact model, model year, and firmware or software
+    version; a VIN, banner, or open port is not a confirmed vulnerability.
+    This record is not lab-tested support and is not a claim that a vehicle
+    was assessed; no vehicle attack techniques are described. The vehicle
+    bus and diagnostic protocol profiles PROTO-CAN, PROTO-UDS, PROTO-DOIP,
+    and PROTO-SOMEIP under knowledge/protocols/ are separate protocol
+    records, not vehicle coverage. No lab testing is claimed; catalog
+    identity only, not a runtime lookup table.
+- id: MITEL-TELECOM
+  vendor: Mitel
+  products:
+  - Mitel MiVoice MX-ONE
+  - Mitel OpenScape 4000
+  - Mitel MiCollab
+  - Mitel 6800/6900 series SIP phones
+  identity_fields:
+  - model
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2025-67822
+  - CVE-2025-23093
+  - CVE-2025-23094
+  - CVE-2025-47188
+  - CVE-2025-47187
+  - CVE-2026-133275
+  sources:
+  - https://www.mitel.com/support/security-advisories
+  source_ids:
+  - MITEL-SECURITY-ADVISORIES
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Telecom family (Mitel PBX and unified-communications products:
+    MiVoice MX-ONE, OpenScape 4000, MiCollab, and the 6800/6900 series SIP
+    phones) added in the 2026-11-30 telecom expansion. The Mitel security
+    advisories index was fetched live; the advisories list records only CVE
+    identifiers visible on that fetched page whose advisory title names the
+    affected Mitel product. Component rows that name only PHP, OpenJDK, or
+    Brotli without a Mitel product, and rows whose CVE identifiers are
+    still requested, are excluded. Version applicability is UNKNOWN without
+    the exact product model and software version; a hostname, banner, or
+    open port is not a confirmed vulnerability. This record is not
+    lab-tested support and is not a claim that an operator network or PBX
+    deployment was assessed; no exploitation techniques are described.
+    Carrier-router and RAN products of the telecom vertical are covered by
+    the separate ERICSSON-TELECOM record, not by this one. No lab testing
+    is claimed; catalog identity only, not a runtime lookup table.
+- id: ERICSSON-TELECOM
+  vendor: Ericsson
+  products:
+  - Ericsson Packet Core Controller
+  - Ericsson Packet Core Gateway
+  - Ericsson Network Manager
+  - Ericsson RAN Compute and Site Controller
+  - Ericsson Indoor Connect 8855
+  identity_fields:
+  - model
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2025-59172
+  - CVE-2026-25657
+  - CVE-2025-27258
+  - CVE-2025-27260
+  - CVE-2025-0636
+  sources:
+  - https://www.ericsson.com/en/about-us/security/security-bulletins
+  - https://www.ericsson.com/en/about-us/security/psirt
+  source_ids:
+  - ERICSSON-SECURITY-BULLETINS
+  - ERICSSON-PSIRT
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Telecom family (Ericsson packet core, network management, RAN compute
+    and site controller, and enterprise router products) added in the
+    2026-11-30 telecom expansion. The Ericsson security bulletins index and
+    the Ericsson PSIRT page were fetched live; the advisories list records
+    only CVE identifiers visible on the fetched bulletins page whose
+    bulletin title names the affected Ericsson product. Security Notice
+    rows that name only component libraries (Java4Shell, Spring4Shell,
+    Log4j) without an affected Ericsson product are excluded. Version
+    applicability is UNKNOWN without the exact product model and software
+    release; a hostname, banner, or open port is not a confirmed
+    vulnerability. This record is not lab-tested support and is not a claim
+    that an operator network was assessed; no exploitation techniques are
+    described. PBX and unified-communications products of the telecom
+    vertical are covered by the separate MITEL-TELECOM record, not by this
+    one. No lab testing is claimed; catalog identity only, not a runtime
+    lookup table.
+- id: FANUC-ROBOTICS
+  vendor: FANUC
+  products:
+  - FANUC robot controllers
+  - FANUC ROBOGUIDE
+  - FANUC MT-LINKi
+  identity_fields:
+  - model
+  - firmware_version
+  - exact_software_version
+  - installed_components
+  advisories:
+  - CVE-2025-14847
+  - CVE-2023-1864
+  - CVE-2021-32996
+  - CVE-2021-32998
+  sources:
+  - https://www.fanuc.co.jp/en/product/vulnerability
+  source_ids:
+  - FANUC-VULNERABILITY-INFORMATION
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Robotics family (FANUC robot controllers, ROBOGUIDE offline programming
+    and simulation, and MT-LINKi monitoring software) added in the
+    2026-11-30 robotics expansion. The FANUC vulnerability information page
+    was fetched live; the advisories list records only CVE identifiers
+    visible on that fetched page and tied there to a named FANUC product.
+    The page's explicit statements that no FANUC products are vulnerable to
+    the PHP bugs CVE-2026-109618 and CVE-2026-109619 or the Log4j bug
+    CVE-2021-44832 are respected, so those identifiers are not cited.
+    Version applicability is UNKNOWN without the exact controller or model
+    hardware and firmware or software version; a hostname, banner, or open
+    port is not a confirmed vulnerability. This record is not lab-tested
+    support and is not a claim that a robot fleet was assessed; no robot
+    attack techniques are described. The DDS protocol profile PROTO-DDS
+    under knowledge/protocols/ is a separate protocol record, not robotics
+    coverage. No lab testing is claimed; catalog identity only, not a
+    runtime lookup table.

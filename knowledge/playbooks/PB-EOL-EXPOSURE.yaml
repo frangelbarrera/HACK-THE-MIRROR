@@ -1,0 +1,13 @@
+id: PB-EOL-EXPOSURE
+name: End-of-life firmware on reachable devices
+severity: medium
+trigger:
+  - all_asset:
+      - attributes: { firmware_eol: true }
+        reachable_from_zone_kind: [IT, DMZ]
+recommend:
+  techniques: [T0866, T1693, T0851]
+rationale: >
+  Devices running unsupported firmware concentrate unpatchable risk. Where
+  they are reachable from IT/DMZ they become the most likely lateral
+  movement entry point into OT.

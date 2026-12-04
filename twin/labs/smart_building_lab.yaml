@@ -1,0 +1,199 @@
+# Example digital twin: smart building / BMS (SIMULATION ONLY)
+#
+# Fictional commercial-building digital twin for testing HACK-THE-MIRROR.
+# Models a Building Management System (BMS) server aggregating OPC UA from
+# field controllers, with Modbus/TCP for HVAC, KNXnet/IP for lighting, and an
+# IP-tunneled LonWorks field controller. The building-automation protocols
+# already exist in the KB (PROTO-BACNET, PROTO-BACNET-SC, PROTO-KNX);
+# LonWorks is added as PROTO-LONWORKS in this batch. This twin is
+# simulation-only and contains deliberate insecure postures (no BACnet/SC, KNX
+# Connection Authorization Option 1 exposure, LonTalk without auth, OPC UA
+# security policy None) so the engine can demonstrate findings, attack paths
+# and detection gaps. None of these assets exist on any real network.
+#
+# Port provenance: OPC UA 4840 and Modbus/TCP 502 are in the repo
+# DEFAULT_PORTS map. KNXnet/IP 3671 and LonTalk 1628 are per the IANA
+# Service-Name and Port-Number registry (https://www.iana.org/assignments/
+# service-names-port-numbers/) (opened 2026-11-18). BACnet/IP 47808
+# (0xBAC0) is the port assigned by ANSI/ASHRAE 135 (https://www.bacnet.org/);
+# the standard confirms BACnet/IP as a transport but does not reproduce the port
+# number, so that single assignment is standard-defined rather than
+# re-fetched from a secondary URL.
+meta:
+  id: smart-building-twin
+  name: Smart Building / BMS Digital Twin (Example Lab)
+  industry: buildings
+  version: 0.1.0
+  simulation: true
+  description: >
+    Simulated commercial building: BMS server aggregates OPC UA from field
+    controllers; HVAC runs Modbus/TCP, lighting runs KNXnet/IP behind a
+    gateway, and an IP-tunneled LonWorks controller handles HVAC/lighting.
+    Intentionally insecure postures for demonstration purposes only.
+
+zones:
+  - id: Z-IT
+    name: Enterprise / Tenant IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Enterprise IT and tenant networks.
+  - id: Z-DMZ
+    name: Building DMZ
+    kind: DMZ
+    trust: 3
+    monitoring:
+      network_ids: false
+      protocol_logging: true
+    description: Broker zone (BMS web front-end, energy-reporting historian).
+  - id: Z-OT
+    name: Building Automation Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: BMS server, field controllers and the building field bus.
+  - id: Z-SAFETY
+    name: Life-Safety / Fire
+    kind: SAFETY
+    trust: 5
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Simulated life-safety (fire detection) zone, logically separate.
+
+assets:
+  - id: BMS-SRV
+    name: Building Management Server
+    type: SERVER
+    zone: Z-OT
+    vendor: SimVendor
+    model: BuildMan
+    firmware: "8.1"
+    ip: 10.40.10.10
+    protocols: [opc-ua, modbus-tcp, lonworks, bacnet]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+      - { protocol: lonworks, port: 1628, auth: none, direction: connects }
+      - { protocol: bacnet, port: 47808, auth: none, direction: listens }
+    attributes:
+      preauth_session: true
+    description: >
+      BMS server aggregating OPC UA from field controllers (OPC UA security
+      policy None) and serving OPC UA to the DMZ web front-end. Also a BACnet
+      server on the building backbone.
+
+  - id: AHU-CTRL
+    name: Air Handling Unit Controller
+    type: PLC
+    zone: Z-OT
+    vendor: SimVendor
+    model: AirCtrl A1
+    firmware: "3.2"
+    ip: 10.40.20.21
+    protocols: [modbus-tcp, opc-ua]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: HVAC AHU controller; Modbus/TCP registers and OPC UA writable without auth.
+
+  - id: LIGHT-GW
+    name: KNX Lighting Gateway
+    type: GATEWAY
+    zone: Z-OT
+    vendor: SimVendor
+    model: KnxGW K1
+    firmware: "2.0"
+    ip: 10.40.20.22
+    protocols: [opc-ua, knx]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: none, direction: listens }
+      - { protocol: knx, port: 3671, auth: none, direction: listens }
+    attributes: {}
+    description: >
+      KNXnet/IP (UDP 3671) gateway for lighting/room control, exposed to the
+      BMS via OPC UA. Simulated KNX Connection Authorization Option 1 exposure
+      mirrors the class of weakness in public advisories (CVE-2023-4346) -
+      simulated, not a real device.
+
+  - id: LON-CTRL
+    name: LonWorks Field Controller
+    type: PLC
+    zone: Z-OT
+    vendor: SimVendor
+    model: LonCtrl L1
+    firmware: "5.0"
+    ip: 10.40.20.23
+    protocols: [lonworks]
+    services:
+      - { protocol: lonworks, port: 1628, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: >
+      IP-tunneled LonWorks (LonTalk, ISO/IEC 14908) controller for
+      HVAC/lighting; no LonTalk authentication (port 1628 per the IANA
+      Service-Name and Port-Number registry).
+
+  - id: BMS-WEB
+    name: BMS Web Front-End
+    type: SERVER
+    zone: Z-DMZ
+    vendor: SimVendor
+    model: BuildWeb
+    firmware: "1.5"
+    ip: 10.40.30.10
+    protocols: [http, opc-ua]
+    services:
+      - { protocol: http, port: 80, auth: none, direction: listens }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+    description: DMZ BMS web front-end (unauthenticated dashboard) pulling from BMS-SRV via OPC UA.
+
+  - id: FIRE-PANEL
+    name: Fire Detection Panel
+    type: SIS
+    zone: Z-SAFETY
+    vendor: SimVendor
+    model: LifeSafe F1
+    firmware: "2.2"
+    ip: 10.40.40.10
+    protocols: [bacnet]
+    services:
+      - { protocol: bacnet, port: 47808, auth: none, direction: listens }
+    attributes:
+      safety_instrumented: true
+      unauthenticated_write: true
+    description: Simulated life-safety fire panel (SIL 2 target); logically separate from BMS control.
+
+connections:
+  - src: BMS-SRV
+    dst: AHU-CTRL
+    protocol: opc-ua
+    port: 4840
+    allowed: true
+  - src: BMS-SRV
+    dst: AHU-CTRL
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+  - src: BMS-SRV
+    dst: LIGHT-GW
+    protocol: opc-ua
+    port: 4840
+    allowed: true
+  - src: BMS-SRV
+    dst: LON-CTRL
+    protocol: lonworks
+    port: 1628
+    allowed: true
+  - src: BMS-WEB
+    dst: BMS-SRV
+    protocol: opc-ua
+    port: 4840
+    allowed: true

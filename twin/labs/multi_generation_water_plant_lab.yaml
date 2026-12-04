@@ -1,0 +1,317 @@
+# Fictional multi-generation water-process twin.
+#
+# Every device is synthetic and intentionally has UNKNOWN manufacturer,
+# product, model and firmware identity. The legacy/modern labels describe
+# fictional site deployment cohorts only. They are not hardware-generation,
+# product-version or firmware claims. Operating limits and loss consequences
+# are modeled examples, not engineering setpoints or physical safety evidence.
+meta:
+  id: multi-generation-water-plant
+  name: Multi-Generation Water Process Plant (Fictional Lab)
+  industry: water
+  version: 0.1.0
+  simulation: true
+  description: >
+    Fictional plant with separate legacy and modern process assets. Asset roles,
+    process functions, criticality rationales, limits and dependencies are
+    declarations of this simulation only.
+
+zones:
+  - id: Z-IT
+    name: Simulated Operations IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+  - id: Z-LEGACY-OT
+    name: Legacy Process Cell
+    kind: OT
+    trust: 3
+    monitoring:
+      protocol_logging: true
+  - id: Z-MODERN-OT
+    name: Modern Process Cell
+    kind: OT
+    trust: 3
+    monitoring:
+      protocol_logging: true
+  - id: Z-DMZ
+    name: Process Data DMZ
+    kind: DMZ
+    trust: 2
+
+assets:
+  - id: LEGACY-FLOW-01
+    name: Legacy intake flow transmitter (fictional asset)
+    type: SENSOR
+    role: process_sensor
+    zone: Z-LEGACY-OT
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    hardware_revision: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    catalog_number: UNKNOWN
+    deployment_generation: legacy
+    deployment_generation_basis: modeled
+    deployment_generation_rationale: >
+      Assigned to the first fictional site deployment cohort for this fixture.
+      This is a site grouping and does not identify a manufacturer's generation.
+    process_function:
+      process_area: raw_water_intake
+      function: measure_intake_flow
+      description: Provides the modeled intake flow measurement to the legacy controller.
+      inputs: [raw_water_flow]
+      outputs: [intake_flow_rate]
+      basis: modeled
+    criticality:
+      level: high
+      basis: modeled
+      rationale: The synthetic process scenario relies on this measurement for intake control.
+      consequence_of_loss: The modeled intake loop would lose its declared flow input.
+      impact_dimensions: [availability, quality]
+    operating_limits:
+      - parameter: intake_flow_rate
+        minimum: 10
+        maximum: 300
+        unit: m3/h
+        basis: modeled
+        description: Synthetic demonstration envelope only; not a real operating recommendation.
+    ip: 10.20.10.11
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: unknown, direction: listens }
+    description: Synthetic legacy-generation sensor; exact device identity and version are UNKNOWN.
+
+  - id: LEGACY-PLC-01
+    name: Legacy intake controller (fictional asset)
+    type: PLC
+    role: process_controller
+    zone: Z-LEGACY-OT
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    hardware_revision: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    catalog_number: UNKNOWN
+    deployment_generation: legacy
+    deployment_generation_basis: modeled
+    deployment_generation_rationale: >
+      Assigned to the first fictional site deployment cohort for this fixture.
+      No product or hardware generation is asserted.
+    process_function:
+      process_area: raw_water_intake
+      function: regulate_intake_pumping
+      description: Models the controller function for the synthetic intake stage.
+      inputs: [intake_flow_rate, operator_enable]
+      outputs: [intake_pump_command]
+      basis: modeled
+    criticality:
+      level: high
+      basis: modeled
+      rationale: The fixture models intake control as a key availability dependency.
+      consequence_of_loss: The modeled intake stage would be unavailable until control is restored.
+      impact_dimensions: [availability, production]
+    operating_limits:
+      - parameter: intake_pump_flow_setpoint
+        minimum: 10
+        maximum: 300
+        unit: m3/h
+        basis: modeled
+        description: Synthetic example range, not a real controller setting.
+    depends_on: [LEGACY-FLOW-01]
+    ip: 10.20.10.21
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: unknown, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: unknown, direction: connects }
+    description: Synthetic legacy-generation controller; identity and firmware remain UNKNOWN.
+
+  - id: LEGACY-HMI-01
+    name: Legacy operator display (fictional asset)
+    type: HMI
+    role: operator_interface
+    zone: Z-LEGACY-OT
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    deployment_generation: legacy
+    deployment_generation_basis: modeled
+    depends_on: [LEGACY-FLOW-01, LEGACY-PLC-01]
+    deployment_generation_rationale: Assigned to the fixture's first site deployment cohort.
+    process_function:
+      process_area: raw_water_intake
+      function: present_intake_status
+      description: Displays modeled intake measurements and controller status.
+      inputs: [intake_flow_rate, intake_pump_command]
+      outputs: [operator_status_display]
+      basis: modeled
+    criticality:
+      level: moderate
+      basis: modeled
+      rationale: The modeled operator workflow uses this display for process visibility.
+      consequence_of_loss: The fixture would lose this operator display path, not prove loss of control.
+      impact_dimensions: [availability]
+    ip: 10.20.10.31
+    protocols: [https]
+    services:
+      - { protocol: https, port: 443, auth: unknown, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: unknown, direction: connects }
+    description: Synthetic asset; no operating system or software version is identified.
+
+  - id: MODERN-PH-01
+    name: Modern pH analyzer (fictional asset)
+    type: SENSOR
+    role: process_sensor
+    zone: Z-MODERN-OT
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    hardware_revision: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    catalog_number: UNKNOWN
+    deployment_generation: modern
+    deployment_generation_basis: modeled
+    deployment_generation_rationale: >
+      Assigned to the later fictional site deployment cohort. This is not a
+      product-generation, model or firmware identification.
+    process_function:
+      process_area: treatment_conditioning
+      function: measure_process_ph
+      description: Supplies the modeled process pH measurement.
+      inputs: [conditioned_water_sample]
+      outputs: [process_ph]
+      basis: modeled
+    criticality:
+      level: high
+      basis: modeled
+      rationale: The synthetic conditioning loop depends on the declared pH input.
+      consequence_of_loss: The modeled conditioning controller would lack its pH measurement.
+      impact_dimensions: [quality, availability]
+    operating_limits:
+      - parameter: process_ph
+        minimum: 0
+        maximum: 14
+        unit: pH
+        basis: modeled
+        description: Instrument-domain example only; not an acceptable process operating band.
+    ip: 10.30.20.11
+    protocols: [opc-ua]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: unknown, direction: listens }
+    description: Synthetic modern-cohort analyzer; exact device and firmware evidence are UNKNOWN.
+
+  - id: MODERN-PLC-01
+    name: Modern conditioning controller (fictional asset)
+    type: PLC
+    role: process_controller
+    zone: Z-MODERN-OT
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    hardware_revision: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    catalog_number: UNKNOWN
+    deployment_generation: modern
+    deployment_generation_basis: modeled
+    deployment_generation_rationale: Assigned to the later fictional site deployment cohort.
+    process_function:
+      process_area: treatment_conditioning
+      function: supervise_conditioning_loop
+      description: Models the controller function for the synthetic conditioning stage.
+      inputs: [process_ph, operator_target]
+      outputs: [conditioning_control_request]
+      basis: modeled
+    criticality:
+      level: high
+      basis: modeled
+      rationale: The synthetic process depends on this controller to coordinate conditioning.
+      consequence_of_loss: The modeled conditioning stage would stop progressing automatically.
+      impact_dimensions: [availability, quality]
+    operating_limits:
+      - parameter: modeled_ph_target
+        minimum: 6
+        maximum: 9
+        unit: pH
+        basis: modeled
+        description: Synthetic scenario bounds only; not a process safety or quality specification.
+    depends_on: [MODERN-PH-01]
+    ip: 10.30.20.21
+    protocols: [opc-ua]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: unknown, direction: listens }
+      - { protocol: opc-ua, port: 4840, auth: unknown, direction: connects }
+    description: Synthetic modern-cohort controller; product, model and firmware remain UNKNOWN.
+
+  - id: PROCESS-HIST-01
+    name: Process historian (fictional asset)
+    type: HISTORIAN
+    role: historian
+    zone: Z-DMZ
+    vendor: UNKNOWN
+    product: UNKNOWN
+    model: UNKNOWN
+    firmware: UNKNOWN
+    software_version: UNKNOWN
+    deployment_generation: modern
+    deployment_generation_basis: modeled
+    deployment_generation_rationale: Assigned to the later fictional site data-platform cohort.
+    process_function:
+      process_area: site_wide
+      function: retain_process_trends
+      description: Stores modeled process trend data from both deployment cohorts.
+      inputs: [intake_flow_rate, process_ph]
+      outputs: [historian_trend_records]
+      basis: modeled
+    criticality:
+      level: moderate
+      basis: modeled
+      rationale: The fixture uses this historian to retain context across both process cells.
+      consequence_of_loss: The modeled trend-history function would be unavailable.
+      impact_dimensions: [availability, integrity]
+    depends_on: [LEGACY-FLOW-01, MODERN-PH-01]
+    ip: 10.40.30.10
+    protocols: [https]
+    services:
+      - { protocol: https, port: 443, auth: unknown, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: unknown, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: unknown, direction: connects }
+    description: Synthetic historian; both legacy and modern controller dependencies are declared.
+
+connections:
+  - src: LEGACY-PLC-01
+    dst: LEGACY-FLOW-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    description: Explicitly modeled legacy-cell measurement path (PLC polls the Modbus server sensor).
+  - src: LEGACY-HMI-01
+    dst: LEGACY-PLC-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    description: Explicitly modeled legacy operator path.
+  - src: MODERN-PLC-01
+    dst: MODERN-PH-01
+    protocol: opc-ua
+    port: 4840
+    allowed: true
+    description: Explicitly modeled modern-cell measurement path (PLC subscribes to the OPC UA server sensor).
+  - src: PROCESS-HIST-01
+    dst: LEGACY-PLC-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    description: Explicitly modeled historian data path for legacy cell (Modbus client polling).
+  - src: PROCESS-HIST-01
+    dst: MODERN-PLC-01
+    protocol: opc-ua
+    port: 4840
+    allowed: true
+    description: Explicitly modeled historian data path for modern cell (OPC UA client subscription).

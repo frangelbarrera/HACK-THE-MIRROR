@@ -1,0 +1,27 @@
+id: VUL-EWS-LEGACY-OS
+name: Engineering workstation runs a legacy OS with remote access exposed
+severity: high
+kind: lifecycle
+applicability:
+  - all_asset:
+      - type: [ENGINEERING_STATION, WORKSTATION]
+        attributes: { legacy_os: true }
+        service_protocol: [rdp, ssh]
+        service_auth: [password, none]
+  - any_asset:
+      type: [PLC, RTU, HMI]
+      reachable_from_zone_kind: [IT]
+summary: >
+  The engineering workstation (the bridge between IT and OT) runs an
+  unsupported operating system while accepting remote sessions. This is a
+  posture finding only: the OS stack no longer receives fixes, so any
+  foothold on the workstation can escalate locally and then step into the
+  process network through the engineering tools the station legitimately
+  holds. Remediation is lifecycle management, not a patch: retire or isolate.
+techniques: [T0822, T1701, T0890, T0873]
+mitigations:
+  - "IEC 62443-3-3 SR 7.4: supported OS baseline for engineering assets."
+  - "IEC 62443-3-3 SR 5.2: restrict remote access to the EWS to a jump host."
+references:
+  - "CISA, 'Control Systems Engineering: Recommended Practices' (workstation hardening)"
+  - "MITRE ATT&CK for ICS T0822/T1701"

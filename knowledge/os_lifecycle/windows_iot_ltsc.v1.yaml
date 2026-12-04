@@ -1,0 +1,136 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-07'
+records:
+- id: MS-WINDOWS-10-IOT-ENTERPRISE-LTSC-2021
+  product:
+    vendor: Microsoft
+    name: Windows 10 IoT Enterprise LTSC 2021
+    version: '21H2 / LTSC 2021'
+    edition: IoT Enterprise
+    channel: LTSC
+    build: '19044'
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2021-11-16'
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2027-01-13'
+      statement: Microsoft Lifecycle product page Mainstream End Date
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021
+    - date: '2027-01-12'
+      statement: Microsoft release-health page says mainstream support until this date
+      source_url: https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-21h2
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2032-01-14'
+      statement: Microsoft Lifecycle product page Extended End Date (dates displayed in Pacific Time)
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021
+    - date: '2032-01-13'
+      statement: Microsoft IoT LTSC product article End of Servicing date
+      source_url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/whats-new/windows-10-iot-enterprise-ltsc-2021
+    conditions:
+    - Microsoft identifies LTSC as a Fixed Lifecycle Policy release with a 10-year support lifecycle.
+    - A new license is required for this LTSC release; device-maker and volume-licensing entitlements must be confirmed for a specific deployment.
+    - Extended-support start boundary and the one-day end-date discrepancy remain NEEDS_REVIEW; no boundary is normalized here.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-iot-enterprise-ltsc-2021
+    role: product_specific_lifecycle_dates
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/whats-new/windows-10-iot-enterprise-ltsc-2021
+    role: exact_release_build_lifecycle_and_license_context
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-21h2
+    role: mainstream_support_date_cross_check
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not prove that any host has this OS installed.
+  - Microsoft Lifecycle lists the mainstream end as 2027-01-13, while Microsoft's release-health article says mainstream support until 2027-01-12. Keep the normalized end date NEEDS_REVIEW.
+  - Microsoft Lifecycle lists the extended end as 2032-01-14 (Pacific Time), while the IoT release article lists End of Servicing as 2032-01-13. Preserve both statements; do not infer a timezone or inclusive-date conversion.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: MS-WINDOWS-11-IOT-ENTERPRISE-LTSC-2024
+  product:
+    vendor: Microsoft
+    name: Windows 11 IoT Enterprise LTSC 2024
+    version: '24H2 / LTSC 2024'
+    edition: IoT Enterprise
+    channel: LTSC
+    build: '26100'
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2024-10-01'
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2029-10-10'
+      statement: Microsoft Lifecycle product page Mainstream End Date
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-iot-enterprise-ltsc-2024
+    - date: '2029-10-09'
+      statement: Microsoft Windows 11 release-information LTSC 24H2 row lists this Mainstream support end date for Enterprise and IoT Enterprise LTSC editions
+      source_url: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2034-10-11'
+      statement: Microsoft Lifecycle product page Extended End Date (dates displayed in Pacific Time)
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-iot-enterprise-ltsc-2024
+    - date: '2034-10-10'
+      statement: Microsoft IoT LTSC product article End of Servicing date
+      source_url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/whats-new/windows-11-iot-enterprise-ltsc-2024
+    conditions:
+    - Microsoft documents a 10-year support lifecycle for Windows IoT Enterprise LTSC releases under the Fixed Lifecycle Policy.
+    - Microsoft Windows 11 release information states that Windows 11 Enterprise LTSC 2024 has no extended support; only Windows 11 IoT Enterprise LTSC 2024 has extended support, through the separately reported 2034 date.
+    - Upgrading from one LTSC release to another requires a new license; device-maker or volume-licensing eligibility must be confirmed for a specific deployment.
+    - Extended-support start boundary and the reported end-date discrepancies remain NEEDS_REVIEW; no boundary is normalized here.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-iot-enterprise-ltsc-2024
+    role: product_specific_lifecycle_dates
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/whats-new/windows-11-iot-enterprise-ltsc-2024
+    role: exact_release_build_lifecycle_and_license_context
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+    role: shared_enterprise_iot_ltsc_mainstream_date_and_extension_scope
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not prove that any host has this OS installed.
+  - Microsoft Lifecycle lists the mainstream end as 2029-10-10, while Microsoft's Windows 11 release-information LTSC 24H2 row lists 2029-10-09 for Enterprise and IoT Enterprise LTSC editions. Keep both reported dates and the normalized end date NEEDS_REVIEW; do not normalize the one-day discrepancy.
+  - Microsoft release information states Windows 11 Enterprise LTSC 2024 has no extended support; only Windows 11 IoT Enterprise LTSC 2024 has extended support until 2034-10-10. The product-specific IoT Lifecycle page separately reports 2034-10-11; both dates remain recorded below.
+  - Microsoft Lifecycle lists the extended end as 2034-10-11 (Pacific Time), while Microsoft's IoT release article lists End of Servicing as 2034-10-10. Preserve both statements; do not infer a timezone or inclusive-date conversion.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.

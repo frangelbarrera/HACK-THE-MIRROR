@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Wheel rebuild verification (local only; dist/ is the committed-ignored build dir)
+dist-rebuild/
+
+# Assessment outputs
+out/
+reports/
+*.audit.jsonl
+!examples/sample-report/audit-log.jsonl
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Never commit secrets or tokens
+*.token
+.env
+.gh-credentials
+
+# Sandbox recovery — stale duplicates / scratch / backups (never commit)
+hack-the-mirror/
+tmp-clones/
+research_block3_backup_*.tar.gz
+quarantine/
+
+# Local vulnerability index and upstream feed artifacts (never commit)
+var/
+*.sqlite
+*.sqlite-*
+*.json.xz
+CVE-*.json
+
+# Internal dev-process artifacts — blocked from recurrence for the public release
+/centaurus/raw/
+/centaurus/migrations/
+plan.md
+AGENT_WORKSPACE.md
+*MISSION*.md
+*HANDOFF*.md
+/research/audits/*
+!/research/audits/knowledge-quality-next/

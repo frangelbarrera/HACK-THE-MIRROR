@@ -1,0 +1,36 @@
+id: T0873
+name: Project File Infection
+tactic: Persistence
+description: >-
+  Adversary infects engineering project files so the next legitimate
+      download plants their logic. Modeled as a foothold on the engineering
+      station that authors controller projects.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - ENGINEERING_STATION
+      attributes:
+        hardcoded_credentials: true
+      has_ip: true
+  - all_asset:
+    - type:
+      - ENGINEERING_STATION
+      attributes:
+        default_credentials: true
+      has_ip: true
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids']
+simulated_effects:
+- Foothold on the simulated engineering station (project file path).
+impact_categories: []
+chain_role: entry
+detection:
+- Monitor project-file writes on engineering stations.
+- Sign projects; verify before any download to controllers.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: integrity of engineering artifacts.'
+- 'IEC 62443-3-3 SR 1.1: eliminate default/hardcoded engineering credentials.'
+references:
+- https://attack.mitre.org/techniques/T0873/

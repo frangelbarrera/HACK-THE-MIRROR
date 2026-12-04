@@ -1,0 +1,53 @@
+# Protocol catalog: LonWorks / LonTalk (ISO/IEC 14908, ANSI/CEA-709.1)
+#
+# LonWorks is an open control-networking platform created by Echelon
+# Corporation. The LonTalk protocol was accepted as ANSI/CEA-709.1 in 1999 and
+# granted ISO/IEC 14908 standard numbers (parts -1/-2/-3/-4) in 2008. It is
+# widely deployed in building automation (HVAC, lighting) and in legacy
+# smart-building / BMS field networks. The base LonTalk protocol does not
+# define application-layer authentication, integrity or confidentiality; the
+# ISO/IEC 14908 series has since added security parts, but legacy twisted-pair
+# (78 kbit/s) deployments on the field bus typically run without them.
+id: PROTO-LONWORKS
+protocol: lonworks
+name: LonWorks (ISO/IEC 14908)
+default_port: null
+authentication: >-
+  None in the base LonTalk (ANSI/CEA-709.1, ISO/IEC 14908-1) protocol, which
+  predates the security parts of the 14908 series. LonWorks is a peer-to-peer
+  CSMA field bus: devices publish and subscribe to network variables over
+  twisted-pair (78 kbit/s), power-line or IP (ISO/IEC 14908-4 IP tunneling)
+  media without origin authentication of the publisher. Security extensions
+  exist in later parts of ISO/IEC 14908 but are not present in legacy BMS
+  deployments; IP-tunneled LonWorks reachable from a building LAN inherits the
+  lack of application-layer authentication of the underlying field protocol.
+posture_warnings:
+  - id: PW-LONWORKS-NO-AUTH
+    condition:
+      - all_asset:
+          - service_protocol: [lonworks]
+            service_auth: [none]
+    enables: [T0848, T0831, T0832]
+    note: >-
+      LonWorks network variables without publisher authentication: a reachable
+      device can act as a rogue publisher/subscriber, issuing network-variable
+      updates that manipulate HVAC and lighting control (manipulation of control
+      and of view) without credentials. This is a candidate mapping derived from the protocol's trust model, not an observation that any specific device accepts these actions; do not infer reachability or exploitability from protocol presence alone.
+  - id: PW-LONWORKS-IP-REACHABLE
+    condition:
+      - all_asset:
+          - service_protocol: [lonworks]
+            has_ip: true
+            service_auth: [none]
+            reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0827, T0882, T0869]
+    note: >-
+      IP-tunneled LonWorks (ISO/IEC 14908-4) reachable across trust boundaries:
+      loss-of-control and theft-of-operational-information postures are enabled,
+      and LonTalk blends with standard building-automation traffic (standard
+      application layer protocol). These are candidate technique mappings, not proof of impact; do not infer reachability or exploitability from protocol presence alone.
+references:
+  - "ISO/IEC 14908 (all parts): Control network protocol"
+  - "ANSI/CEA-709.1-B: Control Network Protocol Specification (LonTalk)"
+  - "https://www.lonmark.org/technology/lon-technology/standards"
+  - "https://attack.mitre.org/matrices/ics/"

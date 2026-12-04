@@ -1,0 +1,51 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-10'
+exhaustive_claim: false
+record_file: macos.v1.yaml
+coverage_statement: >-
+  Fourth bounded lifecycle batch: only the four macOS generations listed below
+  have product-specific lifecycle records in this repository. Apple publishes
+  security-update advisories per minor version but does not announce a fixed
+  end-of-support date for any macOS generation; the standard-support end
+  boundary is UNKNOWN for every record by design, and the
+  lifecycle_status_at_review is needs_review for all four because no announced
+  end date exists. The observed last-security-update date is recorded in each
+  record's conditions as supplementary context, not as a boundary field. This
+  is not universal macOS coverage. Missing generations, point releases, and
+  hardware-specific support windows must not be inferred from the "macOS"
+  family name or a host label.
+covered_records:
+- record_id: APPLE-MACOS-15-SEQUOIA
+  product: macOS 15 (Sequoia)
+  status: documented_with_date_review
+- record_id: APPLE-MACOS-14-SONOMA
+  product: macOS 14 (Sonoma)
+  status: documented_with_date_review
+- record_id: APPLE-MACOS-13-VENTURA
+  product: macOS 13 (Ventura)
+  status: documented_with_date_review
+- record_id: APPLE-MACOS-12-MONTEREY
+  product: macOS 12 (Monterey)
+  status: documented_with_date_review
+not_yet_represented:
+- macOS generations older than macOS 12 (Monterey), including macOS 11 Big Sur,
+  macOS 10.15 Catalina, and earlier releases.
+- macOS point-release and security-update advisory histories beyond the latest
+  visible entry per generation; the Apple security-releases page lists
+  advisories chronologically but does not summarize a per-generation end date.
+- macOS Server (discontinued product) and its separate support timeline.
+- macOS Recovery, macOS Safe Mode, and other boot-environment variants.
+- Per-hardware-model support eligibility; Apple's security updates may not
+  apply to every Mac model that can run a given macOS generation.
+- macOS virtual machine images and their host-dependent support windows.
+- iOS, iPadOS, tvOS, watchOS, and other Apple operating systems; the Apple
+  security-releases page covers them but this batch is scoped to macOS only.
+- Exact Windows Server releases and editions beyond the
+  windows_server_2012r2_2016.v1.yaml batch (2012 R2 and 2016, Standard and
+  Datacenter editions), plus every other Windows Server channel variant and
+  edition.
+- Ubuntu LTS releases beyond the four records in ubuntu_lts_coverage.v1.yaml,
+  including package-specific Ubuntu Pro ESM or Legacy coverage.
+- Debian stable/oldstable releases beyond the debian_stable_oldstable.v1.yaml
+  batch (13 trixie stable and 12 bookworm oldstable), plus Debian LTS and
+  third-party ELTS coverage beyond the table values quoted in that batch.

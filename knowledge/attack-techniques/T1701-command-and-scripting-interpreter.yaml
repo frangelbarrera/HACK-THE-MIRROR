@@ -1,0 +1,41 @@
+id: T1701
+name: Command and Scripting Interpreter
+tactic: Execution
+description: >-
+  Adversary runs commands/scripts on a modeled IT-side host (engineering
+      station, workstation, server) to extend access. Modeled purely as a
+      posture: legacy or weakly protected hosts where execution is plausible.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - ENGINEERING_STATION
+      - WORKSTATION
+      - SERVER
+      attributes:
+        legacy_os: true
+      has_ip: true
+  - all_asset:
+    - type:
+      - ENGINEERING_STATION
+      - WORKSTATION
+      - SERVER
+      service_protocol:
+      - rdp
+      - ssh
+      has_ip: true
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids']
+simulated_effects:
+- Command execution foothold modeled on the user-zone host.
+impact_categories: []
+chain_role: movement
+detection:
+- Baseline interpreter/script activity on engineering stations.
+- Application allowlisting on OT-adjacent hosts.
+mitigations:
+- 'IEC 62443-3-3 SR 7.4: supported OS baseline on engineering assets.'
+- 'IEC 62443-3-3 SR 6.2: monitor execution behavior on OT-adjacent hosts.'
+references:
+- https://attack.mitre.org/techniques/T1701/

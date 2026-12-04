@@ -1,0 +1,41 @@
+id: T0878
+name: Alarm Suppression
+tactic: Inhibit Response Function
+description: >-
+  Adversary suppresses alarm reporting entirely (not just thresholds) so
+      process excursions produce no operator notifications while they act.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - SIS
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: modify_parameter
+  params:
+    parameter: alarm_low
+    value: 0.0
+- op: modify_parameter
+  params:
+    parameter: alarm_high
+    value: 100.0
+detection_sensors: ['process_anomaly', 'protocol_logging']
+simulated_effects:
+- Alarm thresholds pushed to the outer edges of the modeled 0..100 parameter
+  range, so no in-band excursion raises an alarm in the simulation.
+- Operator alarm path effectively silenced in the simulation.
+impact_categories: ['Loss of Safety', 'Loss of View']
+chain_role: impact
+detection:
+- Detect alarm-configuration writes from non-engineering sources.
+- Keep an independent, out-of-band alarm channel that cannot be silenced.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate alarm configuration.'
+- 'IEC 62443-3-3 SR 3.4: integrity-protect alarm configuration.'
+references:
+- https://attack.mitre.org/techniques/T0878/

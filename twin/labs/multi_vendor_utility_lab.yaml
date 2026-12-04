@@ -1,0 +1,180 @@
+# Example digital twin: multi-vendor regional utility (SIMULATION ONLY)
+#
+# This file models a *fictional* multi-vendor utility plant. Real vendor and
+# product names are declared as exact inventory identity fields so that the
+# CVE applicability matrix can be exercised end to end: exact product lines,
+# fixed-version boundaries, model-list advisories and open identity gaps.
+# A catalog entry, a model number or a firmware string in this file is a
+# *declared inventory attribute of a fictional plant*, not evidence that any
+# physical product was tested or is affected. None of these assets exist.
+meta:
+  id: multi-vendor-utility-twin
+  name: Multi-Vendor Utility Digital Twin (Example Lab)
+  industry: water
+  version: 0.1.0
+  simulation: true
+  description: >
+    Simulated regional utility with corporate IT, DMZ and process zones.
+    Exercises exact-identity CVE applicability (Siemens Industrial Edge
+    Device Kit lines with fixed-version boundaries), model-list advisories
+    (Rockwell Logix controller families), a Schneider M340 with an open
+    Modbus/TCP write channel, a Windows Server historian replica and an
+    Ubuntu LTS jump host.
+
+zones:
+  - id: Z-ENT
+    name: Corporate IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Corporate IT and the engineering jump host.
+  - id: Z-DMZ
+    name: OT DMZ
+    kind: DMZ
+    trust: 3
+    monitoring:
+      network_ids: false
+      protocol_logging: true
+    description: Broker zone hosting the historian replica.
+  - id: Z-OT
+    name: Process Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Controllers, edge devices and the HMI.
+
+assets:
+  - id: JUMP-01
+    name: Engineering Jump Host (Ubuntu LTS)
+    type: WORKSTATION
+    zone: Z-ENT
+    vendor: Canonical
+    product: Ubuntu LTS
+    software_version: "22.04"
+    ip: 10.1.10.24
+    protocols: [ssh, sql]
+    services:
+      - { protocol: ssh, port: 22, auth: password, direction: listens }
+      - { protocol: sql, port: 1433, auth: password, direction: connects }
+    description: Hardened administration host used to reach the DMZ.
+
+  - id: HIST-WIN-01
+    name: Process Historian Replica (Windows Server)
+    type: HISTORIAN
+    zone: Z-DMZ
+    vendor: Microsoft
+    product: Windows Server
+    software_version: "2019"
+    ip: 10.2.20.31
+    protocols: [sql, https, ethernet-ip]
+    services:
+      - { protocol: sql, port: 1433, auth: password, direction: listens }
+      - { protocol: https, port: 443, auth: password, direction: connects }
+      - { protocol: ethernet-ip, port: 44818, auth: unknown, direction: connects }
+    description: Historian replica collecting process data from the OT zone.
+
+  - id: EDGE-DEV-01
+    name: Edge Device Line A (firmware inside the affected range)
+    type: GATEWAY
+    zone: Z-OT
+    vendor: Siemens
+    product: Industrial Edge Device Kit - arm64 V1.27
+    software_version: "V1.27.0-2"
+    firmware: "V1.27.0-2"
+    ip: 10.3.30.71
+    protocols: [https]
+    services:
+      - { protocol: https, port: 443, auth: password, direction: listens }
+    description: >
+      Exact product-line identity whose declared firmware sits inside the
+      affected V1.27 range of the Industrial Edge Device Kit advisory rows.
+
+  - id: EDGE-DEV-02
+    name: Edge Device Line B (fixed firmware)
+    type: GATEWAY
+    zone: Z-OT
+    vendor: Siemens
+    product: Industrial Edge Device Kit - arm64 V1.27
+    software_version: "V1.27.1-1"
+    firmware: "V1.27.1-1"
+    ip: 10.3.30.72
+    protocols: [https]
+    services:
+      - { protocol: https, port: 443, auth: password, direction: listens }
+    description: Same product line, firmware declared at the fixed version.
+
+  - id: EDGE-DEV-03
+    name: Edge Device Line C (legacy line, identity gap)
+    type: GATEWAY
+    zone: Z-OT
+    vendor: Siemens
+    product: Industrial Edge Device Kit - arm64 V1.20
+    software_version: "V1.20.0-4"
+    firmware: "V1.20.0-4"
+    ip: 10.3.30.73
+    protocols: [https]
+    services:
+      - { protocol: https, port: 443, auth: password, direction: listens }
+    description: >
+      Legacy line covered only by the wide advisory prefix row; useful to
+      observe how the conflict gate reports overlapping identity scopes.
+
+  - id: L5X-CTRL-01
+    name: Line Logix Controller
+    type: PLC
+    zone: Z-OT
+    vendor: Rockwell Automation
+    product: Logix controller families
+    model: ControlLogix 5580
+    firmware: "32.011"
+    ip: 10.3.30.81
+    protocols: [ethernet-ip]
+    services:
+      - { protocol: ethernet-ip, port: 44818, auth: password, direction: listens }
+    description: >
+      Declared with the advisory's model-list identity; the curated record
+      carries no structured version range, so the result stays
+      POTENTIALLY_AFFECTED until exact engineering-software evidence exists.
+
+  - id: M340-PLC-01
+    name: Intake Modicon M340
+    type: PLC
+    zone: Z-OT
+    vendor: Schneider Electric
+    product: Modicon M340
+    model: BMXP342020
+    firmware: "3.40"
+    ip: 10.3.30.82
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: Intake controller with an unauthenticated Modbus/TCP write channel.
+
+connections:
+  - src: Z-ENT
+    dst: Z-DMZ
+    protocol: tcp
+    port: 1433
+    allowed: true
+    description: Corporate access to the historian replica.
+  - src: JUMP-01
+    dst: HIST-WIN-01
+    protocol: sql
+    port: 1433
+    allowed: true
+  - src: HIST-WIN-01
+    dst: EDGE-DEV-01
+    protocol: https
+    port: 443
+    allowed: true
+  - src: HIST-WIN-01
+    dst: L5X-CTRL-01
+    protocol: ethernet-ip
+    port: 44818
+    allowed: true

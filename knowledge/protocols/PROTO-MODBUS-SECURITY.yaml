@@ -1,0 +1,35 @@
+id: PROTO-MODBUS-SECURITY
+protocol: modbus-security
+name: Modbus Security
+default_port: 802
+authentication: >-
+  Modbus Security defines MBAP encapsulation in TLS over TCP/802 and requires
+  TLS 1.2 or later with mutual X.509v3 authentication of TLS client and server.
+  TLS provides confidentiality, message integrity and anti-replay protection.
+  Certificate role information can support authorization, but mapping roles
+  to permitted resources/functions and enforcement are product-specific.
+  Certificate provisioning, trust stores, enabled listeners and authorization
+  policy must be checked on the exact product. Do not infer this profile from
+  classic Modbus TCP/502 or unrelated HTTPS, SNMPv3 or IPsec.
+source_metadata:
+  publisher: Modbus Organization
+  reviewed_at: "2026-11-09"
+  scope: Modbus Security Protocol V3.6, TLS transport, X.509v3 mutual authentication and product-specific authorization.
+  sources:
+    - title: "MODBUS Security Protocol Specification V3.6 (2021-07-30)"
+      url: "https://www.modbus.org/file/secure/modbussecurityprotocol.pdf"
+      retrieved_at: "2026-11-09"
+      supports: >-
+        MBAP-over-TLS on TCP/802, TLS 1.2 or later, mutual X.509v3
+        client/server authentication, confidentiality, integrity and
+        anti-replay. Authorization-role enforcement is implementation-specific.
+    - title: "Modbus Specifications and Implementation Guides"
+      url: "https://www.modbus.org/modbus-specifications"
+      retrieved_at: "2026-11-09"
+      supports: Official index describes TLS encapsulation, X.509v3 authentication for server/client and port 802.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.modbus.org/file/secure/modbussecurityprotocol.pdf
+- https://www.modbus.org/modbus-specifications
+- https://attack.mitre.org/matrices/ics/

@@ -1,0 +1,36 @@
+id: T1695
+name: Block Communications
+tactic: Inhibit Response Function
+description: >-
+  Adversary blocks communications at the link level (Ethernet/serial/
+      wireless) so devices go silent. Modeled as availability loss on the
+      communication endpoint itself, distinct from T1691 (message-level
+      blocking at brokers).
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - GATEWAY
+    service_auth:
+    - none
+    service_direction:
+    - listens
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Modeled endpoint goes unreachable (communications blocked).
+impact_categories: ['Loss of Control']
+chain_role: impact
+detection:
+- Alert on link/session drops toward field devices.
+- Keep an out-of-band path to verify device health.
+mitigations:
+- 'IEC 62443-3-3 SR 7.1: availability protection for field devices.'
+- 'IEC 62443-3-3 SR 5.1: segment to contain link-level denial.'
+references:
+- https://attack.mitre.org/techniques/T1695/

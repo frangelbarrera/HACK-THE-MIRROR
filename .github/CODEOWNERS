@@ -1,0 +1,22 @@
+# Ownership for dependency risk, scanner policy and CI supply-chain controls.
+# This routes proposed changes to the repository maintainer for review.
+/pyproject.toml @frangelbarrera
+/requirements-ci.txt @frangelbarrera
+/.github/dependabot.yml @frangelbarrera
+/.github/workflows/dependency-audit.yml @frangelbarrera
+/docs/supply-chain-security.md @frangelbarrera
+/SECURITY.md @frangelbarrera
+/intel/ @frangelbarrera
+/package/ @frangelbarrera
+
+# Security-critical surfaces and the static-assurance quality gates.
+/engine/execution/ @frangelbarrera
+/engine/mas/ @frangelbarrera
+/engine/assets/ @frangelbarrera
+/engine/ingest/ @frangelbarrera
+/integrations/mcp_server.py @frangelbarrera
+/engine/llm_privacy.py @frangelbarrera
+/engine/agent/decision.py @frangelbarrera
+/engine/cve_policy.py @frangelbarrera
+/.github/workflows/codeql.yml @frangelbarrera
+/.github/workflows/ci.yml @frangelbarrera

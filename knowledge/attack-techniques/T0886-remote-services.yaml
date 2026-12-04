@@ -1,0 +1,31 @@
+id: T0886
+name: Remote Services
+tactic: Initial Access, Lateral Movement
+description: >-
+  Adversary abuses legitimate remote access services (RDP, SSH, database or
+      OPC interfaces exposed across zones) to move between IT and OT segments
+      of the twin without custom tooling.
+preconditions:
+- all_asset:
+  - protocol:
+    - rdp
+    - ssh
+    - sql
+    - opc-da
+    reachable_from_zone_kind:
+    - IT
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Lateral movement path across the simulated environment via remote services.
+impact_categories: ['Loss of View']
+chain_role: entry
+detection:
+- Log and baseline cross-zone remote service sessions; alert on new pairs.
+- Require jump hosts/MFA for any cross-zone remote access.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1/SR 5.2: control inter-zone remote access.'
+- 'IEC 62443-3-3 SR 1.1: authenticate all remote services.'
+references:
+- https://attack.mitre.org/techniques/T0886/

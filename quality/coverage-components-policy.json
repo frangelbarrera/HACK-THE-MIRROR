@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "line_coverage_floors_percent": {
+    "engine": 85.0,
+    "intel": 85.0,
+    "twin": 90.0,
+    "knowledge": 80.0,
+    "integrations": 78.0
+  },
+  "product_aggregate_floor_percent": 85.0,
+  "informational_only_packages": [
+    "scripts",
+    "ui"
+  ],
+  "method": "Cobertura executable line hits, aggregated by repository source path; no global denominator combining product with research scripts or the UI.",
+  "rationale": "The previous global baseline of 86.91% was not reproducible at the commit that introduced it (81.46% under the pinned toolchain). Product package measurements on the 2026-11-27 follow-up were engine 89.5%, intel 91.6%, twin 92.0%, knowledge 84.1%, integrations 86.6%, aggregate 89.38%. The integrations floor is 78% after removal of retired internal research tests; all other product floors retain margin below the observed measurements while requiring a minimum 85% product aggregate."
+}

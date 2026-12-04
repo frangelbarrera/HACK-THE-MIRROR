@@ -1,0 +1,63 @@
+# Fictional home / small-LAN fixture (SIMULATION ONLY).
+#
+# Device labels, addresses and topology are synthetic model data. This twin
+# is not a scan or observation of a real home Wi-Fi network or its devices.
+meta:
+  id: home-iot-lan-claim-report
+  name: Home Wi-Fi IoT Claim-Report Fixture
+  industry: residential
+  version: "1.0"
+  simulation: true
+  description: >-
+    A small fictional home LAN with a gateway, a generic network-connected
+    smart television device class, and a speaker whose product identity is
+    intentionally unknown. It demonstrates sourced class matching while
+    preserving unknown vendor, model and software/firmware version fields.
+
+zones:
+  - id: Z-HOME-LAN
+    name: Home Wi-Fi / LAN
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Synthetic residential home-network segment.
+
+assets:
+  - id: ROUTER-01
+    name: Home network gateway
+    type: GATEWAY
+    role: protocol_gateway
+    zone: Z-HOME-LAN
+    vendor: unknown
+    product: unknown
+    model: unknown
+    ip: 192.168.50.1
+    description: Fictional home gateway; manufacturer and model are not supplied.
+
+  - id: TV-01
+    name: Smart television (generic class)
+    type: OTHER
+    role: other
+    zone: Z-HOME-LAN
+    vendor: unknown
+    product: Network-connected smart television (consumer IoT device class)
+    model: unknown
+    firmware: unknown
+    software_version: unknown
+    ip: 192.168.50.20
+    description: Generic smart-TV class only; no manufacturer, model or version is asserted.
+
+  - id: SPEAKER-01
+    name: Connected speaker
+    type: OTHER
+    role: other
+    zone: Z-HOME-LAN
+    vendor: unknown
+    product: unknown
+    model: unknown
+    firmware: unknown
+    software_version: unknown
+    ip: 192.168.50.30
+    description: Fictional connected speaker with unknown product identity.

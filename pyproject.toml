@@ -1,0 +1,126 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hack-the-mirror"
+version = "0.3.0"
+description = "Defensive, operator-controlled read-only assessment MCP for declarative simulation twins and operator-supplied offline evidence; bounded authorized live reads, curated knowledge, and public CVE metadata; no exploitation or autonomous action"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "HACK-THE-MIRROR contributors" }]
+keywords = ["OT", "ICS", "assessment", "digital-twin", "offline-evidence", "MCP", "ATT&CK", "IEC-62443", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+# setuptools is part of the pinned CI closure already (requirements-ci.txt);
+# declaring it in dev lets the dev profile build the distribution offline
+# (`pip wheel --no-build-isolation`), which the reproducibility test relies on.
+dev = ["pytest>=7.4", "ruff>=0.4", "jsonschema>=4.22,<5", "setuptools>=68", "mypy>=1.10,<3", "pytest-cov>=5,<8", "types-PyYAML>=6.0", "defusedxml>=0.7.1"]
+mcp = ["mcp>=1.28,<2"]
+# The local encrypted credential store (integrations.operator_secrets) needs
+# the maintained cryptography package; without it the store fails closed
+# with SECRET_STORE_NOT_IMPLEMENTED. The pin mirrors requirements-ci.txt.
+secrets = ["cryptography==50.0.2"]
+# Optional, pinned DBAPI driver for the guarded MySQL read-only path. The
+# runtime still fails closed with DBAPI_DRIVER_NOT_INSTALLED when this extra is
+# not installed; no connection is attempted by the base installation.
+mysql = ["mysql-connector-python==9.1.0"]
+
+[project.scripts]
+hack-the-mirror = "ui.cli:main"
+htm = "ui.cli:main"
+hack-the-mirror-authorize = "integrations.operator_authorization:main"
+hack-the-mirror-assess = "scripts.run_read_only_assessment:main"
+hack-the-mirror-import-csaf = "scripts.import_csaf:main"
+hack-the-mirror-inspect-csaf-store = "scripts.inspect_csaf_store:main"
+hack-the-mirror-verify-assessment = "scripts.verify_assessment_manifest:main"
+hack-the-mirror-ot-mcp = "integrations.mcp_server:main"
+hack-the-mirror-mcp = "integrations.mcp_server:main"
+
+[tool.setuptools]
+packages = [
+    "twin",
+    "twin.adapters",
+    "twin.labs",
+    "knowledge",
+    "scripts",
+    "scripts.intelligence_corpus",
+    "engine",
+    "engine.agent",
+    "engine.orchestrator",
+    "engine.execution",
+    "engine.mas",
+    "engine.probes",
+    "engine.ingest",
+    "engine.assets",
+    "engine.reporting",
+    "ui",
+    "integrations",
+    "intel",
+    "intel.nvd_index",
+    "intel.connectors",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]
+
+# `assert` is the normal assertion primitive in pytest; suppressing S101 in
+# tests keeps the security baseline focused on production code. This is the
+# ONLY per-file ignore: S603 (subprocess) and S104 (0.0.0.0 bind) findings in
+# tests must be fixed in code or annotated with a per-line `# noqa: Sxxx`
+# with a concrete justification, never hidden by a directory-wide ignore.
+# Note: per-file-ignores apply to EVERY ruff invocation, including
+# `ruff check --select S,I,C90 .`, so broad ignores here would silently mask
+# security findings from the S/I/C90 baseline gate.
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["engine", "twin", "knowledge", "integrations", "ui", "scripts", "intel"]
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "mcp.*"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["engine", "twin", "knowledge", "integrations", "ui", "scripts", "intel"]
+branch = true
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.setuptools.package-data]
+knowledge = ["**/*.yaml", "**/*.yml", "**/*.md"]
+twin = ["labs/*.yaml"]
+
+# The corpus schemas live outside an importable Python package because the
+# normalizer scripts address them by repository-relative path. Keep them in
+# both the sdist and installed wheel for offline validation and provenance.
+[tool.setuptools.data-files]
+"share/hack-the-mirror/intelligence-corpus/schemas" = ["intelligence-corpus/schemas/*.json"]

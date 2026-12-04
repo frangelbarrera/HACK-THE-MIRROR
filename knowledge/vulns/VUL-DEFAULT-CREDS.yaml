@@ -1,0 +1,24 @@
+id: VUL-DEFAULT-CREDS
+name: Vendor default or hardcoded credentials
+severity: high
+kind: configuration
+applicability:
+  - any_of:
+      - all_asset:
+          - attributes: { default_credentials: true }
+      - all_asset:
+          - attributes: { hardcoded_credentials: true }
+merge_with: P-CONF-003
+summary: >
+  Default and embedded credentials are publicly documented and rarely
+  rotated in OT. They make T0859 (Valid Accounts) trivially available and
+  collapse the distinction between insider and outsider threat. Where the
+  configuration probe (P-CONF-003) already flags the same assets, this
+  entry is merged into that finding instead of duplicating it.
+techniques: [T0859, T1694, T0886]
+mitigations:
+  - "IEC 62443-3-3 SR 1.1: mandatory first-use credential rotation."
+  - "Credential inventory and lifecycle process covering all OT assets."
+references:
+  - "CISA 'Known Exploited Vulnerabilities' and ICS advisories (default credential entries)"
+  - "NIST SP 800-82 Rev.3, Section on account management"

@@ -1,0 +1,130 @@
+# Protocol catalog: Modbus/TCP
+#
+# Declarative, defensive documentation. Keep protocol properties separate
+# from endpoint configuration and modeled/observed network reachability.
+# No operational content, packet recipes, or attack commands.
+id: PROTO-MODBUS-TCP
+protocol: modbus-tcp
+name: Modbus/TCP
+default_port: 502
+authentication: >-
+  None by design for classic Modbus/TCP (MBAP/TCP, port 502): no protocol-
+  native peer/origin authentication, confidentiality/encryption, or message
+  integrity. These protocol properties do not establish endpoint behavior:
+  service_auth=none is a modeled service setting, not proof of accepted reads
+  or writes. The application defines read/write functions, but function
+  support and address permissions are endpoint-specific. Segmentation,
+  firewalls/ACLs, gateways, and IP allowlists can constrain reachability; the
+  current TCP/IP Implementation Guide describes an optional remote-IP connection filter, not cryptographic client identity or per-user authorization. Modbus
+  Security is a separate MBAP/TLS profile on TCP/802, with mutual X.509v3
+  client/server authentication, confidentiality, integrity, and anti-replay.
+  Do not assume deployment without endpoint evidence.
+source_metadata:
+  publisher: Modbus Organization
+  reviewed_at: "2026-11-07"
+  scope: >-
+    Classic Modbus/TCP protocol security properties, the separate Modbus
+    Security profile, endpoint-specific write behavior, and implementation-
+    configurable client IP access control. No deployed endpoint is identified.
+  sources:
+    - title: "MODBUS/TCP Security Protocol Specification v3.6 (2021-07-30)"
+      url: "https://www.modbus.org/file/secure/modbussecurityprotocol.pdf"
+      retrieved_at: "2026-11-07"
+      supports: >-
+        Distinguishes mbap/TCP at port 502 from mbap/TLS/TCP Modbus Security
+        at port 802; describes TLS confidentiality, integrity, anti-replay,
+        mutual X.509v3 client/server authentication, and product-specific
+        role-based authorization.
+    - title: "MODBUS Messaging on TCP/IP Implementation Guide V1.0b (2006-10-24)"
+      url: "https://www.modbus.org/file/secure/messagingimplementationguide.pdf"
+      retrieved_at: "2026-11-07"
+      supports: >-
+        Describes the client/server implementation model and an optional
+        access-control module that allows or refuses TCP connections using
+        configured remote client IP addresses.
+    - title: "MODBUS Application Protocol Specification V1.1b3 (2012-04-26)"
+      url: "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf"
+      retrieved_at: "2026-11-07"
+      url_note: >-
+        This URL returned HTTP 403 when checked on 2026-11-10 (cause not
+        determined) and returns HTTP 404 on re-checks (2026-11-10 and
+        2026-11-11); the Internet Archive holds a snapshot dated 2025-08-22
+        with HTTP 200. The same document version is currently served at
+        https://www.modbus.org/file/secure/modbusprotocolspecification.pdf
+        (verified 2026-11-11T01:13:43Z UTC: HTTP 200, application/pdf,
+        932519 bytes, 50 pages, first page reads "MODBUS APPLICATION PROTOCOL
+        SPECIFICATION V1.1b3", SHA-256
+        f80d0d7132fd035104c3f21b01026470e3310ca3d8d493d9a9737d0d32ad2eb1;
+        registry source MODBUS-APPLICATION-PROTOCOL-V1-1B3 now uses that
+        URL). The historical URL is retained here because
+        tests/test_protocols.py::test_modbus_source_metadata_is_primary_and_dated
+        asserts its presence; replacing it requires a coordinated test
+        change, out of scope for this batch.
+      supports: >-
+        Defines read and write function-code operations; the existence of
+        those operations does not establish support or acceptance by a
+        particular endpoint.
+posture_warnings:
+  - id: PW-MODBUS-UNAUTH-WRITE
+    condition:
+      - all_asset:
+          - service_protocol: [modbus-tcp]
+            service_auth: [none]
+            attributes:
+              unauthenticated_write: true
+    enables: [T0835, T0836, T1692]
+    note: >-
+      This warning requires both a service modeled with auth=none and an
+      explicit endpoint-model declaration attributes.unauthenticated_write:
+      true. It represents a modeled unauthenticated write capability; it is
+      not inferred from the classic Modbus/TCP profile, port 502, or
+      service_auth=none alone. It is not an observed host fact unless
+      independent evidence supplies that fact. Function-code definitions do
+      not prove that a particular endpoint supports or accepts writes.
+  - id: PW-MODBUS-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [modbus-tcp]
+            service_auth: [none]
+            attributes:
+              unauthenticated_write: true
+          - reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0827, T0879, T0806, T0848]
+    note: >-
+      This warning additionally requires a modeled topology path from an IT
+      or DMZ zone to the explicitly modeled unauthenticated-write endpoint.
+      The path is model-derived, not an observation that every client can
+      connect. Gateway policy, firewalls/ACLs, segmentation, and endpoint IP
+      allowlists may constrain effective reachability; their presence or
+      absence is unknown unless separately modeled or evidenced. Technique
+      mappings are candidates, not proof of endpoint behavior or impact.
+lab_event_map:
+  - event: write_single_register
+    function_codes: [6]
+    behavior: write_value
+    techniques: [T0835]
+  - event: write_multiple_registers
+    function_codes: [16]
+    behavior: write_value
+    techniques: [T0835]
+  - event: write_single_coil
+    function_codes: [5]
+    behavior: write_value
+    techniques: [T0835]
+  - event: write_multiple_coils
+    function_codes: [15]
+    behavior: write_value
+    techniques: [T0835]
+  - event: read_holding_registers
+    function_codes: [3]
+    behavior: collect_data
+    techniques: [T0882, T0877]
+  - event: read_other_registers
+    function_codes: [1, 2, 4]
+    behavior: collect_data
+    techniques: [T0882, T0877]
+references:
+  - "https://www.modbus.org/file/secure/modbussecurityprotocol.pdf"
+  - "https://www.modbus.org/file/secure/messagingimplementationguide.pdf"
+  - "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf"
+  - "https://attack.mitre.org/matrices/ics/"

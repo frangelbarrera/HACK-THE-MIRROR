@@ -1,0 +1,19 @@
+id: VUL-CODESYS-LOGIC-DOWNLOAD
+name: CODESYS remote logic download without integrity control
+severity: high
+kind: configuration
+applicability:
+  - all_asset:
+      - service_protocol: [codesys]
+        attributes: { accepts_remote_logic_download: true }
+summary: >
+  CODESYS V2/V3 runtimes accept program downloads from engineering clients.
+  Without device authentication and integrity verification, remote logic
+  download equals remote control of controller behavior.
+techniques: [T0843, T0889, T0821]
+mitigations:
+  - "IEC 62443-3-3 SR 3.4: software and information integrity."
+  - "Enable CODESYS V3 user management / communication encryption; isolate V2."
+references:
+  - "CODESYS security information (CODESYS Group)"
+  - "CISA ICS advisories for CODESYS runtime vulnerabilities"

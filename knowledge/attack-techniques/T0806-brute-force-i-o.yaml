@@ -1,0 +1,44 @@
+id: T0806
+name: Brute Force I/O
+tactic: Impair Process Control
+description: >-
+  Adversary drives outputs in rapid, out-of-spec patterns (cycling,
+      max-value writes) to stress equipment or force a state the control logic
+      would never produce. Modeled as repeated extreme-value writes plus
+      process overstress.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    protocol:
+    - modbus-tcp
+    - dnp3
+    - iec-104
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: write_value
+  params:
+    register: register_40001
+    value: 65535
+- op: overstress_process
+  params:
+    value: 130.0
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- I/O registers cycled to extreme values inside the simulation model.
+- Simulated process driven beyond engineered envelope.
+impact_categories: ['Damage to Property and Environment', 'Loss of Control']
+chain_role: impact
+detection:
+- Rate-limit and alert on abnormal write frequency per source.
+- Detect output patterns inconsistent with control logic intent.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate write channels.'
+- 'IEC 62443-3-3 SR 7.1: protect controllers against resource/traffic abuse.'
+references:
+- https://attack.mitre.org/techniques/T0806/

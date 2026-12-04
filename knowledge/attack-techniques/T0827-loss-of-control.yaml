@@ -1,0 +1,36 @@
+id: T0827
+name: Loss of Control
+tactic: Impact
+description: >-
+  Terminal impact state: the ability to control the process is lost -
+      controllers stop enforcing control intent, commands no longer take
+      effect, or the operator's control path is severed. Distinct from T0831
+      (the adversary actively manipulates control): here the outcome is that
+      legitimate control no longer works.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - SIS
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: disable_control
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Simulated controller stops enforcing control intent (control path lost).
+- Operators can no longer drive the process through the modeled control channel.
+impact_categories: ['Loss of Control']
+chain_role: impact
+detection:
+- Alert on unauthorized command/channel sessions toward controllers.
+- Detect loss of control-loop responsiveness independently of the HMI.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate command channels.'
+- 'IEC 62443-3-3 SR 5.1: keep command channels unreachable from IT/DMZ.'
+references:
+- https://attack.mitre.org/techniques/T0827/

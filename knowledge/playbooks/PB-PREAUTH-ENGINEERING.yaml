@@ -1,0 +1,13 @@
+id: PB-PREAUTH-ENGINEERING
+name: Pre-authentication session on engineering/telemetry channel
+severity: high
+trigger:
+  - all_asset:
+      - attributes: { preauth_session: true }
+        reachable_from_zone_kind: [IT, DMZ]
+recommend:
+  techniques: [T0858, T0866, T0816]
+rationale: >
+  Session establishment before authentication widens the attack surface of
+  engineering/telemetry channels and enables mode/control manipulation
+  without valid credentials.

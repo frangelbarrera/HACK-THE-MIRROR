@@ -1,0 +1,11 @@
+id: PROTO-OPC-UA-PUBSUB
+protocol: opc-ua-pubsub
+name: OPC UA PubSub
+default_port: null
+authentication: OPC UA PubSub is distinct from Client/Server. SecurityGroups, key
+  distribution, broker or datagram mapping and endpoint roles are configuration-specific.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://reference.opcfoundation.org/specs/OPC-10000-14/4
+- https://attack.mitre.org/matrices/ics/

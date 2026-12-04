@@ -1,0 +1,38 @@
+id: T0889
+name: Modify Program
+tactic: Persistence
+description: >-
+  Adversary modifies the controller program in place (append, edit,
+      rename blocks) so the change survives reboots while looking like normal
+      code. Requires remote logic acceptance on the controller.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    protocol:
+    - codesys
+    - s7comm
+    - modbus-tcp
+    attributes:
+      accepts_remote_logic_download: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: alter_logic
+  params:
+    version: modified-{tid}
+detection_sensors: ['program_change_audit']
+simulated_effects:
+- Controller logic modified inside the model (persisted).
+impact_categories: ['Loss of Control']
+chain_role: movement
+detection:
+- Baseline program checksums; alert on any unsigned change.
+- Watch for renamed/re-labeled blocks after maintenance windows.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: program integrity verification.'
+- 'IEC 62443-3-3 SR 1.1: authenticated engineering access.'
+references:
+- https://attack.mitre.org/techniques/T0889/

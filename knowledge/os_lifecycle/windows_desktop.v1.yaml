@@ -1,0 +1,204 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-29'
+records:
+- id: MS-WINDOWS-11-25H2-PRO
+  product:
+    vendor: Microsoft
+    name: Windows 11
+    version: '25H2'
+    edition: Pro
+    channel: General Availability
+    build: '26200'
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2025-09-30'
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2027-10-12'
+      statement: Microsoft Windows 11 release-information servicing-channels table lists 2027-10-12 in the "End of updates" column naming Home, Pro, Pro Education, and Pro for Workstations for version 25H2
+      source_url: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+    - date: '2027-10-13'
+      statement: Microsoft Lifecycle product page "Windows 11 Home and Pro" Releases table lists Version 25H2 End Date 10/13/2027 6:59:59 AM (dates shown in Pacific Time)
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro
+  extended_support:
+    status: unknown
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Windows 11 release-information page states feature updates "come with 24 months of support for Home, Pro, Pro for Workstations, and Pro Education editions; 36 months of support for Enterprise and Education editions".
+    - The Windows 10 release-information page documents the Extended Security Updates (ESU) program as a paid Windows 10 program; no checked source documents an ESU or other paid extended program for Windows 11 Home/Pro editions, so the extended-support status remains unknown rather than not_offered.
+    - The one-day end-date discrepancy between the release-information page (2027-10-12) and the Lifecycle page (2027-10-13, Pacific Time) is preserved; no boundary is normalized here.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+    role: release_information_availability_end_of_update_dates_and_support_duration_rule
+    source_revision_date: '2026-11-19'
+    retrieved_at: '2026-11-29'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro
+    role: product_lifecycle_policy_and_release_start_end_dates
+    source_revision_date: '2026-09-29'
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact product release identity "Windows 11
+    version 25H2, edition Pro" only; the release-information column also names
+    Home, Pro Education, and Pro for Workstations, but those editions are
+    outside this record's identity scope.
+  - Microsoft Lifecycle lists the 25H2 Home/Pro-family end as 2027-10-13
+    (Pacific Time), while the release-information table lists 2027-10-12. Keep
+    both reported dates and the normalized end date NEEDS_REVIEW; do not
+    normalize the one-day discrepancy.
+  - The Enterprise/Education end-of-updates date for 25H2 (2028-10-10 on the
+    release-information table) is a different edition scope and is not
+    represented by this record.
+  - The build value 26200 is the build family of the 25H2 release-history rows
+    on the fetched release-information page; per-update build values change
+    and are not a lifecycle boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and
+    this repository's tested platform support are not established by these
+    lifecycle sources; Linux/Ubuntu CI coverage of this repository does not
+    extend to Windows hosts.
+
+- id: MS-WINDOWS-11-24H2-PRO
+  product:
+    vendor: Microsoft
+    name: Windows 11
+    version: '24H2'
+    edition: Pro
+    channel: General Availability
+    build: '26100'
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2024-10-01'
+    end_date: '2026-10-14'
+    reported_end_dates:
+    - date: '2026-10-14'
+      statement: Microsoft Lifecycle product page "Windows 11 Home and Pro" Releases table lists Version 24H2 End Date 10/14/2026 6:59:59 AM (dates shown in Pacific Time)
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro
+  extended_support:
+    status: unknown
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Windows 11 release-information servicing-channels table lists "End of updates" (without a date) for version 24H2 in the Home, Pro, Pro Education, and Pro for Workstations column; the page's general rule states 24 months of support for those editions, but no day-level date is stated there for this column.
+    - The Microsoft Lifecycle page states an exact 24H2 end date of 10/14/2026 (Pacific Time), which is recorded as the single reported end date; the release-information page carries no conflicting day-level date.
+    - The release-information table lists 2027-10-12 for the Enterprise, Education, IoT Enterprise, and Enterprise multi-session column of 24H2; that is a different edition scope and is not represented by this record.
+    - No checked source documents an ESU or paid extended program for Windows 11 Home/Pro editions; the extended-support status remains unknown rather than not_offered.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro
+    role: product_lifecycle_policy_and_release_start_end_dates
+    source_revision_date: '2026-09-29'
+    retrieved_at: '2026-11-29'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+    role: release_information_end_of_updates_statement_and_edition_scope_cross_check
+    source_revision_date: '2026-11-19'
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact product release identity "Windows 11
+    version 24H2, edition Pro" only.
+  - The normalized standard-support end (2026-10-14) comes solely from the
+    Lifecycle product page; the release-information page states "End of
+    updates" for the Home/Pro-family column without a day-level date, and the
+    two pages are not treated as conflicting because only one states a day.
+  - Whether any paid extension program applies to a specific deployment is
+    not established by any checked source; the extended-support status stays
+    unknown.
+  - The build value 26100 is the build family of the 24H2 release-history rows
+    on the fetched release-information page.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and
+    this repository's tested platform support are not established by these
+    lifecycle sources.
+
+- id: MS-WINDOWS-10-22H2-PRO
+  product:
+    vendor: Microsoft
+    name: Windows 10
+    version: '22H2'
+    edition: Pro
+    channel: General Availability
+    build: '19045'
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2022-10-18'
+    end_date: NEEDS_REVIEW
+    reported_end_dates:
+    - date: '2025-10-14'
+      statement: Microsoft Windows 10 release-information page states "On October 14, 2025, Windows 10 reached end of support" for the last supported versions (Windows 10 version 22H2 and Windows 10 Enterprise LTSB editions)
+      source_url: https://learn.microsoft.com/en-us/windows/release-health/release-information
+    - date: '2025-10-15'
+      statement: Microsoft Lifecycle product page "Windows 10 Home and Pro" Releases table lists Version 22H2 End Date 10/15/2025 6:59:59 AM (dates shown in Pacific Time)
+      source_url: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro
+  extended_support:
+    status: available
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Windows 10 release-information page documents the Extended Security Updates (ESU) program, stating "The Windows 10 Extended Security Updates (ESU) program gives customers the option to receive security updates for PCs enrolled in the program. ESU is a paid program that provides individuals and organizations of all sizes with the option to extend the use of Windows 10 devices past the end of support date in a more secure manner."
+    - The release-history rows for 22H2 on the fetched page show ESU-labeled updates published after the 2025-10-14 end-of-support date (2026-11 OOB, availability 2026-11-13, build 19045.7850, KB5136493; 2026-11 B, 2026-11-10, KB5131096); these observations establish that enrolled devices were still receiving updates at retrieval and are recorded as supplementary context, not as boundary dates.
+    - No checked source states the consumer or organization ESU program end dates, and no per-device enrollment state is assumed; the extended-support end boundary remains UNKNOWN.
+    - The one-day discrepancy between the release-information prose date (October 14, 2025) and the Lifecycle page Pacific-Time end (10/15/2025) is preserved; no boundary is normalized here.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows/release-health/release-information
+    role: release_information_availability_end_of_support_statement_and_esu_program_description
+    source_revision_date: '2026-11-19'
+    retrieved_at: '2026-11-29'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro
+    role: product_lifecycle_policy_and_release_start_end_dates
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact product release identity "Windows 10
+    version 22H2, edition Pro" only; the end-of-support prose also names
+    Enterprise LTSB editions, which are outside this record's identity scope.
+  - Microsoft's prose date (2025-10-14) and Lifecycle Pacific-Time date
+    (2025-10-15) disagree by one day; keep both reported dates and the
+    normalized end date NEEDS_REVIEW; do not infer a timezone or
+    inclusive-date conversion.
+  - ESU availability is a paid, enrollment-dependent program; the record does
+    not assert that any device is enrolled or receives ESU updates, and the
+    extended-support end boundary is UNKNOWN.
+  - The build value 19045 is the build family of the 22H2 release-history rows
+    on the fetched release-information page.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and
+    this repository's tested platform support are not established by these
+    lifecycle sources.

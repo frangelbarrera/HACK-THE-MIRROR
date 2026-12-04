@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/schemas/intelligence/product-identity.schema.json",
+  "title": "Andromeda Product Identity",
+  "description": "Evidence-backed canonical technology identity; not proof that an instance is deployed or vulnerable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "product_id",
+    "entity_type",
+    "display_name",
+    "identifiers",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "product_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "entity_type": {
+      "enum": [
+        "manufacturer",
+        "brand",
+        "product_family",
+        "product_line",
+        "hardware_product",
+        "software_product",
+        "operating_system",
+        "firmware",
+        "package",
+        "library",
+        "chipset",
+        "network_appliance",
+        "telecom_equipment",
+        "industrial_controller",
+        "camera",
+        "consumer_device",
+        "robot",
+        "drone",
+        "flight_controller",
+        "embedded_component",
+        "other"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "manufacturer": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "vendor_names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      },
+      "uniqueItems": true
+    },
+    "parent_product_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 512
+      },
+      "uniqueItems": true
+    },
+    "identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "architectures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      }
+    },
+    "hardware_revisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 128
+      }
+    },
+    "software_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "firmware_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "identity_confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "lifecycle_state": {
+      "enum": [
+        "supported",
+        "end_of_support",
+        "end_of_life",
+        "discontinued",
+        "unknown"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "source_cross_checked",
+        "verified",
+        "rejected"
+      ]
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value",
+        "source_evidence_ref"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cpe23",
+            "purl",
+            "swid",
+            "sku",
+            "catalog_number",
+            "mlfb",
+            "part_number",
+            "model_number",
+            "vendor_product_id",
+            "android_patch_level",
+            "apple_platform_version",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "namespace": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "source_evidence_ref": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "exactness": {
+          "enum": [
+            "exact",
+            "family",
+            "pattern",
+            "descriptive",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target_product_id",
+        "source_evidence_ref"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "family_of",
+            "model_of",
+            "component_of",
+            "firmware_for",
+            "runs_on",
+            "contains_package",
+            "compatible_with",
+            "derived_from",
+            "other"
+          ]
+        },
+        "target_product_id": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "source_evidence_ref": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_url",
+        "retrieved_at",
+        "artifact_sha256"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "record_pointer": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "license_id": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Protocol catalog: IEC 61400-25 (Wind Power Plant Communications)
+#
+# IEC 61400-25 is a multi-part standard that defines uniform information
+# exchange for monitoring and control of wind power plants (wind turbines and
+# SCADA actors). It does NOT define its own transport security; instead it
+# defines five mapping profiles, each inheriting the security posture (or lack
+# of it) of the mapped protocol. The IEC 61850-8-1 MMS mapping is the profile
+# most commonly exposed by wind turbine controllers in operational SCADA.
+id: PROTO-IEC-61400-25
+protocol: iec-61400-25
+name: IEC 61400-25 (Wind Power Plant Communications)
+default_port: null
+authentication: >-
+  None defined by the base standard. IEC 61400-25 specifies information models
+  and information exchange models and then maps them to one of five
+  communication profiles: SOAP-based web services, OPC/XML-DA, IEC 61850-8-1
+  MMS, IEC 60870-5-104, and DNP3. Authentication, integrity and confidentiality
+  therefore come from the mapped profile, not from 61400-25 itself. For the MMS
+  mapping this means IEC 62351-4 (MMS security) and IEC 62351-3 (TLS transport)
+  must be explicitly deployed; for the IEC 60870-5-104 mapping it means IEC/TS
+  62351-5 and IEC 62351-3; for DNP3 it means DNP3 Secure Authentication (SA).
+  Baseline field deployments commonly expose the MMS mapping on TCP/102 without
+  any IEC 62351 profile enabled, accepting any client that speaks MMS.
+posture_warnings:
+  - id: PW-61400-25-MMS-NO-62351
+    condition:
+      - all_asset:
+          - service_protocol: [iec-61400-25]
+            service_auth: [none]
+    enables: [T0882, T0861, T0811]
+    note: >-
+      Wind turbine controller exposing IEC 61400-25 (IEC 61850-8-1 MMS mapping,
+      TCP/102) without IEC 62351-4/-3: the address space, logical-node names,
+      data objects and historical logs are readable by any reachable MMS client.
+      Theft of operational information, point/tag identification and data
+      extraction from the on-device repository are enabled. This warning assumes the IEC 61850-8-1 MMS mapping (the default and most common 61400-25 mapping); for the SOAP, OPC/XML-DA, IEC 60870-5-104 or DNP3 mappings the readable artifacts differ — do not infer MMS-specific exposure from protocol presence alone. This is a candidate mapping derived from the protocol's trust model, not an observation that any specific turbine controller accepts these reads.
+  - id: PW-61400-25-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [iec-61400-25]
+            service_auth: [none]
+            reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0830, T0831, T0848]
+    note: >-
+      IEC 61400-25 (MMS mapping) reachability across trust boundaries enables
+      mediation, control-point manipulation and rogue-station sessions against
+      the turbine controller. This warning assumes the IEC 61850-8-1 MMS mapping (the default and most common 61400-25 mapping); for the SOAP, OPC/XML-DA, IEC 60870-5-104 or DNP3 mappings the readable artifacts differ — do not infer MMS-specific exposure from protocol presence alone. This is a candidate mapping derived from the protocol's trust model, not an observation that any specific turbine controller accepts these reads.
+references:
+  - "IEC 61400-25-1: Overall description of principles and models"
+  - "IEC 61400-25-2: Information models"
+  - "IEC 61400-25-3: Information exchange models"
+  - "IEC 61400-25-4: Mapping to communication profile"
+  - "IEC 61400-25-6:2016: Logical node classes and data classes for condition monitoring for wind power plants"
+  - "https://webstore.iec.ch/en/publication/32580"
+  - "https://www.cisa.gov/news-events/ics-advisories"  # wind-turbine advisories index. CVE-2018-25333 and CVE-2015-3950 are recorded in the andromeda-evolution evidence ledger as claim CL-CISA-WIND-TURBINE-CVE (state: PARTIALLY_VERIFIED); consult that claim for the specific ICSA advisory identifiers rather than this generic index.
+  - "https://attack.mitre.org/matrices/ics/"

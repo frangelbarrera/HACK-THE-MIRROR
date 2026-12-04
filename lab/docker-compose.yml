@@ -1,0 +1,44 @@
+# Isolated Modbus demo slave and optional in-network client.
+# The assessment engine consumes exported JSONL and never connects to either container.
+services:
+  modbus-slave:
+    image: htm-modbus-demo:local
+    build: ./modbus-demo
+    container_name: htm-modbus-slave
+    networks:
+      lab-net:
+        # Static address so the running container matches the address modeled
+        # in twin/labs/modbus_docker_lab.yaml (plan Phase 1 reconciliation).
+        ipv4_address: 172.18.0.10
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import socket; socket.create_connection(('127.0.0.1', 1502), timeout=1).close()"
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+
+  modbus-client:
+    image: htm-modbus-demo:local
+    command: ["python3", "-u", "client.py", "modbus-slave", "1502"]
+    profiles: ["test"]
+    depends_on:
+      modbus-slave:
+        condition: service_healthy
+    networks:
+      lab-net:
+        # Matches the VAL-WS address declared in modbus_docker_lab.yaml.
+        ipv4_address: 172.18.0.5
+    restart: "no"
+
+networks:
+  lab-net:
+    internal: true
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24

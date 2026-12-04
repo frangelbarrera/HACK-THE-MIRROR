@@ -1,0 +1,38 @@
+id: T0802
+name: Automated Collection
+tactic: Collection
+description: >-
+  Adversary (or tooling they left behind) harvests data automatically over
+      time - periodic reads of process values, events or archives - typically
+      from historians or exposed data services.
+preconditions:
+- all_asset:
+  - type:
+    - HISTORIAN
+    service_protocol:
+    - sql
+    - opc-da
+    - opc-ua
+    service_auth:
+    - none
+    - password
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: process_history
+detection_sensors: ['protocol_logging', 'network_ids']
+simulated_effects:
+- Automated harvesting of simulated process history from the data service.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on bulk query patterns against the historian.
+- Restrict data-service clients to named collectors.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate data services.'
+- 'IEC 62443-3-3 SR 5.1: keep historian interfaces out of user zones.'
+references:
+- https://attack.mitre.org/techniques/T0802/

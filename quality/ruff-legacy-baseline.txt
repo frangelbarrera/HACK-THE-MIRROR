@@ -1,0 +1,5 @@
+# Legacy Ruff findings ratchet.
+# Format: CODE|path|count. Any rise of a (CODE, path) count fails CI;
+# reductions are pruned deliberately with --update after review. The
+# S/I/C90 rules are intentionally absent: they are governed by the
+# zero-tolerance S/I gate and the S/I/C90 baseline gate.

@@ -1,0 +1,58 @@
+id: T0836
+name: Modify Parameter
+tactic: Impair Process Control
+description: >-
+  Adversary modifies controller parameters (setpoints, PID gains, limits,
+      alarm thresholds) rather than raw I/O, producing slow or subtle process
+      deviation that is harder for operators to notice.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - modbus-tcp
+      - s7comm
+      - codesys
+      - dnp3
+      - iec-104
+      - fins
+      attributes:
+        unauthenticated_write: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - modbus-tcp
+      - s7comm
+      - codesys
+      - fins
+      attributes:
+        engineering_access_open: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+state_effects:
+- op: modify_parameter
+  params:
+    parameter: setpoint
+    value: 9.5
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Controller setpoints/parameters change inside the simulation model.
+- Simulated process drifts toward unsafe operating envelope.
+impact_categories: ['Loss of Control', 'Loss of Safety']
+chain_role: impact
+detection:
+- Log parameter writes per register/block and alert on out-of-band values.
+- Detect writes arriving from non-operator sources.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate write access.'
+- 'IEC 62443-3-3 SR 3.4: integrity-protect parameter blocks.'
+references:
+- https://attack.mitre.org/techniques/T0836/

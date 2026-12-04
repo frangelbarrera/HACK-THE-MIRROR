@@ -1,0 +1,311 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-10'
+records:
+- id: APPLE-MACOS-15-SEQUOIA
+  product:
+    vendor: Apple Inc.
+    name: macOS 15 (Sequoia)
+    version: '15'
+    edition: Desktop
+    channel: current
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-10'
+  standard_support:
+    start_date: '2024-09-16'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases page lists macOS 15.x releases chronologically; the
+      page does not publish a fixed end-of-support date for any macOS generation.
+      The start boundary is the page's listed initial availability date for macOS
+      15.0 (16 Sep 2024); the end boundary remains UNKNOWN because Apple does not
+      announce one.
+    - The page's table format records security-update advisories per minor version;
+      the latest visible entry for macOS 15 at retrieval was dated 2026-11-09 (version
+      15.8.3). The presence of a recent security update establishes that the generation
+      is under active maintenance at the review date; it does not establish a fixed
+      end-of-support date, which Apple does not publish.
+    - Apple does not name a vendor lifecycle policy for macOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-update advisories, not a vendor policy classification with a
+      declared support duration.
+    - macOS is a general-purpose desktop operating system; it is not an OT
+      runtime, PLC firmware, or industrial control system. Its inclusion in this
+      catalog covers engineering workstations, administrative hosts, and jump
+      hosts that may appear in OT environments, not control-plane devices.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for macOS
+      generations comparable to Microsoft ESU, Ubuntu Pro/ESM/Legacy, or
+      Debian LTS/ELTS. Security updates are published for the current and
+      immediately preceding generations; support ends when Apple stops
+      publishing updates, not on an announced date.
+    - The absence of an extended-support program is recorded as not_offered;
+      the end boundary remains UNKNOWN for the same reason as the standard
+      support end.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_version_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact macOS generation only; they do not prove
+    that any host runs this generation, or that such a host is exposed,
+    vulnerable, or exploited.
+  - Apple does not publish a fixed end-of-support date for any macOS generation;
+    the end boundary is UNKNOWN by design, not by omission. Do not infer a
+    support duration from the gap between the initial release and the latest
+    security update.
+  - The channel value records the page's position in the current security-release
+    listing at retrieval; macOS 15 was the newest generation at review. Channel
+    labels change when a new generation publishes and must not be read as a
+    permanent product property.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; macOS is explicitly not in the CI matrix (README and
+    coverage-matrix.md state Linux/Ubuntu only).
+
+- id: APPLE-MACOS-14-SONOMA
+  product:
+    vendor: Apple Inc.
+    name: macOS 14 (Sonoma)
+    version: '14'
+    edition: Desktop
+    channel: current
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-10'
+  standard_support:
+    start_date: '2023-09-26'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases archive page (100100 links to year-range
+      archives) lists macOS 14.0 initial availability as 26 Sep 2023; the main
+      security-releases page confirms the generation remains under active
+      maintenance with advisory entries dated through 2026-08-06 (version
+      14.8.9) at retrieval.
+    - Apple does not publish a fixed end-of-support date for macOS 14; the end
+      boundary remains UNKNOWN. The presence of a security update in 2026-08
+      establishes that the generation was under maintenance at retrieval, but
+      does not establish a fixed end date.
+    - Apple does not name a vendor lifecycle policy for macOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-update advisories, not a vendor policy classification.
+    - macOS is a general-purpose desktop operating system; it is not an OT
+      runtime or industrial control system.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for macOS
+      generations. Security updates are published for the current and
+      immediately preceding generations; support ends when Apple stops
+      publishing updates, not on an announced date.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_version_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/121012
+    role: archived_security_release_listing_for_2022_2023_generations
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact macOS generation only; they do not prove
+    that any host runs this generation, or that such a host is exposed,
+    vulnerable, or exploited.
+  - Apple does not publish a fixed end-of-support date; the end boundary is
+    UNKNOWN by design. Do not infer a support duration from the gap between
+    the initial release and the latest security update.
+  - The channel value records the page's position in the current security-release
+    listing at retrieval; macOS 14 was the immediately preceding generation at
+    review. Channel labels change when a new generation publishes.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; macOS is explicitly not in the CI matrix.
+
+- id: APPLE-MACOS-13-VENTURA
+  product:
+    vendor: Apple Inc.
+    name: macOS 13 (Ventura)
+    version: '13'
+    edition: Desktop
+    channel: prior
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-10'
+  standard_support:
+    start_date: '2022-10-24'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases archive page (year-range archive 121012) lists
+      macOS 13.0 initial availability as 24 Oct 2022.
+    - The main security-releases page's latest visible entry for macOS 13 at
+      retrieval was dated 2025-08-20 (version 13.7.8). No macOS 13 security
+      update has been published since 2025-08-20 at the 2026-11-10 review; this
+      is an observed cessation of advisories, not an announced end-of-support
+      date. Apple does not publish a fixed end-of-support date for any macOS
+      generation; the end boundary remains UNKNOWN.
+    - The absence of recent security updates is consistent with Apple's practice
+      of maintaining the two most recent generations, but the page does not
+      state this rule. The lifecycle_status_at_review remains needs_review
+      because no announced end date exists and the observed last-update date is
+      not a vendor-declared boundary.
+    - Apple does not name a vendor lifecycle policy for macOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-update advisories, not a vendor policy classification.
+    - macOS is a general-purpose desktop operating system; it is not an OT
+      runtime or industrial control system.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for macOS
+      generations. No macOS 13 security update has been published since
+      2025-08-20; whether Apple will publish further updates is not announced.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_version_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/121012
+    role: archived_security_release_listing_for_2022_2023_generations
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact macOS generation only; they do not prove
+    that any host runs this generation, or that such a host is exposed,
+    vulnerable, or exploited.
+  - Apple does not publish a fixed end-of-support date; the end boundary is
+    UNKNOWN by design. The observed last-security-update date (2025-08-20) is
+    recorded in the conditions as supplementary context, not as a boundary
+    field; do not promote it to an EOL date.
+  - The channel value records the page's position in the security-release
+    listing at retrieval; macOS 13 was two generations behind the current
+    release at review.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; macOS is explicitly not in the CI matrix.
+
+- id: APPLE-MACOS-12-MONTEREY
+  product:
+    vendor: Apple Inc.
+    name: macOS 12 (Monterey)
+    version: '12'
+    edition: Desktop
+    channel: prior
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-10'
+  standard_support:
+    start_date: '2021-10-25'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases archive page (year-range archive 120989 for
+      2020-2021) lists macOS 12.0.1 initial general-availability release as
+      25 Oct 2021; macOS 12.0 was preinstall-only on certain Mac models and the
+      page directs users to update to 12.0.1. The recorded start boundary is the
+      first general-availability release date.
+    - The main security-releases page's latest visible entry for macOS 12 at
+      retrieval was dated 2024-07-29 (version 12.7.6). No macOS 12 security
+      update has been published since 2024-07-29 at the 2026-11-10 review; this
+      is an observed cessation of advisories, not an announced end-of-support
+      date. Apple does not publish a fixed end-of-support date for any macOS
+      generation; the end boundary remains UNKNOWN.
+    - The absence of security updates since 2024-07 is consistent with Apple's
+      practice of maintaining the two most recent generations, but the page
+      does not state this rule. The lifecycle_status_at_review remains
+      needs_review because no announced end date exists and the observed
+      last-update date is not a vendor-declared boundary.
+    - Apple does not name a vendor lifecycle policy for macOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-update advisories, not a vendor policy classification.
+    - macOS is a general-purpose desktop operating system; it is not an OT
+      runtime or industrial control system.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for macOS
+      generations. No macOS 12 security update has been published since
+      2024-07-29; whether Apple will publish further updates is not announced.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_version_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/120989
+    role: archived_security_release_listing_for_2020_2021_generations
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-10'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact macOS generation only; they do not prove
+    that any host runs this generation, or that such a host is exposed,
+    vulnerable, or exploited.
+  - Apple does not publish a fixed end-of-support date; the end boundary is
+    UNKNOWN by design. The observed last-security-update date (2024-07-29) is
+    recorded in the conditions as supplementary context, not as a boundary
+    field; do not promote it to an EOL date.
+  - The channel value records the page's position in the security-release
+    listing at retrieval; macOS 12 was three generations behind the current
+    release at review.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; macOS is explicitly not in the CI matrix.

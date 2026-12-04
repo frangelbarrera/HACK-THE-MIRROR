@@ -1,0 +1,55 @@
+id: T0816
+name: Device Restart/Shutdown
+tactic: Inhibit Response Function
+description: >-
+  Adversary issues restart or shutdown commands to control devices (PLC,
+      relay, gateway) to interrupt operation or to enable later manipulation.
+      Modeled as a mode transition to STOP on controllers whose command channel
+      accepts unauthenticated or pre-authenticated sessions.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      - GATEWAY
+      protocol:
+      - modbus-tcp
+      - iec-104
+      - s7comm
+      - dnp3
+      attributes:
+        unauthenticated_write: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      - GATEWAY
+      protocol:
+      - modbus-tcp
+      - iec-104
+      - s7comm
+      - dnp3
+      attributes:
+        preauth_session: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+state_effects:
+- op: restart_device
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Simulated device restarts or halts; process outputs it drives go uncontrolled.
+impact_categories: ['Loss of Control', 'Loss of Productivity and Revenue']
+chain_role: impact
+detection:
+- Alert on device restart/shutdown command opcodes seen on the fieldbus.
+- Correlate unexpected device uptime resets with command traffic.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate control commands.'
+- 'IEC 62443-3-3 SR 5.1: restrict who can reach control protocols.'
+references:
+- https://attack.mitre.org/techniques/T0816/

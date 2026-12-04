@@ -1,0 +1,35 @@
+id: T1693
+name: Modify Firmware
+tactic: Persistence, Inhibit Response Function, Impair Process Control
+description: >-
+  Adversary modifies device firmware to persist at the deepest layer or to
+      change device behavior. Modeled on EOL controllers without integrity
+      verification that accept remote changes.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    attributes:
+      firmware_eol: true
+      no_integrity_verification: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: alter_logic
+  params:
+    version: firmware-modified-{tid}
+detection_sensors: ['program_change_audit', 'process_anomaly']
+simulated_effects:
+- Firmware-level modification modeled on the controller (logic version bumped).
+impact_categories: ['Loss of Control', 'Loss of Safety']
+chain_role: movement
+detection:
+- Verify firmware signatures at boot where the platform supports it.
+- Alert on firmware update attempts outside maintenance windows.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: integrity of firmware and logic.'
+- 'IEC 62443-3-3 SR 7.4: supported firmware lifecycle.'
+references:
+- https://attack.mitre.org/techniques/T1693/

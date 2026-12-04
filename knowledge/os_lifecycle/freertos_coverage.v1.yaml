@@ -1,0 +1,51 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-18'
+exhaustive_claim: false
+record_file: freertos.v1.yaml
+coverage_statement: >-
+  Embedded/IoT RTOS lifecycle batch (FreeRTOS): four FreeRTOS Long Term Support (LTS)
+  releases have product-specific lifecycle records grounded in FreeRTOS/AWS primary sources
+  (the official github.com/FreeRTOS/FreeRTOS-LTS repository, per-tag README.md files). FreeRTOS
+  202604.00-LTS (LTS Until 2028-04-30, mainstream_support — currently supported LTS), FreeRTOS
+  202406.00-LTS (LTS Until 2026-06-30, end_of_support — past LTS Until at review), FreeRTOS
+  202210.00-LTS (LTS Until 2024-10-31, end_of_support), and FreeRTOS 202012.00-LTS (LTS Until
+  2022-12-31, end_of_support). The FreeRTOS LTS model (per each tag's README) provides security
+  updates and critical bug fixes for two years (the "LTS Until" date), with no separate End of
+  Sale (EOS) milestone; standard_support spans GA to LTS Until and extended_support.status is
+  not_offered. FreeRTOS LTS uses date-based versioning (YYYYMM). AWS offers a paid Extended
+  Maintenance Plan (EMP) for up to 10 additional years, which is a commercial add-on and is NOT
+  modeled as the public-LTS EOL. This is not universal FreeRTOS coverage: the non-LTS FreeRTOS
+  releases, the FreeRTOS kernel standalone versions (separate from the LTS library bundles), the
+  AWS Extended Maintenance Plan windows, and per-architecture port support have no record in this
+  batch. Missing releases, editions, and date granularity must not be inferred from the FreeRTOS
+  family name or a host label.
+covered_records:
+- record_id: FREERTOS-202604-LTS
+  product: FreeRTOS 202604.00-LTS, LTS Until 2028-04-30, currently supported
+  status: documented_with_date_review
+- record_id: FREERTOS-202406-LTS
+  product: FreeRTOS 202406.00-LTS, LTS Until 2026-06-30, past LTS Until
+  status: documented_with_date_review
+- record_id: FREERTOS-202210-LTS
+  product: FreeRTOS 202210.00-LTS, LTS Until 2024-10-31, past LTS Until
+  status: documented_with_date_review
+- record_id: FREERTOS-202012-LTS
+  product: FreeRTOS 202012.00-LTS, LTS Until 2022-12-31, past LTS Until
+  status: documented_with_date_review
+not_yet_represented:
+- The GA (LTS release) dates for all four FreeRTOS LTS records; the READMEs state the "LTS
+  Until" date but not the GA day (the version string encodes year-month only), so
+  standard_support.start_date remains UNKNOWN for all four.
+- The AWS FreeRTOS Extended Maintenance Plan (EMP) windows, which extend paid maintenance for up
+  to 10 additional years beyond the public LTS Until date; EMP is a commercial add-on, not the
+  public-LTS EOL, and is not modeled in this batch.
+- Non-LTS FreeRTOS releases and the FreeRTOS kernel standalone versions (the LTS bundles wrap
+  the kernel plus IoT libraries; kernel-only versions have their own release cadence not
+  captured here).
+- FreeRTOS per-architecture port support (the FreeRTOS kernel has 40+ architecture ports; the
+  LTS library bundles' per-port qualification is not established by the cited READMEs).
+- Other embedded/IoT RTOS vendors and product lines beyond VxWorks, QNX, Zephyr, and FreeRTOS,
+  including INTEGRITY (Green Hills Software — no public lifecycle dates), PikeOS (SYSGO — no
+  public lifecycle page), micro-ROS, and other embedded RTOS.
+- The FreeRTOS security-advisory cadence and per-CVE affected-version mapping, which are
+  lifecycle-adjacent but not lifecycle dates.

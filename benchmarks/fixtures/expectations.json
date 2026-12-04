@@ -1,0 +1,213 @@
+{
+  "schema": "detection-benchmark.expectations/1",
+  "description": "Expected engine behaviour for the synthetic detection benchmark fixtures. These expectations encode conformance of the correlation engine on synthetic fixtures only; they are not estimates of real-world precision, recall or coverage.",
+  "twin": "twin/benchmark_lab.yaml",
+  "cases": [
+    {
+      "id": "case01-exact-signature-and-linked-asset",
+      "title": "Exact signature match whose alert endpoints are declared twin IPs is confirmed",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "telemetry/case01-exact-signature-linked.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "confirmed",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "confirmed"
+        },
+        "alerts": {
+          "observed": 1,
+          "matched": 1,
+          "linked_to_assets": 1,
+          "matched_unlinked": 0,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case02-exact-match-without-twin-ip",
+      "title": "Exact signature match with no endpoint declared in the twin stays partial",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "telemetry/case02-exact-match-unlinked-ip.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "partial",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "partial"
+        },
+        "alerts": {
+          "observed": 1,
+          "matched": 1,
+          "linked_to_assets": 0,
+          "matched_unlinked": 1,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case03-text-similarity-is-not-a-match",
+      "title": "An alert that only resembles a rule signature textually is never attributed, even when its endpoints are declared twin IPs",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "telemetry/case03-text-similarity-no-match.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "not_observed",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "not_observed"
+        },
+        "alerts": {
+          "observed": 1,
+          "matched": 0,
+          "linked_to_assets": 0,
+          "matched_unlinked": 0,
+          "unmatched": 1
+        }
+      }
+    },
+    {
+      "id": "case04-ordinary-traffic-is-not-detection",
+      "title": "Ordinary Modbus/TCP reads and connections to declared assets are not detections without IDS alerts",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "telemetry/case04-ordinary-traffic-no-alerts.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "not_observed",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "not_observed"
+        },
+        "alerts": {
+          "observed": 0,
+          "matched": 0,
+          "linked_to_assets": 0,
+          "matched_unlinked": 0,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case05-telemetry-without-matching-alert",
+      "title": "Loaded telemetry whose alerts match no configured rule is not_observed and stays unattributed",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "telemetry/case05-telemetry-without-matching-alert.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "not_observed",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "not_observed"
+        },
+        "alerts": {
+          "observed": 1,
+          "matched": 0,
+          "linked_to_assets": 0,
+          "matched_unlinked": 0,
+          "unmatched": 1
+        }
+      }
+    },
+    {
+      "id": "case06a-no-telemetry-is-inconclusive",
+      "title": "Configured rules without loaded telemetry are inconclusive, not a detection gap",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": null,
+      "expected": {
+        "status": "inconclusive",
+        "rules_evaluated": 1,
+        "rule_status": {
+          "modbus-io-image-write": "inconclusive"
+        },
+        "alerts": {
+          "observed": 0,
+          "matched": 0,
+          "linked_to_assets": 0,
+          "matched_unlinked": 0,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case06b-no-rules-are-inconclusive",
+      "title": "Loaded telemetry without explicit detection rules is inconclusive with zero attribution attempts",
+      "rules": null,
+      "telemetry": "telemetry/case01-exact-signature-linked.jsonl",
+      "expected": {
+        "status": "inconclusive",
+        "rules_evaluated": 0,
+        "rule_status": {},
+        "alerts": {
+          "observed": 1,
+          "matched": 0,
+          "linked_to_assets": 0,
+          "matched_unlinked": 0,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case07-multi-rule-partial-coverage",
+      "title": "Several configured rules with only some satisfied yield an overall partial",
+      "rules": "rules/multi-rule-partial.json",
+      "telemetry": "telemetry/case07-multi-rule-partial.jsonl",
+      "telemetry_format": "normalized-jsonl",
+      "expected": {
+        "status": "partial",
+        "rules_evaluated": 3,
+        "rule_status": {
+          "ics-program-download": "confirmed",
+          "ics-operating-mode-change": "not_observed",
+          "ics-alarm-suppression-sid": "partial"
+        },
+        "alerts": {
+          "observed": 2,
+          "matched": 2,
+          "linked_to_assets": 1,
+          "matched_unlinked": 1,
+          "unmatched": 0
+        }
+      }
+    },
+    {
+      "id": "case08a-malformed-technique-id-rejected",
+      "title": "A rule with a malformed ATT&CK technique id is rejected at load time and never attributed",
+      "rules": "malformed/rules-bad-technique-id.json",
+      "telemetry": null,
+      "expected": {
+        "status": "rejected",
+        "rejection_stage": "rule_load"
+      }
+    },
+    {
+      "id": "case08b-malformed-rule-id-rejected",
+      "title": "A rule whose id violates the identifier pattern is rejected at load time and never attributed",
+      "rules": "malformed/rules-bad-rule-id.json",
+      "telemetry": null,
+      "expected": {
+        "status": "rejected",
+        "rejection_stage": "rule_load"
+      }
+    },
+    {
+      "id": "case08c-duplicate-rule-ids-rejected",
+      "title": "Duplicate rule ids are rejected at load time and never attributed",
+      "rules": "malformed/rules-duplicate-ids.json",
+      "telemetry": null,
+      "expected": {
+        "status": "rejected",
+        "rejection_stage": "rule_load"
+      }
+    },
+    {
+      "id": "case08d-malformed-telemetry-signature-id-rejected",
+      "title": "Telemetry carrying a malformed alert signature id is rejected before any correlation happens",
+      "rules": "rules/rule-io-image-write.json",
+      "telemetry": "malformed/telemetry-bad-signature-id.jsonl",
+      "expected": {
+        "status": "rejected",
+        "rejection_stage": "telemetry_load"
+      }
+    }
+  ]
+}

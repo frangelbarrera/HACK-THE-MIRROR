@@ -1,0 +1,198 @@
+name: CI
+
+on:
+  push:
+    # Release snapshots get the same matrix verification as main.
+    branches: [main, "release/*", "fix/followup-hardening-review"]
+  pull_request:
+
+# Superseded runs are cancelled instead of consuming runner minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the workflow only reads repository content. It never needs
+# write access and it references no repository secrets. Pull requests from
+# forks receive the same read-only token and no secret material.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Pinned runner image instead of the mutable ubuntu-latest alias, so tool
+    # versions cannot drift between builds without a deliberate change.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      # Third-party actions are pinned to immutable commit SHAs (released
+      # version in a comment), so a moved tag can never inject different code
+      # into CI. Runner credentials are dropped right after checkout because
+      # no later step needs them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          # #171: pyproject.toml participates in the cache key so a dependency
+          # declaration change without a requirements-ci.txt change cannot
+          # reuse a stale wheel cache.
+          cache-dependency-path: |
+            requirements-ci.txt
+            pyproject.toml
+      - name: Install (pinned via requirements-ci.txt)
+        env:
+          PIP_CONSTRAINT: requirements-ci.txt
+        run: python -m pip install --upgrade pip && pip install -e ".[dev,mcp]"
+      - name: Build wheel deterministically, verify contents, verify reproducibility
+        env:
+          PIP_CONSTRAINT: requirements-ci.txt
+        run: |
+          # SOURCE_DATE_EPOCH freezes zip timestamps: two builds of the same
+          # commit produce byte-identical wheels (verified in
+          # tests/test_supply_chain_artifacts.py).
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python -m pip wheel . --no-deps --wheel-dir dist
+          # Derived completeness gate (#88/#93): every module of every
+          # declared package plus every package-data file must be in the
+          # wheel; fails closed naming the missing files.
+          python -m scripts.check_wheel --wheel-dir dist
+          # #171: the published artifact must itself be proven reproducible —
+          # rebuild from the same commit (with isolation, the same way the
+          # published wheel is built) and compare bytes.
+          python -m pip wheel . --no-deps --wheel-dir dist-rebuild
+          cmp dist/*.whl dist-rebuild/*.whl
+      - name: Install the built wheel and smoke the entry points
+        # #93: the wheel the pipeline ships must itself be installable and
+        # resolve every [project.scripts] entry point from the installed
+        # distribution (the pytest equivalent runs in
+        # tests/test_supply_chain_artifacts.py).
+        env:
+          PIP_CONSTRAINT: requirements-ci.txt
+        run: |
+          python -m venv /tmp/wheel-smoke
+          /tmp/wheel-smoke/bin/python -m pip install --quiet dist/*.whl
+          /tmp/wheel-smoke/bin/python -c "import ui.cli, scripts.run_read_only_assessment, scripts.import_csaf, scripts.inspect_csaf_store, scripts.verify_assessment_manifest, integrations.mcp_server; print('entry-point modules import from the installed wheel')"
+      - name: Generate SBOM (CycloneDX 1.5, informational)
+        run: python -m scripts.generate_sbom --output dist/sbom.cdx.json
+      - name: Record and verify artifact checksums
+        run: |
+          cd dist && sha256sum --tag * | tee SHA256SUMS
+          # verify what was recorded, not only record it (#171 item 1)
+          sha256sum -c SHA256SUMS
+          cd ..
+          cat dist/SHA256SUMS
+      # Retain the built wheel + SBOM + checksums as citable artifacts: the
+      # upload uses the runner's runtime token (no extra permissions) and the
+      # same SHA-pinned uploader as the onboarding workflow.
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-dist-python-${{ matrix.python-version }}-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      # Legacy lint ratchet: the raw `ruff check .` step reports ~967
+      # pre-existing E/F/W/B findings in long-lived modules, so an
+      # unconditional lint step would stay red. The debt is recorded
+      # per (rule, path) in quality/ruff-legacy-baseline.txt; any
+      # RISE of a pair fails the build and reductions are pruned deliberately.
+      # This hides nothing: the findings stay listed in the baseline, the
+      # zero-tolerance S/I gate below still requires 0 security/import
+      # findings, and the S/I/C90 baseline gate still ratchets complexity.
+      - name: Lint (legacy E/F/W/B ratchet)
+        run: >-
+          python -m scripts.ruff_ratchet_gate
+          --baseline quality/ruff-legacy-baseline.txt
+          -- ruff check --output-format=concise .
+      # Ruff S/I/C90 baseline gate: ratchets security/import/complexity
+      # findings against quality/ruff-security-baseline.txt. The gate counts
+      # matching lines so an existing baseline of debt can ratchet down but a
+      # rise fails the build (see scripts.baseline_gate).
+      - name: Ruff S/I/C90 baseline gate
+        run: >-
+          python -m scripts.baseline_gate
+          --baseline quality/ruff-security-baseline.txt
+          --pattern '\.py:[0-9]+:[0-9]+:'
+          --finding-exit-code 1
+          -- ruff check --select S,I,C90 --output-format=concise .
+      # Ruff S/I substitution guard: a pure count ratchet lets a new security
+      # finding hide behind a removed complexity finding. This gate counts ONLY
+      # S/I (never C90) and requires zero, closing that substitution hole
+      # (see scripts.ruff_si_gate).
+      - name: Ruff S/I substitution guard
+        run: >-
+          python -m scripts.ruff_si_gate
+          --baseline quality/ruff-si-baseline.txt
+          -- ruff check --select S,I --output-format=concise .
+      # mypy baseline gate: ratchets type errors against
+      # quality/mypy-baseline.txt so the type debt can be paid down over time
+      # without a flag day, while a rise fails the build.
+      - name: mypy baseline gate
+        run: >-
+          python -m scripts.baseline_gate
+          --baseline quality/mypy-baseline.txt
+          --pattern ': error:'
+          --finding-exit-code 1
+          -- mypy --show-error-codes engine twin knowledge integrations ui scripts intel
+      # mypy net-new-error fingerprint gate: a pure count ratchet cannot see a
+      # new error hide behind a fixed one at the same count, and the count is
+      # fragile across mypy version bumps. This gate fingerprints every error
+      # as path|code|normalised-message (no line/column) and fails when a
+      # fingerprint absent from quality/mypy-fingerprints-baseline.txt appears
+      # (see scripts.mypy_gate).
+      - name: mypy net-new-error fingerprint gate
+        run: >-
+          python -m scripts.mypy_gate
+          --baseline quality/mypy-fingerprints-baseline.txt
+      # Positive-controlled secret scan: the scanner verifies its own pattern
+      # set against seeded synthetic credentials (scripts.scan_secrets
+      # --self-test runs in the test suite) and never prints matched content.
+      # Third-party scanners (Gitleaks 8.24.3, TruffleHog 3.90.6) were
+      # additionally run on the full history with known-positive controls.
+      - name: Secret scan (positive-controlled)
+        run: python -m scripts.scan_secrets
+      # Tests run EXACTLY ONCE per job. Cobertura is retained for artifact
+      # review and a component gate enforces product coverage floors separately
+      # from low-covered research tooling under scripts/ and the UI under ui/.
+      # The historical global 86.91% baseline is retained as audit data but is
+      # no longer used as the merge gate: it was not reproducible at its
+      # baseline-setting commit under the pinned toolchain.
+      - name: Tests with coverage
+        run: |
+          # Erase ALL prior coverage data so this run measures ONLY the current
+          # tree. `coverage erase` alone clears only `.coverage`; the CLI tests
+          # that spawn `ui.cli` subprocesses emit parallel `.coverage.*.pidNNNN`
+          # files which `coverage combine` (pytest-cov end step) MERGES into the
+          # final report, inflating num_statements and collapsing line-rate.
+          # Remove both the main file and any parallel-suffix files.
+          coverage erase
+          rm -f .coverage .coverage.*
+          pytest \
+            --cov=engine --cov=twin --cov=knowledge --cov=integrations --cov=ui --cov=scripts --cov=intel \
+            --cov-report=xml \
+            --cov-report=term-missing \
+            -q
+          python -m scripts.coverage_components_gate --xml coverage.xml
+      # Retain coverage.xml as a citable artifact so a coverage regression is
+      # auditable after the fact. Reuses the same SHA-pinned uploader as the
+      # build-artifact upload so a moved tag can never inject a different
+      # uploader into CI.
+      - name: Upload coverage report
+        if: ${{ always() && hashFiles('coverage.xml') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: error
+      - name: Safety self-test
+        run: python -m ui.cli safety-check --no-color
+      - name: Knowledge review
+        run: python -m scripts.review_knowledge --format text
+      - name: Optional-integration inventory guard
+        run: python -m scripts.test_inventory --check --require-installed

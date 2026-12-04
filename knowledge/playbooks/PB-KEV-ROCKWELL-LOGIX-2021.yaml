@@ -1,0 +1,14 @@
+id: PB-KEV-ROCKWELL-LOGIX-2021
+name: Clone validation for Rockwell Logix authentication-verification exposure
+severity: critical
+trigger:
+  - all_asset:
+      - type: [PLC]
+        vendor: [Rockwell Automation]
+        attributes: { cve_2021_22681_affected: true }
+recommend:
+  techniques: [T0866, T0889]
+rationale: >-
+  After exact applicability is confirmed, model the access-to-program-change
+  path to evaluate segmentation, engineering access controls and detection
+  coverage. This playbook does not perform a live controller login or download.

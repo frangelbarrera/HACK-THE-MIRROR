@@ -1,0 +1,38 @@
+id: T0868
+name: Detect Operating Mode
+tactic: Collection
+description: >-
+  Adversary reads controller operating mode (run/program/remote) to know
+      when logic changes are possible. Modeled as mode reads via open channels.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    service_protocol:
+    - modbus-tcp
+    - s7comm
+    - codesys
+    - dnp3
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: operating_mode
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Controller operating mode read inside the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Log mode reads on engineering channels; alert on off-station sources.
+- Treat mode probing as a precursor to logic changes.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate engineering channels.'
+- 'IEC 62443-3-3 SR 6.2: monitor engineering protocol activity.'
+references:
+- https://attack.mitre.org/techniques/T0868/

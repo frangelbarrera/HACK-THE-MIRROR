@@ -1,0 +1,42 @@
+id: T0869
+name: Standard Application Layer Protocol
+tactic: Command and Control
+description: >-
+  Adversary blends command traffic into standard OT protocols that already
+      traverse zone boundaries (dual-stack gateways/brokers), making C2 look
+      like legitimate translation traffic. Modeled as a gateway posture: it
+      connects toward OT protocols while listening for user-zone flows.
+preconditions:
+- all_asset:
+  - type:
+    - GATEWAY
+    service_direction:
+    - connects
+    service_protocol:
+    - modbus-tcp
+    - s7comm
+    - dnp3
+    - iec-104
+    - opc-ua
+    - ethernet-ip
+  - type:
+    - GATEWAY
+    service_direction:
+    - listens
+    reachable_from_zone_kind:
+    - IT
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Command channel established through the modeled gateway translation path.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on unusual function codes/periods on gateway flows.
+- Pinpoint which identities may originate gateway-side connections.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1/SR 5.2: strict egress allowlists at zone brokers.'
+- 'IEC 62443-3-3 SR 6.2: deep protocol monitoring at trust boundaries.'
+references:
+- https://attack.mitre.org/techniques/T0869/

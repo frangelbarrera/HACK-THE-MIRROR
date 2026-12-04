@@ -1,0 +1,11 @@
+id: PROTO-SPARKPLUG
+protocol: sparkplug
+name: Sparkplug
+default_port: null
+authentication: Sparkplug defines industrial MQTT topic, payload and state conventions;
+  broker security and topic authorization remain MQTT/deployment facts.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://projects.eclipse.org/projects/iot.tahu
+- https://attack.mitre.org/matrices/ics/

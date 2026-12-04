@@ -1,0 +1,35 @@
+id: T0814
+name: Denial of Service
+tactic: Inhibit Response Function
+description: >-
+  Adversary exhausts a control-system component (PLC, HMI, gateway,
+      historian) or its communication channel so operators and controllers
+      cannot respond to process conditions. Simulated as resource/channel
+      exhaustion on the twin: the targeted component becomes unavailable.
+preconditions:
+- any_asset:
+    type:
+    - PLC
+    - RTU
+    - HMI
+    - GATEWAY
+    - HISTORIAN
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'process_anomaly']
+simulated_effects:
+- Targeted component becomes unresponsive within the simulation model.
+- Simulated operator loses the ability to interact with the process view.
+impact_categories: ['Loss of View', 'Loss of Control']
+chain_role: impact
+detection:
+- Monitor connection floods and abnormal session counts per host.
+- Alert on HMI/gateway availability loss and repeated connection resets.
+mitigations:
+- 'IEC 62443-3-3 SR 7.1: denial of service protection.'
+- 'IEC 62443-3-3 SR 5.1: network segmentation to limit exposure.'
+references:
+- https://attack.mitre.org/techniques/T0814/

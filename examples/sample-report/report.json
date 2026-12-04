@@ -1,0 +1,3701 @@
+{
+  "report_schema": "hack-the-mirror.v0.3",
+  "tool": {
+    "name": "hack-the-mirror",
+    "version": "0.3.0"
+  },
+  "generated_at": "2026-11-30T01:54:37.967024+00:00",
+  "started_at": "2026-11-30T01:54:37.951487+00:00",
+  "planner": "heuristic",
+  "ai_disclosure": {
+    "mode": "deterministic",
+    "status": "not_requested",
+    "statement": "This assessment used the deterministic planner only. No LLM was requested (run with --planner llm to enable optional prioritization).",
+    "model": "",
+    "notes": {}
+  },
+  "aborted": false,
+  "aborted_reason": "",
+  "scope": {
+    "twin": {
+      "id": "water-treatment-twin",
+      "name": "Water Treatment Digital Twin (Example Lab)",
+      "simulation": true,
+      "zones": 4,
+      "assets": 7,
+      "connections": 8,
+      "services": 14,
+      "assets_by_type": {
+        "ENGINEERING_STATION": 1,
+        "GATEWAY": 1,
+        "HISTORIAN": 1,
+        "HMI": 1,
+        "PLC": 2,
+        "SIS": 1
+      },
+      "zones_by_kind": {
+        "DMZ": 1,
+        "IT": 1,
+        "OT": 1,
+        "SAFETY": 1
+      }
+    },
+    "simulation_only": true,
+    "limitations": "HACK-THE-MIRROR operates exclusively on the declared simulation twin. Results are statements about the MODEL, not about any physical system. Severity reflects the simulation posture only. Techniques are simulated at the model level: state effects are applied to the twin's runtime state and fully reverted (and verified) at run end. No packets are generated, no exploits are executed, no state persists after the run."
+  },
+  "executive_summary": {
+    "findings_by_severity": {
+      "info": 0,
+      "low": 1,
+      "medium": 5,
+      "high": 8,
+      "critical": 3
+    },
+    "total_findings": 17,
+    "attack_paths_it_to_ot_direct": 0,
+    "attack_paths_it_to_ot_via_dmz": 4,
+    "attack_paths_to_safety": 5,
+    "attack_chains": 12,
+    "techniques_simulated": 24,
+    "state_effects_applied": 43,
+    "state_reverted_cleanly": true,
+    "detection_gaps": 37,
+    "malware_susceptible": 9,
+    "vulns_merged": 3,
+    "impact_focus": [
+      "Loss of Control",
+      "Loss of View",
+      "Loss of Productivity and Revenue",
+      "Damage to Property and Environment",
+      "Loss of Safety"
+    ]
+  },
+  "findings": [
+    {
+      "id": "P-CONF-001:PLC-01",
+      "title": "Unauthenticated write channel on PLC-01 (PLC)",
+      "severity": "critical",
+      "category": "configuration",
+      "description": "Simulated asset Chlorination PLC (OpenPLC) (PLC) accepts write/command operations without authentication over modbus-tcp. The asset is reachable from IT/DMZ zones, exposing a cross-boundary control path.",
+      "assets": [
+        "PLC-01"
+      ],
+      "evidence": [
+        "attributes.unauthenticated_write=true on PLC-01",
+        "services: modbus-tcp/502 auth=none (listens); modbus-tcp/502 auth=none (connects)",
+        "reachable_from_IT_DMZ=True",
+        "corroborated by VUL-MODBUS-NOAUTH (protocol): Modbus/TCP has no native authentication"
+      ],
+      "techniques": [
+        "T0835",
+        "T1692"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)",
+        "IEC 62443-3-3 SR 5.1 (network segmentation)"
+      ],
+      "recommendation": "Enable authentication on the write/command channel and remove cross-zone reachability (gateway with strict allowlisting).",
+      "detection_note": "Log all write commands with source identity (protocol-aware logging); alert on non-operator sources.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-001:PLC-02",
+      "title": "Unauthenticated write channel on PLC-02 (PLC)",
+      "severity": "critical",
+      "category": "configuration",
+      "description": "Simulated asset Filtration PLC (OpenPLC) (PLC) accepts write/command operations without authentication over modbus-tcp. The asset is reachable from IT/DMZ zones, exposing a cross-boundary control path.",
+      "assets": [
+        "PLC-02"
+      ],
+      "evidence": [
+        "attributes.unauthenticated_write=true on PLC-02",
+        "services: modbus-tcp/502 auth=none (listens)",
+        "reachable_from_IT_DMZ=True",
+        "corroborated by VUL-MODBUS-NOAUTH (protocol): Modbus/TCP has no native authentication"
+      ],
+      "techniques": [
+        "T0835",
+        "T1692"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)",
+        "IEC 62443-3-3 SR 5.1 (network segmentation)"
+      ],
+      "recommendation": "Enable authentication on the write/command channel and remove cross-zone reachability (gateway with strict allowlisting).",
+      "detection_note": "Log all write commands with source identity (protocol-aware logging); alert on non-operator sources.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-002:GW-01",
+      "title": "Pre-authentication session establishment on GW-01",
+      "severity": "high",
+      "category": "configuration",
+      "description": "Simulated asset OT Protocol Gateway (GATEWAY) allows session establishment before authentication on modbus-tcp, s7comm, opc-da, widening the pre-auth attack surface of an engineering/telemetry channel.",
+      "assets": [
+        "GW-01"
+      ],
+      "evidence": [
+        "attributes.preauth_session=true on GW-01",
+        "services: s7comm/102 auth=none (listens); opc-da/135 auth=none (listens); modbus-tcp/502 auth=none (connects)"
+      ],
+      "techniques": [
+        "T0866",
+        "T0858"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.2 (software process and device identification)"
+      ],
+      "recommendation": "Require authentication before any protocol session work; restrict who can open engineering sessions at the network layer.",
+      "detection_note": "Alert on session setup bursts against engineering/telemetry ports.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-003:EWS-01",
+      "title": "Weak credential posture on EWS-01",
+      "severity": "high",
+      "category": "configuration",
+      "description": "Simulated asset Engineering Workstation (ENGINEERING_STATION): hardcoded credentials embedded. Asset is reachable from IT/DMZ, making valid-account abuse trivial.",
+      "assets": [
+        "EWS-01"
+      ],
+      "evidence": [
+        "credential flags on EWS-01: ['hardcoded credentials embedded']",
+        "corroborated by VUL-DEFAULT-CREDS (configuration): Vendor default or hardcoded credentials"
+      ],
+      "techniques": [
+        "T0859"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)"
+      ],
+      "recommendation": "Rotate defaults at commissioning; enforce unique per-user OT accounts.",
+      "detection_note": "Alert on logins using vendor defaults or shared accounts.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-003:HIST-01",
+      "title": "Weak credential posture on HIST-01",
+      "severity": "high",
+      "category": "configuration",
+      "description": "Simulated asset Process Historian (DMZ replica) (HISTORIAN): vendor default credentials active. Asset is reachable from IT/DMZ, making valid-account abuse trivial.",
+      "assets": [
+        "HIST-01"
+      ],
+      "evidence": [
+        "credential flags on HIST-01: ['vendor default credentials active']",
+        "corroborated by VUL-DEFAULT-CREDS (configuration): Vendor default or hardcoded credentials"
+      ],
+      "techniques": [
+        "T0859"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)"
+      ],
+      "recommendation": "Rotate defaults at commissioning; enforce unique per-user OT accounts.",
+      "detection_note": "Alert on logins using vendor defaults or shared accounts.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-004:PLC-02",
+      "title": "End-of-life firmware on PLC-02",
+      "severity": "medium",
+      "category": "lifecycle",
+      "description": "Simulated asset Filtration PLC (OpenPLC) (PLC, firmware 1.9) is past vendor support: vulnerabilities are unpatchable and security features are frozen.",
+      "assets": [
+        "PLC-02"
+      ],
+      "evidence": [
+        "attributes.firmware_eol=true on PLC-02",
+        "firmware=1.9",
+        "corroborated by VUL-FIRMWARE-EOL (lifecycle): End-of-life / unsupported firmware"
+      ],
+      "techniques": [
+        "T0866"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 5.1 (network segmentation)"
+      ],
+      "recommendation": "Replace or strictly isolate EOL devices; document compensating controls.",
+      "detection_note": "Inventory exposure of services on EOL devices.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-005:PLC-02",
+      "title": "Remote logic download permitted on PLC-02",
+      "severity": "high",
+      "category": "configuration",
+      "description": "Simulated asset Filtration PLC (OpenPLC) (PLC) accepts remote program/logic downloads. Without authentication and integrity verification this equals remote control of controller behavior (T0889/T0821).",
+      "assets": [
+        "PLC-02"
+      ],
+      "evidence": [
+        "attributes.accepts_remote_logic_download=true on PLC-02",
+        "services: modbus-tcp/502 auth=none (listens)"
+      ],
+      "techniques": [
+        "T0889",
+        "T0821"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 3.4 (software and information integrity)",
+        "IEC 62443-3-3 SR 1.1 (authentication)"
+      ],
+      "recommendation": "Require authenticated engineering sessions and logic integrity checks; restrict download rights to designated hosts.",
+      "detection_note": "Alert on any logic/task download event (program-change audit); baseline them.",
+      "extra": {}
+    },
+    {
+      "id": "P-CONF-006:HMI-01",
+      "title": "Operator view can be decoupled from process on HMI-01",
+      "severity": "high",
+      "category": "architecture",
+      "description": "Simulated HMI Operator HMI can display values decoupled from process reality (Stuxnet-class Loss of View pattern). Zone has no monitoring coverage, so mediation would go unnoticed.",
+      "assets": [
+        "HMI-01"
+      ],
+      "evidence": [
+        "attributes.spoofable_display_values=true on HMI-01"
+      ],
+      "techniques": [
+        "T0832"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 3.1 (communication integrity)"
+      ],
+      "recommendation": "Cross-validate operator view against independent instrumentation (process-anomaly monitoring); protect operator channels with integrity controls.",
+      "detection_note": "Only independent process cross-validation reliably sees view decoupling; network IDS does not.",
+      "extra": {}
+    },
+    {
+      "id": "P-NET-003",
+      "title": "IT-to-OT connectivity brokered through the DMZ (verify allowlists)",
+      "severity": "low",
+      "category": "architecture",
+      "description": "4 allowed path(s) connect enterprise IT assets to process controllers through a DMZ broker. A DMZ-transited design is the correct pattern; the residual risk is the broker's rule set. Verify that only sanctioned flows (specific hosts, protocols, ports) are permitted and that the DMZ broker is not itself a pivot (no dual-homed shortcuts).",
+      "assets": [
+        "EWS-01",
+        "GW-01",
+        "HIST-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "evidence": [
+        "EWS-01 -> GW-01 -> PLC-01 (zone traversal: IT -> DMZ -> OT)",
+        "EWS-01 -> GW-01 -> PLC-02 (zone traversal: IT -> DMZ -> OT)",
+        "EWS-01 -> HIST-01 -> GW-01 -> PLC-01 (zone traversal: IT -> DMZ -> DMZ -> OT)",
+        "EWS-01 -> HIST-01 -> GW-01 -> PLC-02 (zone traversal: IT -> DMZ -> DMZ -> OT)"
+      ],
+      "techniques": [
+        "T0886"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 5.2 (zone boundary protection)",
+        "IEC 62443-3-3 SR 6.1 (audit log accessibility)"
+      ],
+      "recommendation": "Review DMZ broker allowlists against a documented flow matrix; log and baseline every brokered session; alert on new IT-to-OT pairs.",
+      "detection_note": "Brokered sessions must be logged at the DMZ boundary.",
+      "extra": {}
+    },
+    {
+      "id": "P-NET-002",
+      "title": "Safety Instrumented System is reachable across zones",
+      "severity": "critical",
+      "category": "architecture",
+      "description": "SAFETY zone assets are reachable from other zones over allowed connections. This is the TRITON-class posture: the highest-consequence exposure in OT (Loss of Safety). It must be eliminated regardless of other controls.",
+      "assets": [
+        "EWS-01",
+        "GW-01",
+        "HIST-01",
+        "PLC-01",
+        "SIS-01"
+      ],
+      "evidence": [
+        "EWS-01 -> GW-01 -> PLC-01 -> SIS-01 (zone traversal: IT -> DMZ -> OT -> SAFETY)",
+        "EWS-01 -> HIST-01 -> GW-01 -> PLC-01 -> SIS-01 (zone traversal: IT -> DMZ -> DMZ -> OT -> SAFETY)",
+        "GW-01 -> PLC-01 -> SIS-01 (zone traversal: DMZ -> OT -> SAFETY)",
+        "HIST-01 -> EWS-01 -> GW-01 -> PLC-01 -> SIS-01 (zone traversal: DMZ -> IT -> DMZ -> OT -> SAFETY)",
+        "HIST-01 -> GW-01 -> PLC-01 -> SIS-01 (zone traversal: DMZ -> DMZ -> OT -> SAFETY)"
+      ],
+      "techniques": [
+        "T0837",
+        "T0880"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 5.1 (network segmentation)",
+        "IEC 62443-3-3 SR 5.2 (zone boundary protection)"
+      ],
+      "recommendation": "Physically/logically isolate the SIS: no routed path from IT/DMZ/OT; engineering access only from a dedicated SIS engineering zone.",
+      "detection_note": "Any traffic toward safety controllers not from SIS engineering = incident.",
+      "extra": {}
+    },
+    {
+      "id": "P-MON-001:Z-OT",
+      "title": "Zone Z-OT (OT) has no monitoring coverage",
+      "severity": "medium",
+      "category": "detection",
+      "description": "Zone Z-OT declares none of the sensor classes the engine models. Simulated techniques in this zone will report detection gaps: e.g. a PLC logic download is only visible to program-change audit or OT-aware protocol logging, and a spoofed operator view is only visible to independent process instrumentation.",
+      "assets": [
+        "HMI-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "evidence": [
+        "zone Z-OT (OT): monitoring = network_ids=False, protocol_logging=False, program_change_audit=False, process_anomaly=False, sis_monitoring=False"
+      ],
+      "techniques": [],
+      "iec62443": [
+        "IEC 62443-2-1 (security monitoring practices)",
+        "IEC 62443-3-3 SR 6.1 (audit log accessibility)"
+      ],
+      "recommendation": "Deploy OT-aware sensors for this zone: at minimum protocol-aware logging of write/telecontrol operations plus program-change audit on controllers.",
+      "detection_note": "This finding IS the purple-team gap summary for the zone.",
+      "extra": {}
+    },
+    {
+      "id": "P-MON-001:Z-SAFETY",
+      "title": "Zone Z-SAFETY (SAFETY) has no monitoring coverage",
+      "severity": "medium",
+      "category": "detection",
+      "description": "Zone Z-SAFETY declares none of the sensor classes the engine models. Simulated techniques in this zone will report detection gaps: e.g. a PLC logic download is only visible to program-change audit or OT-aware protocol logging, and a spoofed operator view is only visible to independent process instrumentation.",
+      "assets": [
+        "SIS-01"
+      ],
+      "evidence": [
+        "zone Z-SAFETY (SAFETY): monitoring = network_ids=False, protocol_logging=False, program_change_audit=False, process_anomaly=False, sis_monitoring=False"
+      ],
+      "techniques": [],
+      "iec62443": [
+        "IEC 62443-2-1 (security monitoring practices)",
+        "IEC 62443-3-3 SR 6.1 (audit log accessibility)"
+      ],
+      "recommendation": "Deploy OT-aware sensors for this zone: at minimum protocol-aware logging of write/telecontrol operations plus program-change audit on controllers.",
+      "detection_note": "This finding IS the purple-team gap summary for the zone.",
+      "extra": {}
+    },
+    {
+      "id": "VULN:VUL-EWS-ENG-SESSION",
+      "title": "VUL-EWS-ENG-SESSION: Engineering session path from IT posture toward controllers",
+      "severity": "high",
+      "category": "vulnerability",
+      "description": "The engineering station holds embedded/default credentials and originates sessions toward the controller network. Whoever controls the station (or reads its configuration) inherits a legitimate-looking engineering session into OT: logic download, tasking changes and mode changes all ride the same trusted path. This entry models the posture only; it does not imply any exploitation step. Break the equivalence: unique credentials per station, and engineering egress allowlisted to named controllers.\n",
+      "assets": [
+        "EWS-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "evidence": [
+        "applicability matched on: EWS-01, PLC-01, PLC-02"
+      ],
+      "techniques": [
+        "T0873",
+        "T1694",
+        "T0843",
+        "T0889"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1: unique managed credentials per engineering asset.",
+        "IEC 62443-3-3 SR 5.2: egress filtering - station may reach only its controllers."
+      ],
+      "recommendation": "IEC 62443-3-3 SR 1.1: unique managed credentials per engineering asset. IEC 62443-3-3 SR 5.2: egress filtering - station may reach only its controllers.",
+      "detection_note": "",
+      "extra": {
+        "references": [
+          "CISA, 'Improving Industrial Control System Cybersecurity with Defense-in-Depth Strategies'",
+          "MITRE ATT&CK for ICS T0873/T1694"
+        ],
+        "kind": "configuration"
+      }
+    },
+    {
+      "id": "VULN:VUL-EWS-LEGACY-OS",
+      "title": "VUL-EWS-LEGACY-OS: Engineering workstation runs a legacy OS with remote access exposed",
+      "severity": "high",
+      "category": "vulnerability",
+      "description": "The engineering workstation (the bridge between IT and OT) runs an unsupported operating system while accepting remote sessions. This is a posture finding only: the OS stack no longer receives fixes, so any foothold on the workstation can escalate locally and then step into the process network through the engineering tools the station legitimately holds. Remediation is lifecycle management, not a patch: retire or isolate.\n",
+      "assets": [
+        "EWS-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "evidence": [
+        "applicability matched on: EWS-01, PLC-01, PLC-02"
+      ],
+      "techniques": [
+        "T0822",
+        "T1701",
+        "T0890",
+        "T0873"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 7.4: supported OS baseline for engineering assets.",
+        "IEC 62443-3-3 SR 5.2: restrict remote access to the EWS to a jump host."
+      ],
+      "recommendation": "IEC 62443-3-3 SR 7.4: supported OS baseline for engineering assets. IEC 62443-3-3 SR 5.2: restrict remote access to the EWS to a jump host.",
+      "detection_note": "",
+      "extra": {
+        "references": [
+          "CISA, 'Control Systems Engineering: Recommended Practices' (workstation hardening)",
+          "MITRE ATT&CK for ICS T0822/T1701"
+        ],
+        "kind": "lifecycle"
+      }
+    },
+    {
+      "id": "VULN:VUL-LEGACY-OS-EXPOSED",
+      "title": "VUL-LEGACY-OS-EXPOSED: Legacy OS host with reachable services",
+      "severity": "medium",
+      "category": "vulnerability",
+      "description": "A modeled host declares an unsupported operating system and is reachable from other zones. Unsupported OS stacks accumulate unpatchable weaknesses, so every reachable service on such a host widens the initial-access and privilege-escalation surface of the twin. This is a lifecycle posture finding: inventory, compensate or retire the platform.\n",
+      "assets": [
+        "EWS-01"
+      ],
+      "evidence": [
+        "applicability matched on: EWS-01"
+      ],
+      "techniques": [
+        "T0866",
+        "T0890",
+        "T0881"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 7.4: platform lifecycle - replace or compensate legacy OS.",
+        "IEC 62443-3-3 SR 5.1: keep legacy hosts off cross-zone paths."
+      ],
+      "recommendation": "IEC 62443-3-3 SR 7.4: platform lifecycle - replace or compensate legacy OS. IEC 62443-3-3 SR 5.1: keep legacy hosts off cross-zone paths.",
+      "detection_note": "",
+      "extra": {
+        "references": [
+          "NIST SP 800-82 Rev.3, Section on legacy platform risk management",
+          "MITRE ATT&CK for ICS T0866/T0890"
+        ],
+        "kind": "lifecycle"
+      }
+    },
+    {
+      "id": "VULN:VUL-OPCDA-DCOM",
+      "title": "VUL-OPCDA-DCOM: Legacy OPC DA rides on DCOM with brittle access control",
+      "severity": "medium",
+      "category": "vulnerability",
+      "description": "Classic OPC DA depends on DCOM/RPC with complex, frequently misconfigured permissions, and typically runs on legacy Windows. It is a common pivot and discovery path between IT and OT (Havex used OPC for mapping).\n",
+      "assets": [
+        "HIST-01",
+        "GW-01",
+        "HMI-01"
+      ],
+      "evidence": [
+        "applicability matched on: HIST-01, GW-01, HMI-01"
+      ],
+      "techniques": [
+        "T0882",
+        "T0886"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 5.1: confine OPC DA to the DMZ/OT boundary brokers."
+      ],
+      "recommendation": "Prefer OPC UA (TLS + auth); harden DCOM rights where DA is mandatory. IEC 62443-3-3 SR 5.1: confine OPC DA to the DMZ/OT boundary brokers.",
+      "detection_note": "",
+      "extra": {
+        "references": [
+          "OPC Foundation security guidance (OPC UA vs OPC DA)",
+          "MITRE ATT&CK Software S0093 (Havex)"
+        ],
+        "kind": "protocol"
+      }
+    },
+    {
+      "id": "VULN:VUL-S7COMM-PREAUTH",
+      "title": "VUL-S7COMM-PREAUTH: S7comm enables session setup before authentication",
+      "severity": "high",
+      "category": "vulnerability",
+      "description": "S7comm (TCP 102) establishes working sessions before credential exchange, allowing enumeration and some operations pre-auth. Where engineering access is unrestricted this becomes a direct manipulation path.\n",
+      "assets": [
+        "GW-01"
+      ],
+      "evidence": [
+        "applicability matched on: GW-01"
+      ],
+      "techniques": [
+        "T0858",
+        "T0889",
+        "T0866"
+      ],
+      "iec62443": [
+        "IEC 62443-3-3 SR 1.1/SR 1.2: restrict and authenticate engineering access."
+      ],
+      "recommendation": "IEC 62443-3-3 SR 1.1/SR 1.2: restrict and authenticate engineering access. Use Siemens security features (e.g. protection levels, newer firmware auth).",
+      "detection_note": "",
+      "extra": {
+        "references": [
+          "Siemens Industrial Security advisories (SSA portal)",
+          "Claroty Team82 research on S7comm security features"
+        ],
+        "kind": "protocol"
+      }
+    }
+  ],
+  "cve_intelligence": {
+    "records_loaded": 10,
+    "assessment_count": 0,
+    "status_counts": {},
+    "promoted_finding_count": 0,
+    "promotion_policy": "AFFECTED is promoted only when the source explicitly opts in with automatic_applicability=true, review confidence is high, exact vendor/product and model/catalog identity are present, and an explicit machine-readable version scope plus version_field are supplied. POTENTIALLY_AFFECTED and UNKNOWN remain uncertainty records. CSAF product_status is not a verdict.",
+    "assessments": []
+  },
+  "merged_vulns": [
+    {
+      "vuln": "VUL-DEFAULT-CREDS",
+      "merged_into": [
+        "P-CONF-003:EWS-01",
+        "P-CONF-003:HIST-01"
+      ],
+      "assets": [
+        "EWS-01",
+        "HIST-01"
+      ],
+      "reason": "same symptom already reported by probe P-CONF-003; merged instead of duplicated"
+    },
+    {
+      "vuln": "VUL-FIRMWARE-EOL",
+      "merged_into": [
+        "P-CONF-004:PLC-02"
+      ],
+      "assets": [
+        "PLC-02"
+      ],
+      "reason": "same symptom already reported by probe P-CONF-004; merged instead of duplicated"
+    },
+    {
+      "vuln": "VUL-MODBUS-NOAUTH",
+      "merged_into": [
+        "P-CONF-001:PLC-01",
+        "P-CONF-001:PLC-02"
+      ],
+      "assets": [
+        "GW-01",
+        "HMI-01",
+        "PLC-01",
+        "PLC-02",
+        "SIS-01"
+      ],
+      "reason": "same symptom already reported by probe P-CONF-001; merged instead of duplicated"
+    }
+  ],
+  "protocol_posture": [
+    {
+      "protocol_id": "PROTO-MODBUS-TCP",
+      "protocol": "modbus-tcp",
+      "name": "Modbus/TCP",
+      "assets": [
+        "GW-01",
+        "HMI-01",
+        "PLC-01",
+        "PLC-02",
+        "SIS-01"
+      ],
+      "matched_warnings": [
+        {
+          "id": "PW-MODBUS-UNAUTH-WRITE",
+          "assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "enables": [
+            "T0835",
+            "T0836",
+            "T1692"
+          ],
+          "note": "This warning requires both a service modeled with auth=none and an explicit endpoint-model declaration attributes.unauthenticated_write: true. It represents a modeled unauthenticated write capability; it is not inferred from the classic Modbus/TCP profile, port 502, or service_auth=none alone. It is not an observed host fact unless independent evidence supplies that fact. Function-code definitions do not prove that a particular endpoint supports or accepts writes."
+        },
+        {
+          "id": "PW-MODBUS-REACHABLE-ACROSS-TRUST",
+          "assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "enables": [
+            "T0827",
+            "T0879",
+            "T0806",
+            "T0848"
+          ],
+          "note": "This warning additionally requires a modeled topology path from an IT or DMZ zone to the explicitly modeled unauthenticated-write endpoint. The path is model-derived, not an observation that every client can connect. Gateway policy, firewalls/ACLs, segmentation, and endpoint IP allowlists may constrain effective reachability; their presence or absence is unknown unless separately modeled or evidenced. Technique mappings are candidates, not proof of endpoint behavior or impact."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PROTO-S7COMM",
+      "protocol": "s7comm",
+      "name": "S7comm",
+      "assets": [
+        "GW-01"
+      ],
+      "matched_warnings": [
+        {
+          "id": "PW-S7-UNAUTH-ENGINEERING",
+          "assets": [
+            "GW-01"
+          ],
+          "enables": [
+            "T0845",
+            "T0858",
+            "T0836"
+          ],
+          "note": "Unauthenticated S7comm exposes program reads, operating-mode changes and parameter writes to any reachable client."
+        },
+        {
+          "id": "PW-S7-REACHABLE-ACROSS-TRUST",
+          "assets": [
+            "GW-01"
+          ],
+          "enables": [
+            "T0843",
+            "T0889",
+            "T0827"
+          ],
+          "note": "Engineering-capable protocol reachable across a trust boundary enables program download/modify and ultimately loss of control."
+        }
+      ]
+    }
+  ],
+  "attack_paths": {
+    "it_to_ot_direct": [],
+    "it_to_ot_via_dmz": [
+      {
+        "assets": [
+          "EWS-01",
+          "GW-01",
+          "PLC-01"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "OT"
+        ],
+        "from_kind": "IT",
+        "to_kind": "OT",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "EWS-01",
+          "GW-01",
+          "PLC-02"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "OT"
+        ],
+        "from_kind": "IT",
+        "to_kind": "OT",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "EWS-01",
+          "HIST-01",
+          "GW-01",
+          "PLC-01"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "DMZ",
+          "OT"
+        ],
+        "from_kind": "IT",
+        "to_kind": "OT",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "EWS-01",
+          "HIST-01",
+          "GW-01",
+          "PLC-02"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "DMZ",
+          "OT"
+        ],
+        "from_kind": "IT",
+        "to_kind": "OT",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      }
+    ],
+    "to_safety": [
+      {
+        "assets": [
+          "EWS-01",
+          "GW-01",
+          "PLC-01",
+          "SIS-01"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "OT",
+          "SAFETY"
+        ],
+        "from_kind": "IT",
+        "to_kind": "SAFETY",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "EWS-01",
+          "HIST-01",
+          "GW-01",
+          "PLC-01",
+          "SIS-01"
+        ],
+        "zone_kinds": [
+          "IT",
+          "DMZ",
+          "DMZ",
+          "OT",
+          "SAFETY"
+        ],
+        "from_kind": "IT",
+        "to_kind": "SAFETY",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "GW-01",
+          "PLC-01",
+          "SIS-01"
+        ],
+        "zone_kinds": [
+          "DMZ",
+          "OT",
+          "SAFETY"
+        ],
+        "from_kind": "DMZ",
+        "to_kind": "SAFETY",
+        "classification": "via_dmz",
+        "protocols": [
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "HIST-01",
+          "EWS-01",
+          "GW-01",
+          "PLC-01",
+          "SIS-01"
+        ],
+        "zone_kinds": [
+          "DMZ",
+          "IT",
+          "DMZ",
+          "OT",
+          "SAFETY"
+        ],
+        "from_kind": "DMZ",
+        "to_kind": "SAFETY",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      },
+      {
+        "assets": [
+          "HIST-01",
+          "GW-01",
+          "PLC-01",
+          "SIS-01"
+        ],
+        "zone_kinds": [
+          "DMZ",
+          "DMZ",
+          "OT",
+          "SAFETY"
+        ],
+        "from_kind": "DMZ",
+        "to_kind": "SAFETY",
+        "classification": "via_dmz",
+        "protocols": [
+          "sql",
+          "opc-da",
+          "modbus-tcp"
+        ]
+      }
+    ]
+  },
+  "attack_chains": [
+    {
+      "name": "EWS-01 -> PLC-01 [T0831: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0831",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0831 on PLC-01 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "EWS-01 -> PLC-01 [T0835: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0835",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0835 on PLC-01 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "EWS-01 -> PLC-01 [T0836: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0836",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Safety"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0836 on PLC-01 (Loss of Control, Loss of Safety)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "EWS-01 -> PLC-02 [T0831: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0831",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0831 on PLC-02 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    },
+    {
+      "name": "EWS-01 -> PLC-02 [T0835: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0835",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0835 on PLC-02 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    },
+    {
+      "name": "EWS-01 -> PLC-02 [T0836: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "EWS-01"
+      ],
+      "impact_technique": "T0836",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "EWS-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Safety"
+      ],
+      "evidence": [
+        "entry T0859 on EWS-01 (codesys/1200 auth=password (connects); rdp/3389 auth=password (listens); sql/1433 auth=password (connects))",
+        "path over allowed connections: EWS-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0836 on PLC-02 (Loss of Control, Loss of Safety)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-01 [T0831: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0831",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0831 on PLC-01 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-01 [T0835: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0835",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0835 on PLC-01 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-01 [T0836: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0836",
+      "impact_assets": [
+        "PLC-01"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-01"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Safety"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-01",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-01 [OT] reachable at 10.3.30.61:502",
+        "impact T0836 on PLC-01 (Loss of Control, Loss of Safety)",
+        "movement techniques matched en route: T1692, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-02 [T0831: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0831",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0831 on PLC-02 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-02 [T0835: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0835",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0835 on PLC-02 (Loss of Control, Damage to Property and Environment)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    },
+    {
+      "name": "HIST-01 -> PLC-02 [T0836: Loss of Control]",
+      "entry_technique": "T0859",
+      "entry_assets": [
+        "HIST-01"
+      ],
+      "impact_technique": "T0836",
+      "impact_assets": [
+        "PLC-02"
+      ],
+      "path_assets": [
+        "HIST-01",
+        "GW-01",
+        "PLC-02"
+      ],
+      "movement_techniques": [
+        "T1692",
+        "T0843",
+        "T0889",
+        "T0882"
+      ],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Safety"
+      ],
+      "evidence": [
+        "entry T0859 on HIST-01 (sql/1433 auth=password (listens); opc-da/135 auth=none (connects))",
+        "path over allowed connections: HIST-01 -> GW-01 -> PLC-02",
+        "hop GW-01 [DMZ] reachable at 10.2.20.40:102",
+        "hop PLC-02 [OT] reachable at 10.3.30.62:502",
+        "impact T0836 on PLC-02 (Loss of Control, Loss of Safety)",
+        "movement techniques matched en route: T1692, T0843, T0889, T0882"
+      ]
+    }
+  ],
+  "simulated_techniques": [
+    {
+      "technique_id": "T0859",
+      "name": "Valid Accounts",
+      "tactic": "Persistence, Lateral Movement",
+      "matched_assets": [
+        "HIST-01",
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach HIST-01 (HISTORIAN) at 10.2.20.30:1433 over sql (auth=password) via EWS-01 (sql:1433) - no traffic generated.",
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T0859: HIST-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "(model) T0859: EWS-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Adversary session indistinguishable from a legitimate user in the simulation."
+      ],
+      "state_deltas": [
+        "HIST-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "EWS-01.attacker_sessions: 0 -> 1 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of View",
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "HIST-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: unique, managed credentials; no defaults.",
+        "Central credential lifecycle management for OT accounts."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0859/"
+      ]
+    },
+    {
+      "technique_id": "T1694",
+      "name": "Insecure Credentials",
+      "tactic": "Persistence, Lateral Movement",
+      "matched_assets": [
+        "HIST-01",
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach HIST-01 (HISTORIAN) at 10.2.20.30:1433 over sql (auth=password) via EWS-01 (sql:1433) - no traffic generated.",
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T1694: HIST-01.attacker_sessions: 1 -> 2 [establish_session]",
+        "(model) T1694: EWS-01.attacker_sessions: 1 -> 2 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Session established with modeled default/hardcoded credentials."
+      ],
+      "state_deltas": [
+        "HIST-01.attacker_sessions: 1 -> 2 [establish_session]",
+        "EWS-01.attacker_sessions: 1 -> 2 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "HIST-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: unique, managed credentials.",
+        "IEC 62443-3-3 SR 7.6: network/security configuration management."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T1694/"
+      ]
+    },
+    {
+      "technique_id": "T0886",
+      "name": "Remote Services",
+      "tactic": "Initial Access, Lateral Movement",
+      "matched_assets": [
+        "EWS-01",
+        "HIST-01",
+        "GW-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) Reach HIST-01 (HISTORIAN) at 10.2.20.30:1433 over sql (auth=password) via EWS-01 (sql:1433) - no traffic generated.",
+        "(model) Reach GW-01 (GATEWAY) at 10.2.20.40:102 over s7comm (auth=none) via HIST-01 (opc-da:135) - no traffic generated.",
+        "(model) T0886: EWS-01.attacker_sessions: 2 -> 3 [establish_session]",
+        "(model) T0886: HIST-01.attacker_sessions: 2 -> 3 [establish_session]",
+        "(model) T0886: GW-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Lateral movement path across the simulated environment via remote services."
+      ],
+      "state_deltas": [
+        "EWS-01.attacker_sessions: 2 -> 3 [establish_session]",
+        "HIST-01.attacker_sessions: 2 -> 3 [establish_session]",
+        "GW-01.attacker_sessions: 0 -> 1 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of View"
+      ],
+      "detection": [
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging"
+          ]
+        },
+        {
+          "asset": "HIST-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "GW-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        }
+      ],
+      "detection_gaps": 3,
+      "mitigations": [
+        "IEC 62443-3-3 SR 5.1/SR 5.2: control inter-zone remote access.",
+        "IEC 62443-3-3 SR 1.1: authenticate all remote services."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0886/"
+      ]
+    },
+    {
+      "technique_id": "T0866",
+      "name": "Exploitation of Remote Services",
+      "tactic": "Initial Access, Lateral Movement",
+      "matched_assets": [
+        "PLC-02",
+        "GW-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach GW-01 (GATEWAY) at 10.2.20.40:102 over s7comm (auth=none) via HIST-01 (opc-da:135) - no traffic generated.",
+        "(model) T0866: PLC-02.attacker_sessions: 0 -> 1 [establish_session]",
+        "(model) T0866: GW-01.attacker_sessions: 1 -> 2 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Adversary foothold established on the targeted simulated component."
+      ],
+      "state_deltas": [
+        "PLC-02.attacker_sessions: 0 -> 1 [establish_session]",
+        "GW-01.attacker_sessions: 1 -> 2 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "GW-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 5.1: segmentation - keep these services unreachable from IT.",
+        "Patch/EOL lifecycle program (see vuln catalog)."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0866/"
+      ]
+    },
+    {
+      "technique_id": "T0832",
+      "name": "Manipulation of View",
+      "tactic": "Impact",
+      "matched_assets": [
+        "HMI-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach HMI-01 (HMI) at 10.3.30.50:135 over opc-da (auth=none) via modeled connections - no traffic generated.",
+        "(model) T0832: HMI-01.view_coupled: True -> False [decouple_view]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Operator view is decoupled from simulated process values (fabricated display).",
+        "Manipulation of controller state proceeds without operator alarm."
+      ],
+      "state_deltas": [
+        "HMI-01.view_coupled: True -> False [decouple_view]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of View"
+      ],
+      "detection": [
+        {
+          "asset": "HMI-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 3.1: communication integrity for operator channels.",
+        "Independent process instrumentation cross-checked against operator view."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0832/"
+      ]
+    },
+    {
+      "technique_id": "T0835",
+      "name": "Manipulate I/O Image",
+      "tactic": "Inhibit Response Function",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0835: PLC-01.io.register_40001: 0 -> 65535 [write_value]",
+        "(model) T0835: PLC-02.io.register_40001: 0 -> 65535 [write_value]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated I/O registers/image set to attacker-chosen values.",
+        "Alarms and control decisions in the model now act on corrupted I/O data."
+      ],
+      "state_deltas": [
+        "PLC-01.io.register_40001: 0 -> 65535 [write_value]",
+        "PLC-02.io.register_40001: 0 -> 65535 [write_value]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate write channels.",
+        "IEC 62443-3-3 SR 5.1: restrict reachability of field protocols."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0835/"
+      ]
+    },
+    {
+      "technique_id": "T1692",
+      "name": "Unauthorized Message",
+      "tactic": "Evasion, Impair Process Control",
+      "matched_assets": [
+        "GW-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach GW-01 (GATEWAY) at 10.2.20.40:102 over s7comm (auth=none) via HIST-01 (opc-da:135) - no traffic generated.",
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T1692: PLC-01.collected: 0 -> 1 [collect_data]",
+        "(model) T1692: PLC-02.collected: 0 -> 1 [collect_data]",
+        "(model) Not applied - GW-01: op 'collect_data' not applicable to GATEWAY",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Device responses to unauthorized probes recorded in the model."
+      ],
+      "state_deltas": [
+        "PLC-01.collected: 0 -> 1 [collect_data]",
+        "PLC-02.collected: 0 -> 1 [collect_data]"
+      ],
+      "skipped_effects": [
+        "GW-01: op 'collect_data' not applicable to GATEWAY"
+      ],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "GW-01",
+          "zone": "Z-DMZ",
+          "detected": true,
+          "sensors_needed": [
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [
+            "protocol_logging"
+          ],
+          "missing_sensors": []
+        },
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate command origins.",
+        "IEC 62443-3-3 SR 5.1: field protocols reachable from OT zones only."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T1692/"
+      ]
+    },
+    {
+      "technique_id": "T0836",
+      "name": "Modify Parameter",
+      "tactic": "Impair Process Control",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0836: PLC-01.param.setpoint: 50.0 -> 9.5 [modify_parameter]",
+        "(model) T0836: PLC-02.param.setpoint: 50.0 -> 9.5 [modify_parameter]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Controller setpoints/parameters change inside the simulation model.",
+        "Simulated process drifts toward unsafe operating envelope."
+      ],
+      "state_deltas": [
+        "PLC-01.param.setpoint: 50.0 -> 9.5 [modify_parameter]",
+        "PLC-02.param.setpoint: 50.0 -> 9.5 [modify_parameter]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Safety"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate write access.",
+        "IEC 62443-3-3 SR 3.4: integrity-protect parameter blocks."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0836/"
+      ]
+    },
+    {
+      "technique_id": "T0831",
+      "name": "Manipulation of Control",
+      "tactic": "Impact",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0831: PLC-01.io.register_40001: 65535 -> 1 [write_value]",
+        "(model) T0831: PLC-02.io.register_40001: 65535 -> 1 [write_value]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated actuators driven to adversary-chosen states via command channel."
+      ],
+      "state_deltas": [
+        "PLC-01.io.register_40001: 65535 -> 1 [write_value]",
+        "PLC-02.io.register_40001: 65535 -> 1 [write_value]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control",
+        "Damage to Property and Environment"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate telecontrol commands.",
+        "IEC 62443-3-3 SR 5.1: restrict telecontrol reachability."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0831/"
+      ]
+    },
+    {
+      "technique_id": "T0816",
+      "name": "Device Restart/Shutdown",
+      "tactic": "Inhibit Response Function",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02",
+        "GW-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach GW-01 (GATEWAY) at 10.2.20.40:102 over s7comm (auth=none) via HIST-01 (opc-da:135) - no traffic generated.",
+        "(model) T0816: PLC-01.mode: 'RUN' -> 'STOP' [restart_device]",
+        "(model) T0816: PLC-02.mode: 'RUN' -> 'STOP' [restart_device]",
+        "(model) T0816: GW-01.mode: 'RUN' -> 'STOP' [restart_device]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated device restarts or halts; process outputs it drives go uncontrolled."
+      ],
+      "state_deltas": [
+        "PLC-01.mode: 'RUN' -> 'STOP' [restart_device]",
+        "PLC-02.mode: 'RUN' -> 'STOP' [restart_device]",
+        "GW-01.mode: 'RUN' -> 'STOP' [restart_device]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "GW-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 3,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate control commands.",
+        "IEC 62443-3-3 SR 5.1: restrict who can reach control protocols."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0816/"
+      ]
+    },
+    {
+      "technique_id": "T0837",
+      "name": "Loss of Protection",
+      "tactic": "Impact",
+      "matched_assets": [
+        "SIS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach SIS-01 (SIS) at 10.4.40.70:502 over modbus-tcp (auth=none) via PLC-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0837: SIS-01.safety_inhibited: False -> True [inhibit_safety]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated safety function enters inhibited/unavailable state.",
+        "Process continues without its protective layer in the simulation model."
+      ],
+      "state_deltas": [
+        "SIS-01.safety_inhibited: False -> True [inhibit_safety]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Safety",
+        "Damage to Property and Environment"
+      ],
+      "detection": [
+        {
+          "asset": "SIS-01",
+          "zone": "Z-SAFETY",
+          "detected": false,
+          "sensors_needed": [
+            "sis_monitoring",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "sis_monitoring",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 5.1/SR 5.2: strict zone separation for SAFETY (no reachability).",
+        "IEC 62443-3-3 SR 1.1: authenticated, authorized engineering only."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0837/"
+      ]
+    },
+    {
+      "technique_id": "T0880",
+      "name": "Loss of Safety",
+      "tactic": "Impact",
+      "matched_assets": [
+        "SIS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach SIS-01 (SIS) at 10.4.40.70:502 over modbus-tcp (auth=none) via PLC-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0880: SIS-01.safety_inhibited: unchanged (already True) [inhibit_safety]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated SIS enters inhibited state: no protective action available."
+      ],
+      "state_deltas": [
+        "SIS-01.safety_inhibited: unchanged (already True) [inhibit_safety]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Safety",
+        "Damage to Property and Environment"
+      ],
+      "detection": [
+        {
+          "asset": "SIS-01",
+          "zone": "Z-SAFETY",
+          "detected": false,
+          "sensors_needed": [
+            "sis_monitoring",
+            "program_change_audit"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "sis_monitoring",
+            "program_change_audit"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 5.1/SR 5.2: SAFETY zone separation and boundary protection.",
+        "IEC 62443-3-3 SR 1.1: authenticated, authorized engineering only."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0880/"
+      ]
+    },
+    {
+      "technique_id": "T0873",
+      "name": "Project File Infection",
+      "tactic": "Persistence",
+      "matched_assets": [
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T0873: EWS-01.attacker_sessions: 3 -> 4 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Foothold on the simulated engineering station (project file path)."
+      ],
+      "state_deltas": [
+        "EWS-01.attacker_sessions: 3 -> 4 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": true,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [
+            "network_ids"
+          ],
+          "missing_sensors": []
+        }
+      ],
+      "detection_gaps": 0,
+      "mitigations": [
+        "IEC 62443-3-3 SR 3.4: integrity of engineering artifacts.",
+        "IEC 62443-3-3 SR 1.1: eliminate default/hardcoded engineering credentials."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0873/"
+      ]
+    },
+    {
+      "technique_id": "T0843",
+      "name": "Program Download",
+      "tactic": "Lateral Movement",
+      "matched_assets": [
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0843: PLC-02.logic_version: 'baseline' -> 'downloaded-{tid}' [alter_logic]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Controller logic replaced inside the simulation model (version bumped).",
+        "Simulated process now follows adversary-authored control intent."
+      ],
+      "state_deltas": [
+        "PLC-02.logic_version: 'baseline' -> 'downloaded-{tid}' [alter_logic]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "program_change_audit",
+            "protocol_logging"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "program_change_audit",
+            "protocol_logging"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 3.4: protect program/logic integrity.",
+        "IEC 62443-3-3 SR 1.1: authenticate engineering sessions."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0843/"
+      ]
+    },
+    {
+      "technique_id": "T0889",
+      "name": "Modify Program",
+      "tactic": "Persistence",
+      "matched_assets": [
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0889: PLC-02.logic_version: 'downloaded-{tid}' -> 'modified-{tid}' [alter_logic]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Controller logic modified inside the model (persisted)."
+      ],
+      "state_deltas": [
+        "PLC-02.logic_version: 'downloaded-{tid}' -> 'modified-{tid}' [alter_logic]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "program_change_audit"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "program_change_audit"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 3.4: program integrity verification.",
+        "IEC 62443-3-3 SR 1.1: authenticated engineering access."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0889/"
+      ]
+    },
+    {
+      "technique_id": "T0822",
+      "name": "External Remote Services",
+      "tactic": "Initial Access",
+      "matched_assets": [
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T0822: EWS-01.attacker_sessions: 4 -> 5 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Session established through the modeled remote-access service."
+      ],
+      "state_deltas": [
+        "EWS-01.attacker_sessions: 4 -> 5 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": true,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [
+            "network_ids"
+          ],
+          "missing_sensors": []
+        }
+      ],
+      "detection_gaps": 0,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1/SR 1.2: identify and authenticate remote users.",
+        "IEC 62443-3-3 SR 5.2: zone boundary protection for remote access."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0822/"
+      ]
+    },
+    {
+      "technique_id": "T1701",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "matched_assets": [
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T1701: EWS-01.attacker_sessions: 5 -> 6 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Command execution foothold modeled on the user-zone host."
+      ],
+      "state_deltas": [
+        "EWS-01.attacker_sessions: 5 -> 6 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": true,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [
+            "network_ids"
+          ],
+          "missing_sensors": []
+        }
+      ],
+      "detection_gaps": 0,
+      "mitigations": [
+        "IEC 62443-3-3 SR 7.4: supported OS baseline on engineering assets.",
+        "IEC 62443-3-3 SR 6.2: monitor execution behavior on OT-adjacent hosts."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T1701/"
+      ]
+    },
+    {
+      "technique_id": "T0890",
+      "name": "Exploitation for Privilege Escalation",
+      "tactic": "Privilege Escalation",
+      "matched_assets": [
+        "EWS-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach EWS-01 (ENGINEERING_STATION) at 10.1.10.21:1200 over codesys (auth=password) via modeled connections - no traffic generated.",
+        "(model) T0890: EWS-01.attacker_sessions: 6 -> 7 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Privilege escalation outcome modeled on the legacy host posture."
+      ],
+      "state_deltas": [
+        "EWS-01.attacker_sessions: 6 -> 7 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "EWS-01",
+          "zone": "Z-ENT",
+          "detected": true,
+          "sensors_needed": [
+            "network_ids"
+          ],
+          "sensors_available": [
+            "network_ids"
+          ],
+          "detected_by": [
+            "network_ids"
+          ],
+          "missing_sensors": []
+        }
+      ],
+      "detection_gaps": 0,
+      "mitigations": [
+        "IEC 62443-3-3 SR 7.4: keep systems on supported, patched releases.",
+        "IEC 62443-3-3 SR 1.1: least-privilege accounts."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0890/"
+      ]
+    },
+    {
+      "technique_id": "T0881",
+      "name": "Service Stop",
+      "tactic": "Inhibit Response Function",
+      "matched_assets": [
+        "HIST-01"
+      ],
+      "simulated_steps": [
+        "(model) Reach HIST-01 (HISTORIAN) at 10.2.20.30:1433 over sql (auth=password) via EWS-01 (sql:1433) - no traffic generated.",
+        "(model) T0881: HIST-01.available: True -> False [halt_device]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Modeled service enters stopped/unavailable state."
+      ],
+      "state_deltas": [
+        "HIST-01.available: True -> False [halt_device]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of View",
+        "Loss of Productivity and Revenue"
+      ],
+      "detection": [
+        {
+          "asset": "HIST-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "network_ids",
+            "protocol_logging"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        }
+      ],
+      "detection_gaps": 1,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate service management.",
+        "IEC 62443-3-3 SR 7.1: protect against denial of service."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0881/"
+      ]
+    },
+    {
+      "technique_id": "T0882",
+      "name": "Theft of Operational Information",
+      "tactic": "Impact",
+      "matched_assets": [
+        "HIST-01",
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach HIST-01 (HISTORIAN) at 10.2.20.30:1433 over sql (auth=password) via EWS-01 (sql:1433) - no traffic generated.",
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0882: HIST-01.collected: 0 -> 1 [collect_data]",
+        "(model) T0882: PLC-01.collected: 1 -> 2 [collect_data]",
+        "(model) T0882: PLC-02.collected: 1 -> 2 [collect_data]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Operational data exfiltrated from the model through open read channels."
+      ],
+      "state_deltas": [
+        "HIST-01.collected: 0 -> 1 [collect_data]",
+        "PLC-01.collected: 1 -> 2 [collect_data]",
+        "PLC-02.collected: 1 -> 2 [collect_data]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [],
+      "detection": [
+        {
+          "asset": "HIST-01",
+          "zone": "Z-DMZ",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "network_ids"
+          ],
+          "sensors_available": [
+            "protocol_logging"
+          ],
+          "detected_by": [],
+          "missing_sensors": [
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "network_ids"
+          ]
+        }
+      ],
+      "detection_gaps": 3,
+      "mitigations": [
+        "IEC 62443-3-3 SR 4.1/SR 4.2: information confidentiality.",
+        "IEC 62443-3-3 SR 1.1: authenticate data readers."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0882/"
+      ]
+    },
+    {
+      "technique_id": "T0827",
+      "name": "Loss of Control",
+      "tactic": "Impact",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0827: PLC-01.control_enabled: True -> False [disable_control]",
+        "(model) T0827: PLC-02.control_enabled: True -> False [disable_control]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated controller stops enforcing control intent (control path lost).",
+        "Operators can no longer drive the process through the modeled control channel."
+      ],
+      "state_deltas": [
+        "PLC-01.control_enabled: True -> False [disable_control]",
+        "PLC-02.control_enabled: True -> False [disable_control]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate command channels.",
+        "IEC 62443-3-3 SR 5.1: keep command channels unreachable from IT/DMZ."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0827/"
+      ]
+    },
+    {
+      "technique_id": "T0879",
+      "name": "Damage to Property",
+      "tactic": "Impact",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0879: PLC-01.process_value: 50.0 -> 120.0 [overstress_process]",
+        "(model) T0879: PLC-02.process_value: 50.0 -> 120.0 [overstress_process]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Simulated process driven into envelope that would damage equipment in reality."
+      ],
+      "state_deltas": [
+        "PLC-01.process_value: 50.0 -> 120.0 [overstress_process]",
+        "PLC-02.process_value: 50.0 -> 120.0 [overstress_process]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Damage to Property and Environment",
+        "Loss of Productivity and Revenue"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1/SR 5.1: authenticated, segmented control channels.",
+        "Mechanical/process safeguards independent of network defenses."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0879/"
+      ]
+    },
+    {
+      "technique_id": "T0806",
+      "name": "Brute Force I/O",
+      "tactic": "Impair Process Control",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0806: PLC-01.io.register_40001: 1 -> 65535 [write_value]",
+        "(model) T0806: PLC-02.io.register_40001: 1 -> 65535 [write_value]",
+        "(model) T0806: PLC-01.process_value: 120.0 -> 130.0 [overstress_process]",
+        "(model) T0806: PLC-02.process_value: 120.0 -> 130.0 [overstress_process]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "I/O registers cycled to extreme values inside the simulation model.",
+        "Simulated process driven beyond engineered envelope."
+      ],
+      "state_deltas": [
+        "PLC-01.io.register_40001: 1 -> 65535 [write_value]",
+        "PLC-02.io.register_40001: 1 -> 65535 [write_value]",
+        "PLC-01.process_value: 120.0 -> 130.0 [overstress_process]",
+        "PLC-02.process_value: 120.0 -> 130.0 [overstress_process]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Damage to Property and Environment",
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "process_anomaly"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "process_anomaly"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate write channels.",
+        "IEC 62443-3-3 SR 7.1: protect controllers against resource/traffic abuse."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0806/"
+      ]
+    },
+    {
+      "technique_id": "T0848",
+      "name": "Rogue Master",
+      "tactic": "Initial Access",
+      "matched_assets": [
+        "PLC-01",
+        "PLC-02"
+      ],
+      "simulated_steps": [
+        "(model) Reach PLC-01 (PLC) at 10.3.30.61:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) Reach PLC-02 (PLC) at 10.3.30.62:502 over modbus-tcp (auth=none) via GW-01 (modbus-tcp:502) - no traffic generated.",
+        "(model) T0848: PLC-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "(model) T0848: PLC-02.attacker_sessions: 1 -> 2 [establish_session]",
+        "(model) All state effects are reverted to baseline at run end; reversion is verified and audited."
+      ],
+      "simulated_effects": [
+        "Unauthorized master/station session accepted by the simulated field device."
+      ],
+      "state_deltas": [
+        "PLC-01.attacker_sessions: 0 -> 1 [establish_session]",
+        "PLC-02.attacker_sessions: 1 -> 2 [establish_session]"
+      ],
+      "skipped_effects": [],
+      "impact_categories": [
+        "Loss of Control"
+      ],
+      "detection": [
+        {
+          "asset": "PLC-01",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "network_ids"
+          ]
+        },
+        {
+          "asset": "PLC-02",
+          "zone": "Z-OT",
+          "detected": false,
+          "sensors_needed": [
+            "protocol_logging",
+            "network_ids"
+          ],
+          "sensors_available": [],
+          "detected_by": [],
+          "missing_sensors": [
+            "protocol_logging",
+            "network_ids"
+          ]
+        }
+      ],
+      "detection_gaps": 2,
+      "mitigations": [
+        "IEC 62443-3-3 SR 1.1: authenticate command origins where possible.",
+        "IEC 62443-3-3 SR 5.1: field networks accept masters from OT zones only."
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T0848/"
+      ]
+    }
+  ],
+  "malware_pathology": [
+    {
+      "id": "MP-BLACKENERGY",
+      "name": "BlackEnergy",
+      "aliases": [
+        "BlackEnergy2",
+        "BlackEnergy3"
+      ],
+      "first_seen_year": 2007,
+      "target": "Windows systems and energy-sector organizations, including Ukrainian power-sector environments",
+      "summary": "Modular malware family associated with multiple campaigns. MITRE ATT&CK records BlackEnergy in campaign C0028; CISA documented BlackEnergy3 in the Ukrainian power-sector incident. Public reporting does not establish that BlackEnergy alone caused every observed outage, so attribution and impact must remain evidence-qualified.",
+      "susceptibility": "full",
+      "behaviors_satisfied": 2,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue",
+        "Damage to Property and Environment"
+      ],
+      "techniques": [
+        "T1694",
+        "T0859",
+        "T0809",
+        "T0814"
+      ],
+      "behaviors": [
+        {
+          "id": "BE-CREDENTIAL-COLLECTION",
+          "description": "Credential harvesting and subsequent use of valid or insecure credentials on compromised Windows hosts supporting enterprise and OT operations.",
+          "satisfied": true,
+          "matched_assets": [
+            "HMI-01"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T1694",
+            "T0859"
+          ],
+          "impact": [
+            "Loss of Control"
+          ]
+        },
+        {
+          "id": "BE-KILLDISK",
+          "description": "Destructive wiper behavior associated with KillDisk components can corrupt data and render Windows hosts unavailable, disrupting supporting operations.",
+          "satisfied": true,
+          "matched_assets": [
+            "HMI-01"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0809",
+            "T0814"
+          ],
+          "impact": [
+            "Loss of Productivity and Revenue",
+            "Damage to Property and Environment"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Correlate endpoint process and file events with approved engineering-host baselines.",
+        "Review unexpected credential access, network sniffing and lateral movement from Windows hosts.",
+        "Alert on unexpected destructive file activity and service interruption.",
+        "Preserve host, network and project-change evidence with timestamps and source identity."
+      ],
+      "references": [
+        "https://attack.mitre.org/software/S0089/",
+        "https://attack.mitre.org/campaigns/C0028/",
+        "https://www.cisa.gov/news-events/alerts/2016/02/25/blackenergy-malware"
+      ]
+    },
+    {
+      "id": "MP-COSMICENERGY",
+      "name": "COSMICENERGY",
+      "aliases": [
+        "PIEHOP",
+        "LIGHTWORK"
+      ],
+      "first_seen_year": 2021,
+      "target": "Electric-grid RTUs and IEC 60870-5-104 devices",
+      "summary": "OT-oriented malware publicly disclosed in 2023 after a sample was uploaded to a public scanning service in 2021. Its PIEHOP and LIGHTWORK components were designed to issue IEC-104 commands that could affect RTU state. Mandiant did not establish confirmed in-the-wild deployment or conclusive origin.\n",
+      "susceptibility": "none",
+      "behaviors_satisfied": 0,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue",
+        "Loss of View"
+      ],
+      "techniques": [
+        "T1692",
+        "T0835",
+        "T0886"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Issues protocol-native IEC-104 commands intended to change the state of remote terminal unit information-object addresses.\n",
+          "satisfied": false,
+          "matched_assets": [],
+          "conjunction_assets": [],
+          "techniques": [
+            "T1692",
+            "T0835"
+          ],
+          "impact": [
+            "Loss of Control",
+            "Loss of Productivity and Revenue"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Uses an intermediary server path to reach OT devices, making network segmentation and origin controls material to the assessment.\n",
+          "satisfied": false,
+          "matched_assets": [],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0886"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Alert on IEC-104 control commands from non-authorized engineering or SCADA origins.",
+        "Correlate intermediary-server activity with subsequent IEC-104 writes and RTU state changes.",
+        "Treat the claimed development origin and any deployment as unknown unless independently evidenced."
+      ],
+      "references": [
+        "MITRE ATT&CK ICS technique context: https://attack.mitre.org/matrices/ics/",
+        "Mandiant, 'COSMICENERGY: New OT Malware Possibly Related To Russian Emergency Response Exercises', 2023-05-25: https://cloud.google.com/blog/topics/threat-intelligence/cosmicenergy-ot-malware-russian-response/",
+        "CISA, 'APT Cyber Tools Targeting ICS/SCADA Devices', 2022-04-13: https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a"
+      ]
+    },
+    {
+      "id": "MP-FROSTYGOOP",
+      "name": "FrostyGoop",
+      "aliases": [],
+      "first_seen_year": 2024,
+      "target": "District heating systems (Modbus TCP on port 502)",
+      "summary": "2024 ICS malware that used Modbus TCP writes (port 502) against ENCO controllers and disrupted heating delivery to hundreds of apartment buildings in Lviv, Ukraine. Demonstrates that commodity, unauthenticated protocol writes remain a realistic high-impact path with zero 0-days.\n",
+      "susceptibility": "full",
+      "behaviors_satisfied": 2,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue",
+        "Loss of View"
+      ],
+      "techniques": [
+        "T0835",
+        "T0809",
+        "T0832"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Sends Modbus write commands (function code 6/16 style writes) to field controllers reachable over TCP 502.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "conjunction_assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "techniques": [
+            "T0835",
+            "T0809"
+          ],
+          "impact": [
+            "Loss of Control",
+            "Loss of Productivity and Revenue"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Alters controller outputs so delivered service (heat/pressure) deviates from demand while supervision is absent (operator view decoupled).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "HMI-01"
+          ],
+          "conjunction_assets": [
+            "HMI-01"
+          ],
+          "techniques": [
+            "T0832"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Alert on Modbus writes from any host that is not the designated SCADA/HMI.",
+        "Watch for writes to setpoint registers followed by setpoint drift."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S1165 (FrostyGoop): https://attack.mitre.org/software/S1165/",
+        "Fraunhofer FKIE Malpedia, FrostyGoop family: https://malpedia.caad.fkie.fraunhofer.de/details/win.frostygoop",
+        "Dragos, 'FrostyGoop Malware Targeting Ukrainian Heating Infrastructure', 2024-07-23: https://www.dragos.com/blog/frostygoop-malware-targeting-ukrainian-heating-infrastructure/"
+      ]
+    },
+    {
+      "id": "MP-FUXNET",
+      "name": "Fuxnet",
+      "aliases": [],
+      "first_seen_year": 2023,
+      "target": "Sensor gateways and industrial monitoring infrastructure",
+      "summary": "ICS malware associated with the 2023 Moscollector compromise claimed by the Blackjack group and publicly analyzed in 2024. MITRE ATT&CK records Fuxnet as S1157. Claroty assessed gateway disruption capabilities but stated that the attackers' claims and full operational impact could not be independently confirmed.\n",
+      "susceptibility": "partial",
+      "behaviors_satisfied": 1,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Productivity and Revenue",
+        "Loss of View",
+        "Damage to Property and Environment"
+      ],
+      "techniques": [
+        "T0814",
+        "T0822",
+        "T0806",
+        "T0809",
+        "T0815"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Disrupts gateway communications and remote administration services, impairing access to connected monitoring infrastructure.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "GW-01"
+          ],
+          "conjunction_assets": [
+            "GW-01"
+          ],
+          "techniques": [
+            "T0814",
+            "T0822"
+          ],
+          "impact": [
+            "Loss of Productivity and Revenue",
+            "Loss of View"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Repeatedly writes or fuzzes data over a sensor bus and can damage local storage, producing loss of sensor visibility and gateway availability.\n",
+          "satisfied": false,
+          "matched_assets": [],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0806",
+            "T0809",
+            "T0815"
+          ],
+          "impact": [
+            "Loss of View",
+            "Damage to Property and Environment"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Baseline gateway routing, remote-service and filesystem changes; alert on unauthorized destructive changes.",
+        "Monitor sensor-bus error rates and unexpected write/fuzzing patterns from gateway processes.",
+        "Keep claimed impact counts and attribution separate from independently observed telemetry."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S1157 (Fuxnet): https://attack.mitre.org/software/S1157/",
+        "Claroty Team82, 'Unpacking the Blackjack Group's Fuxnet Malware', 2024-04-12: https://claroty.com/team82/research/unpacking-the-blackjack-groups-fuxnet-malware"
+      ]
+    },
+    {
+      "id": "MP-HAVEX",
+      "name": "Havex",
+      "aliases": [
+        "Energetic Bear / Crouching Yeti campaign tooling"
+      ],
+      "first_seen_year": 2014,
+      "target": "Energy sector; OPC DA software vendors (supply chain implant)",
+      "summary": "Espionage campaign that trojanized OPC DA client installers and later used OPC scans to map industrial environments. Demonstrates discovery-through- protocol and the supply-chain risk of OT software distribution.\n",
+      "susceptibility": "full",
+      "behaviors_satisfied": 2,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of View"
+      ],
+      "techniques": [
+        "T0882",
+        "T0811",
+        "T0859"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Enumerates OPC servers and process topology through OPC DA interfaces to build an asset picture.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "HIST-01",
+            "GW-01"
+          ],
+          "conjunction_assets": [
+            "GW-01",
+            "HIST-01"
+          ],
+          "techniques": [
+            "T0882",
+            "T0811"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Establishes persistent access using valid/implanted credentials and dormant channels for later activity.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "HIST-01",
+            "EWS-01"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0859"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Inventory and log OPC browsing/enumeration; alert on unusual clients.",
+        "Verify code-signing and hashes of OT software installers (supply chain)."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S0093 (Backdoor.Oldrea; alias Havex): https://attack.mitre.org/software/S0093/",
+        "F-Secure / CrowdStrike reporting on Energetic Bear, 2014-2015"
+      ]
+    },
+    {
+      "id": "MP-INDUSTROYER",
+      "name": "Industroyer (CrashOverride)",
+      "aliases": [
+        "CrashOverride"
+      ],
+      "first_seen_year": 2016,
+      "target": "Substation control systems (IEC 60870-5-101/104, IEC 61850, OPC DA)",
+      "summary": "First malware purpose-built with native OT protocol stacks: opened breakers in a Kiev substation using protocol-native commands. Demonstrates that protocol reachability without origin authentication is sufficient for impact, with no 0-days required.\n",
+      "susceptibility": "partial",
+      "behaviors_satisfied": 1,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue",
+        "Loss of View"
+      ],
+      "techniques": [
+        "T1692",
+        "T0835",
+        "T0882",
+        "T0886"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Sends protocol-native switch/breaker open commands over IEC 104 telecontrol channels toward relays/gateways.\n",
+          "satisfied": false,
+          "matched_assets": [],
+          "conjunction_assets": [],
+          "techniques": [
+            "T1692",
+            "T0835"
+          ],
+          "impact": [
+            "Loss of Control",
+            "Loss of Productivity and Revenue"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Uses OPC DA to enumerate and interact with process control servers.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "HIST-01",
+            "GW-01"
+          ],
+          "conjunction_assets": [
+            "GW-01",
+            "HIST-01"
+          ],
+          "techniques": [
+            "T0882",
+            "T0886"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Alert on select-before-operate sequences from unauthorized controlling stations (IEC 104).",
+        "Log all telecontrol commands with origin; enforce controlling-station allowlists."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S0604 (Industroyer): https://attack.mitre.org/software/S0604/",
+        "ESET, 'Industroyer: Biggest threat to industrial control systems since Stuxnet', 2017: https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"
+      ]
+    },
+    {
+      "id": "MP-INDUSTROYER2",
+      "name": "Industroyer2",
+      "aliases": [],
+      "first_seen_year": 2022,
+      "target": "Ukrainian energy sector (IEC 60870-5-104 telecontrol)",
+      "summary": "2022 destructive attack reusing IEC 104 telecontrol to open breakers, executed directly and with wipe components. Demonstrates that years of public protocol knowledge keeps unauthenticated telecontrol a top risk.\n",
+      "susceptibility": "partial",
+      "behaviors_satisfied": 1,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue",
+        "Loss of View"
+      ],
+      "techniques": [
+        "T1692",
+        "T0835",
+        "T0831",
+        "T0814"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Issues direct breaker-opening IEC 104 commands from a compromised host inside the OT network toward protection relays.\n",
+          "satisfied": false,
+          "matched_assets": [],
+          "conjunction_assets": [],
+          "techniques": [
+            "T1692",
+            "T0835",
+            "T0831"
+          ],
+          "impact": [
+            "Loss of Control",
+            "Loss of Productivity and Revenue"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Erases evidence on compromised systems after impact (wiper behavior).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "EWS-01",
+            "HIST-01",
+            "GW-01",
+            "PLC-01",
+            "PLC-02",
+            "SIS-01"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0814"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Alert on telecontrol from hosts that are not the SCADA master.",
+        "Treat unexpected controller reconnects after loss of session as incidents."
+      ],
+      "references": [
+        "ESET, 'Industroyer2: Industroyer reloaded', 2022: https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"
+      ]
+    },
+    {
+      "id": "MP-PIPEDREAM",
+      "name": "PIPEDREAM (INCONTROLLER)",
+      "aliases": [
+        "INCONTROLLER"
+      ],
+      "first_seen_year": 2022,
+      "target": "Schneider Electric / Omron PLCs, CODESYS runtimes, ATS devices",
+      "summary": "Modular toolset (not wiper) enabling device manipulation and engineering software impersonation. Demonstrates attacker readiness: a reusable 'toolbox' that maps engineering protocols to native operations.\n",
+      "susceptibility": "full",
+      "behaviors_satisfied": 2,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of Productivity and Revenue"
+      ],
+      "techniques": [
+        "T0889",
+        "T0836",
+        "T0858",
+        "T0821"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Uses an engineering framework to interact with CODESYS-based runtimes (read/write logic and parameters).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "EWS-01"
+          ],
+          "conjunction_assets": [
+            "EWS-01"
+          ],
+          "techniques": [
+            "T0889",
+            "T0836"
+          ],
+          "impact": [
+            "Loss of Control"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Manipulates PLC state or parameters through native protocol channels once reachable (same PLC must accept logic or expose engineering).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "PLC-02"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0858",
+            "T0836",
+            "T0821"
+          ],
+          "impact": [
+            "Loss of Control",
+            "Loss of Productivity and Revenue"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Alert on engineering clients connecting from non-engineering hosts.",
+        "Detect read-heavy enumeration bursts on engineering protocols."
+      ],
+      "references": [
+        "Claroty Team82, 'An In-Depth Look into the InController (PIPEDREAM) Tool', 2022: https://www.claroty.com/blog/an-in-depth-look-into-the-incontroller-tool",
+        "Dragos, 'PIPEDREAM: Chesapeake Power Utility Threat', 2022"
+      ]
+    },
+    {
+      "id": "MP-STUXNET",
+      "name": "Stuxnet",
+      "aliases": [
+        "Operation Olympic Games"
+      ],
+      "first_seen_year": 2010,
+      "target": "Siemens SIMATIC S7 PLCs and variable frequency drives (uranium enrichment)",
+      "summary": "Landmark OT attack: sabotaged frequency drives while simultaneously spoofing operator displays so the sabotage was invisible. Demonstrates the Loss of View + Loss of Control combination and abuse of engineering channels.\n",
+      "susceptibility": "full",
+      "behaviors_satisfied": 3,
+      "behaviors_total": 3,
+      "impact_categories": [
+        "Loss of Control",
+        "Loss of View",
+        "Damage to Property and Environment"
+      ],
+      "techniques": [
+        "T0843",
+        "T0889",
+        "T0821",
+        "T0832",
+        "T0835",
+        "T0879"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Injects/renames code blocks into PLC programs via engineering channels, disguising injected blocks as framework code. Requires ONE PLC that simultaneously speaks an engineering-capable protocol and accepts remote logic (same-asset conjunction). For OpenPLC-class runtimes the engineering channel may be the native protocol itself.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "PLC-02"
+          ],
+          "conjunction_assets": [],
+          "techniques": [
+            "T0843",
+            "T0889",
+            "T0821"
+          ],
+          "impact": [
+            "Loss of Control"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Feeds operators authentic-looking process values while actual process values diverge (display spoofing / process blindfold).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "HMI-01"
+          ],
+          "conjunction_assets": [
+            "HMI-01"
+          ],
+          "techniques": [
+            "T0832"
+          ],
+          "impact": [
+            "Loss of View"
+          ]
+        },
+        {
+          "id": "B3",
+          "description": "Drives attached devices outside safe envelope (frequency manipulation) to cause physical damage over time.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "conjunction_assets": [
+            "PLC-01",
+            "PLC-02"
+          ],
+          "techniques": [
+            "T0835",
+            "T0879"
+          ],
+          "impact": [
+            "Damage to Property and Environment"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Baseline PLC block/task configuration; alert on any modification.",
+        "Independently verify drive/process values against separate instrumentation."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S0603 (Stuxnet): https://attack.mitre.org/software/S0603/",
+        "Nic Falliere, LK Cheng, Sebastien Fabre, 'W32.Stuxnet Dossier', Symantec, 2011"
+      ]
+    },
+    {
+      "id": "MP-TRITON",
+      "name": "TRITON (Trisis)",
+      "aliases": [
+        "TRISIS",
+        "HatMan"
+      ],
+      "first_seen_year": 2017,
+      "target": "Safety Instrumented Systems (Triconex safety controllers)",
+      "summary": "Malware purpose-built to reprogram safety controllers, intending to cause physical damage while safety functions are disabled. The definitive Loss of Safety scenario and the strongest argument for strict SAFETY zone isolation.\n",
+      "susceptibility": "full",
+      "behaviors_satisfied": 2,
+      "behaviors_total": 2,
+      "impact_categories": [
+        "Loss of Safety",
+        "Damage to Property and Environment"
+      ],
+      "techniques": [
+        "T0837",
+        "T0843",
+        "T0889"
+      ],
+      "behaviors": [
+        {
+          "id": "B1",
+          "description": "Reaches the safety controller over the network from a workstation in another zone (SAFETY zone is not isolated).\n",
+          "satisfied": true,
+          "matched_assets": [
+            "SIS-01"
+          ],
+          "conjunction_assets": [
+            "SIS-01"
+          ],
+          "techniques": [
+            "T0837"
+          ],
+          "impact": [
+            "Loss of Safety"
+          ]
+        },
+        {
+          "id": "B2",
+          "description": "Attempts firmware modification on the safety controller via its engineering/access channel.\n",
+          "satisfied": true,
+          "matched_assets": [
+            "SIS-01"
+          ],
+          "conjunction_assets": [
+            "SIS-01"
+          ],
+          "techniques": [
+            "T0843",
+            "T0889"
+          ],
+          "impact": [
+            "Loss of Safety",
+            "Damage to Property and Environment"
+          ]
+        }
+      ],
+      "detection_ideas": [
+        "Any traffic toward safety controllers that is not from the SIS engineering host is an incident.",
+        "Independently monitor safety function health out-of-band."
+      ],
+      "references": [
+        "MITRE ATT&CK Software S1009 (Triton): https://attack.mitre.org/software/S1009/",
+        "CISA, 'HatMan: Safety System Targeted Malware, Update B', 2019-02-27: https://www.cisa.gov/news-events/ics-advisories/icsa-18-107-02",
+        "FireEye, 'TRITON Attribution: Russian Government-Owned Lab Most Likely Built Custom Intrusion Tools', 2018-10-23: https://web.archive.org/web/20190202205824/https://www.fireeye.com/blog/threat-research/2018/10/triton-attribution-russian-government-owned-lab-most-likely-built-tools.html"
+      ]
+    }
+  ],
+  "purple_team": {
+    "simulated_actions_total": 42,
+    "would_be_detected": 5,
+    "detection_gaps": 37,
+    "zone_coverage": {
+      "Z-ENT": {
+        "kind": "IT",
+        "sensors": [
+          "network_ids"
+        ]
+      },
+      "Z-DMZ": {
+        "kind": "DMZ",
+        "sensors": [
+          "protocol_logging"
+        ]
+      },
+      "Z-OT": {
+        "kind": "OT",
+        "sensors": []
+      },
+      "Z-SAFETY": {
+        "kind": "SAFETY",
+        "sensors": []
+      }
+    },
+    "note": "Detection coverage is evaluated per technique/asset pair and requires every sensor class declared by the technique to be enabled in the asset's zone. The report lists each missing class; each technique/asset pair without complete coverage (including a technique with no declared sensor requirements) counts as one detection gap. A generic network IDS does NOT detect a PLC logic change; absence of the required sensor class is a modeled coverage gap, not an observed alert or proof that an attack was missed."
+  },
+  "recommendations": [
+    {
+      "severity": "critical",
+      "recommendation": "Enable authentication on the write/command channel and remove cross-zone reachability (gateway with strict allowlisting).",
+      "source": "finding P-CONF-001:PLC-01",
+      "standards": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)",
+        "IEC 62443-3-3 SR 5.1 (network segmentation)"
+      ]
+    },
+    {
+      "severity": "critical",
+      "recommendation": "Physically/logically isolate the SIS: no routed path from IT/DMZ/OT; engineering access only from a dedicated SIS engineering zone.",
+      "source": "finding P-NET-002",
+      "standards": [
+        "IEC 62443-3-3 SR 5.1 (network segmentation)",
+        "IEC 62443-3-3 SR 5.2 (zone boundary protection)"
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "Require authentication before any protocol session work; restrict who can open engineering sessions at the network layer.",
+      "source": "finding P-CONF-002:GW-01",
+      "standards": [
+        "IEC 62443-3-3 SR 1.2 (software process and device identification)"
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "Rotate defaults at commissioning; enforce unique per-user OT accounts.",
+      "source": "finding P-CONF-003:EWS-01",
+      "standards": [
+        "IEC 62443-3-3 SR 1.1 (human user identification and authentication)"
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "Require authenticated engineering sessions and logic integrity checks; restrict download rights to designated hosts.",
+      "source": "finding P-CONF-005:PLC-02",
+      "standards": [
+        "IEC 62443-3-3 SR 3.4 (software and information integrity)",
+        "IEC 62443-3-3 SR 1.1 (authentication)"
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "Cross-validate operator view against independent instrumentation (process-anomaly monitoring); protect operator channels with integrity controls.",
+      "source": "finding P-CONF-006:HMI-01",
+      "standards": [
+        "IEC 62443-3-3 SR 3.1 (communication integrity)"
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "IEC 62443-3-3 SR 1.1: unique managed credentials per engineering asset. IEC 62443-3-3 SR 5.2: egress filtering - station may reach only its controllers.",
+      "source": "finding VULN:VUL-EWS-ENG-SESSION",
+      "standards": [
+        "IEC 62443-3-3 SR 1.1: unique managed credentials per engineering asset.",
+        "IEC 62443-3-3 SR 5.2: egress filtering - station may reach only its controllers."
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "IEC 62443-3-3 SR 7.4: supported OS baseline for engineering assets. IEC 62443-3-3 SR 5.2: restrict remote access to the EWS to a jump host.",
+      "source": "finding VULN:VUL-EWS-LEGACY-OS",
+      "standards": [
+        "IEC 62443-3-3 SR 7.4: supported OS baseline for engineering assets.",
+        "IEC 62443-3-3 SR 5.2: restrict remote access to the EWS to a jump host."
+      ]
+    },
+    {
+      "severity": "high",
+      "recommendation": "IEC 62443-3-3 SR 1.1/SR 1.2: restrict and authenticate engineering access. Use Siemens security features (e.g. protection levels, newer firmware auth).",
+      "source": "finding VULN:VUL-S7COMM-PREAUTH",
+      "standards": [
+        "IEC 62443-3-3 SR 1.1/SR 1.2: restrict and authenticate engineering access."
+      ]
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Replace or strictly isolate EOL devices; document compensating controls.",
+      "source": "finding P-CONF-004:PLC-02",
+      "standards": [
+        "IEC 62443-3-3 SR 5.1 (network segmentation)"
+      ]
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Deploy OT-aware sensors for this zone: at minimum protocol-aware logging of write/telecontrol operations plus program-change audit on controllers.",
+      "source": "finding P-MON-001:Z-OT",
+      "standards": [
+        "IEC 62443-2-1 (security monitoring practices)",
+        "IEC 62443-3-3 SR 6.1 (audit log accessibility)"
+      ]
+    },
+    {
+      "severity": "medium",
+      "recommendation": "IEC 62443-3-3 SR 7.4: platform lifecycle - replace or compensate legacy OS. IEC 62443-3-3 SR 5.1: keep legacy hosts off cross-zone paths.",
+      "source": "finding VULN:VUL-LEGACY-OS-EXPOSED",
+      "standards": [
+        "IEC 62443-3-3 SR 7.4: platform lifecycle - replace or compensate legacy OS.",
+        "IEC 62443-3-3 SR 5.1: keep legacy hosts off cross-zone paths."
+      ]
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Prefer OPC UA (TLS + auth); harden DCOM rights where DA is mandatory. IEC 62443-3-3 SR 5.1: confine OPC DA to the DMZ/OT boundary brokers.",
+      "source": "finding VULN:VUL-OPCDA-DCOM",
+      "standards": [
+        "IEC 62443-3-3 SR 5.1: confine OPC DA to the DMZ/OT boundary brokers."
+      ]
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Correlate endpoint process and file events with approved engineering-host baselines.",
+      "source": "malware profile MP-BLACKENERGY",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Review unexpected credential access, network sniffing and lateral movement from Windows hosts.",
+      "source": "malware profile MP-BLACKENERGY",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Alert on unexpected destructive file activity and service interruption.",
+      "source": "malware profile MP-BLACKENERGY",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Preserve host, network and project-change evidence with timestamps and source identity.",
+      "source": "malware profile MP-BLACKENERGY",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Alert on Modbus writes from any host that is not the designated SCADA/HMI.",
+      "source": "malware profile MP-FROSTYGOOP",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Watch for writes to setpoint registers followed by setpoint drift.",
+      "source": "malware profile MP-FROSTYGOOP",
+      "standards": []
+    },
+    {
+      "severity": "medium",
+      "recommendation": "Baseline gateway routing, remote-service and filesystem changes; alert on unauthorized destructive changes.",
+      "source": "malware profile MP-FUXNET",
+      "standards": []
+    }
+  ],
+  "audit": {
+    "log_file": "audit-log.jsonl",
+    "head_hash": "3691e1dbb5d257fe2bc236f0eb52df4d5d0106bdfd083903cf6a5493be2ee434",
+    "chain_verified": true,
+    "plan_phases": {
+      "inventory": 1,
+      "probes": 10,
+      "vulns": 1,
+      "protocols": 1,
+      "paths": 1,
+      "techniques": 24,
+      "malware": 10,
+      "revert": 1,
+      "report": 1
+    },
+    "plan_steps": 50,
+    "state_reverted_cleanly": true,
+    "head_hash_semantics": "hash immediately before the final report_written attestation event",
+    "report_attestation_event": "report_written"
+  },
+  "assessment_manifest": {
+    "schema": "hack-the-mirror.assessment-manifest",
+    "schema_version": 1,
+    "generated_at": "2026-11-30T01:54:37Z",
+    "engine": {
+      "name": "hack-the-mirror",
+      "version": "0.3.0",
+      "python_version": "3.12.16",
+      "git_commit": null
+    },
+    "execution": {
+      "mode": "offline_read_only_simulation",
+      "protocol": "not_applicable",
+      "telemetry_format": "not_supplied",
+      "telemetry_supplied": false
+    },
+    "digest_algorithm": "sha256",
+    "inputs": [
+      {
+        "role": "simulation_twin",
+        "file_name": "water_treatment_lab.yaml",
+        "size_bytes": 6082,
+        "sha256": "bbb14d49e4d897c3bbadb9d2dfd4a2c5429ba738d051b2f6e7306ed2fec7e599"
+      }
+    ],
+    "manifest_sha256": "d190a584678b1fc0c2b4c36df0299433c3fe7285385e5d069c00ec19a396678d"
+  },
+  "assessment_report_integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "json-utf8-sorted-keys-compact-v1",
+    "sha256": "619e12695376b6d055921909a5299bbe9c1611bfc644a7ed8e30923e847e9f70"
+  }
+}

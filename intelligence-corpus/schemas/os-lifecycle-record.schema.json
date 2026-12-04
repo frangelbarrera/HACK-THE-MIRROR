@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/os-lifecycle-record.schema.json",
+  "title": "Centaurus OS Lifecycle Product Release",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lifecycle_record_id",
+    "native_record_id",
+    "source_id",
+    "dataset_id",
+    "snapshot_id",
+    "coverage_snapshot_id",
+    "product",
+    "lifecycle_policy",
+    "lifecycle_status_at_review",
+    "status_semantic_type",
+    "reviewed_at",
+    "standard_support",
+    "extended_support",
+    "source_evidence",
+    "independent_assessments",
+    "caveats",
+    "coverage_id",
+    "coverage_item_status",
+    "dataset_evidence_claim_ids",
+    "dataset_claim_scope",
+    "review_state",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "lifecycle_record_id": {
+      "type": "string",
+      "pattern": "^LR-[A-Z0-9][A-Z0-9._-]{1,120}$"
+    },
+    "native_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{1,80}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Z0-9._-]{1,100}$"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^SS-[A-Z0-9][A-Z0-9._-]{1,120}$"
+    },
+    "coverage_snapshot_id": {
+      "type": "string",
+      "pattern": "^SS-[A-Z0-9][A-Z0-9._-]{1,120}$"
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vendor",
+        "name",
+        "version",
+        "edition",
+        "channel",
+        "build",
+        "architecture"
+      ],
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "const": "UNKNOWN"
+        }
+      }
+    },
+    "lifecycle_policy": {
+      "enum": [
+        "fixed_lifecycle",
+        "modern_lifecycle",
+        "continuous_lifecycle",
+        "unknown"
+      ]
+    },
+    "lifecycle_status_at_review": {
+      "enum": [
+        "mainstream_support",
+        "extended_support",
+        "end_of_support",
+        "unknown",
+        "needs_review"
+      ]
+    },
+    "status_semantic_type": {
+      "enum": [
+        "DERIVED",
+        "UNKNOWN"
+      ]
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "standard_support": {
+      "type": "object",
+      "required": [
+        "start_date",
+        "end_date"
+      ],
+      "properties": {
+        "start_date": {},
+        "end_date": {}
+      },
+      "additionalProperties": true
+    },
+    "extended_support": {
+      "type": "object",
+      "required": [
+        "status",
+        "start_date",
+        "end_date"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "start_date": {},
+        "end_date": {}
+      },
+      "additionalProperties": true
+    },
+    "source_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "publisher",
+          "url",
+          "role",
+          "retrieved_at"
+        ],
+        "properties": {
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision_date": {},
+          "retrieved_at": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "independent_assessments": {
+      "type": "object",
+      "required": [
+        "installed_host_fact",
+        "vulnerability_applicability",
+        "exploitation_status",
+        "repository_tested_platform_support",
+        "package_set"
+      ],
+      "properties": {
+        "installed_host_fact": {
+          "const": "UNKNOWN"
+        },
+        "vulnerability_applicability": {
+          "const": "UNKNOWN"
+        },
+        "exploitation_status": {
+          "const": "UNKNOWN"
+        },
+        "repository_tested_platform_support": {
+          "const": "UNKNOWN"
+        },
+        "package_set": {
+          "const": "UNKNOWN"
+        }
+      },
+      "additionalProperties": true
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "coverage_id": {
+      "type": "string",
+      "pattern": "^COV-[A-Z0-9][A-Z0-9._-]{1,100}$"
+    },
+    "coverage_item_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_evidence_claim_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^CL-[A-Z0-9][A-Z0-9._-]{1,140}$"
+      }
+    },
+    "dataset_claim_scope": {
+      "const": "dataset_level_only; not asserted independently by each release row"
+    },
+    "review_state": {
+      "const": "REVIEW_REQUIRED"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_branch",
+        "source_commit",
+        "source_tree",
+        "source_path",
+        "source_blob_sha",
+        "coverage_source_path",
+        "coverage_source_blob_sha",
+        "normalizer_version"
+      ],
+      "properties": {
+        "source_branch": {
+          "const": "andromeda-evolution"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "source_tree": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "coverage_source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage_source_blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "normalizer_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage_statement",
+        "coverage_exhaustive_claim",
+        "not_yet_represented",
+        "installed_host_fact",
+        "vulnerability_applicability",
+        "exploitation_status"
+      ],
+      "properties": {
+        "coverage_statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage_exhaustive_claim": {
+          "const": false
+        },
+        "not_yet_represented": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "installed_host_fact": {
+          "const": "UNKNOWN"
+        },
+        "vulnerability_applicability": {
+          "const": "UNKNOWN"
+        },
+        "exploitation_status": {
+          "const": "UNKNOWN"
+        }
+      }
+    }
+  }
+}

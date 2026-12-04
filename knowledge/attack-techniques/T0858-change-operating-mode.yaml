@@ -1,0 +1,52 @@
+id: T0858
+name: Change Operating Mode
+tactic: Execution, Evasion
+description: >-
+  Adversary switches a controller between operating modes (run -> program/
+      remote maintenance) to enable logic modification or to suppress control.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - s7comm
+      - codesys
+      - modbus-tcp
+      - fins
+      attributes:
+        engineering_access_open: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - s7comm
+      - codesys
+      - fins
+      attributes:
+        unauthenticated_write: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+state_effects:
+- op: change_mode
+  params:
+    mode: PROGRAM
+detection_sensors: ['protocol_logging', 'program_change_audit']
+simulated_effects:
+- Simulated controller leaves run mode; normal control suspended.
+impact_categories: ['Loss of Control']
+chain_role: movement
+detection:
+- Alert on operating-mode transitions observed on engineering channels.
+- Baseline mode-change events; treat unplanned ones as incidents.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1/SR 1.2: authenticate and identify engineering sessions.'
+- 'IEC 62443-3-3 SR 5.1: engineering access restricted to dedicated zones.'
+references:
+- https://attack.mitre.org/techniques/T0858/

@@ -1,0 +1,31 @@
+id: T0826
+name: Loss of Availability
+tactic: Impact
+description: >-
+  Terminal impact state: a component needed for operations (gateway,
+      historian, protocol translator) is unavailable, degrading every flow
+      that depends on it. Modeled as availability loss on transit components.
+preconditions:
+- all_asset:
+  - type:
+    - GATEWAY
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- 'Simulated gateway unavailable: dependent flows lose their path.'
+impact_categories: ['Loss of Productivity and Revenue', 'Loss of View']
+chain_role: impact
+detection:
+- Monitor availability of transit components (gateways, brokers).
+- Alert on session storms targeting single-hop devices.
+mitigations:
+- 'IEC 62443-3-3 SR 7.1: denial-of-service protection.'
+- 'IEC 62443-3-3 SR 5.1: segment to bound availability blast radius.'
+references:
+- https://attack.mitre.org/techniques/T0826/

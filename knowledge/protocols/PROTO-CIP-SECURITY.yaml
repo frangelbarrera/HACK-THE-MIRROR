@@ -1,0 +1,11 @@
+id: PROTO-CIP-SECURITY
+protocol: cip-security
+name: CIP Security
+default_port: null
+authentication: CIP Security is an optional cybersecurity extension; device/profile/firmware
+  support and enablement are product- and deployment-specific.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.odva.org/technology-standards/distinct-cip-services/cip-security/
+- https://attack.mitre.org/matrices/ics/

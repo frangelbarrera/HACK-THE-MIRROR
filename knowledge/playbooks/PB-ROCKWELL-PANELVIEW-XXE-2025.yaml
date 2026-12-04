@@ -1,0 +1,14 @@
+id: PB-ROCKWELL-PANELVIEW-XXE-2025
+name: Clone-only assessment for PanelView Plus 7 ViewPoint patch state
+severity: high
+trigger:
+  - all_asset:
+      - type: [HMI]
+        vendor: [Rockwell Automation]
+        attributes: { cve_2025_9066_affected: true }
+recommend:
+  techniques: [T0814]
+rationale: >-
+  Verify exact PanelView Plus 7 series, catalog number and remediation from
+  SD1752. Review web-interface segmentation and patch state. Do not send
+  crafted XML or SOAP requests to physical HMIs.

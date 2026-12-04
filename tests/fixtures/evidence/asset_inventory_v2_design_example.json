@@ -1,0 +1,236 @@
+{
+  "schema": "htm.asset-inventory/2",
+  "generated_at": "2026-11-09T10:15:00-05:00",
+  "collection": {
+    "method": "cmdb-export",
+    "source_system": "water-plant-inventory",
+    "collected_at": "2026-11-09T10:00:00-05:00"
+  },
+  "assets": [
+    {
+      "asset_id": "PLC-01",
+      "vendor": "Siemens",
+      "product": "SIMATIC S7-1500",
+      "type": "PLC",
+      "role": "process_controller",
+      "process_function": {
+        "process_area": "Water Treatment",
+        "function": "Control chemical dosing",
+        "description": "Declared process function from the reviewed process narrative.",
+        "inputs": [
+          "flow measurement"
+        ],
+        "outputs": [
+          "dosing setpoint"
+        ],
+        "basis": "modeled"
+      },
+      "criticality": {
+        "level": "high",
+        "basis": "modeled",
+        "rationale": "The declared controller participates in chemical dosing control.",
+        "consequence_of_loss": "Loss of dosing control may impair treatment quality.",
+        "impact_dimensions": [
+          "quality",
+          "availability"
+        ]
+      },
+      "depends_on": [
+        "AIT-01"
+      ],
+      "feedback_dependencies": [],
+      "field_provenance": {
+        "asset_id": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.AssetId",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "vendor": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.Vendor",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "product": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.Product",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "type": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.AssetClass",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "role": {
+          "basis": "operator_declared",
+          "source_ref": "EngineeringInventory.Role",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "process_function": {
+          "basis": "operator_declared",
+          "source_ref": "ProcessNarrative.Function",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "criticality": {
+          "basis": "operator_declared",
+          "source_ref": "OperatorCriticalityReview.Rationale",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "depends_on": {
+          "basis": "operator_declared",
+          "source_ref": "EngineeringInventory.Dependencies",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "feedback_dependencies": {
+          "basis": "operator_declared",
+          "source_ref": "EngineeringInventory.FeedbackEdges",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        }
+      }
+    },
+    {
+      "asset_id": "AIT-01",
+      "vendor": "Endress+Hauser",
+      "product": "Water quality analyzer",
+      "type": "SENSOR",
+      "role": "process_sensor",
+      "process_function": {
+        "process_area": "Water Treatment",
+        "function": "Measure chemical concentration",
+        "description": "Declared analyzer function from the reviewed process narrative.",
+        "basis": "modeled"
+      },
+      "field_provenance": {
+        "asset_id": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.AssetId",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "vendor": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.Vendor",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "product": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.Product",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "type": {
+          "basis": "operator_declared",
+          "source_ref": "CMDB.Assets.AssetClass",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "role": {
+          "basis": "operator_declared",
+          "source_ref": "EngineeringInventory.Role",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "process_function": {
+          "basis": "operator_declared",
+          "source_ref": "ProcessNarrative.Function",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        }
+      }
+    }
+  ],
+  "communication_paths": [
+    {
+      "path_id": "PATH-001",
+      "source_asset_id": "AIT-01",
+      "destination_asset_id": "PLC-01",
+      "protocol": "modbus-tcp",
+      "transport": "TCP",
+      "port": 502,
+      "direction": "source_to_destination",
+      "description": "Operator-declared communication relationship; not an observed network flow.",
+      "field_provenance": {
+        "path_id": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.PathId",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "source_asset_id": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.SourceAsset",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "destination_asset_id": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.DestinationAsset",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "protocol": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.Protocol",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "transport": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.Transport",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "port": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.Port",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "direction": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.Direction",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        },
+        "description": {
+          "basis": "operator_declared",
+          "source_ref": "NetworkRegister.Description",
+          "method": "reviewed-cmdb-export",
+          "collected_at": "2026-11-09T10:00:00-05:00",
+          "confidence": "high"
+        }
+      }
+    }
+  ]
+}

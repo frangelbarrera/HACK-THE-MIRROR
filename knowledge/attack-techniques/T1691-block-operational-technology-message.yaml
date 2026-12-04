@@ -1,0 +1,33 @@
+id: T1691
+name: Block Operational Technology Message
+tactic: Inhibit Response Function
+description: >-
+  Adversary suppresses OT messages (commands or reports) at the boundary
+      device that brokers them, so legitimate control/reporting traffic stops
+      flowing. Modeled as availability loss on the gateway carrying OT flows.
+preconditions:
+- all_asset:
+  - type:
+    - GATEWAY
+    service_auth:
+    - none
+    service_direction:
+    - connects
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Modeled gateway stops forwarding OT messages (channel blocked).
+impact_categories: ['Loss of Control', 'Loss of View']
+chain_role: impact
+detection:
+- Alert on gateway-side session resets and message gaps.
+- Monitor end-to-end message delivery, not only link state.
+mitigations:
+- 'IEC 62443-3-3 SR 7.1: protect boundary components from abuse.'
+- 'IEC 62443-3-3 SR 1.1: authenticate gateway management.'
+references:
+- https://attack.mitre.org/techniques/T1691/

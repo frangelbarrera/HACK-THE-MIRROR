@@ -1,0 +1,47 @@
+schema_version: 1
+record_id: THREAT-OT-ADVISORY-2026-08
+title: Defensive monitoring lessons from CISA AA26-231A
+record_type: joint_advisory_summary
+published: "2026-08-19"
+reviewed_at: "2026-10-29"
+publisher: [CISA, NSA, FBI, DOE, EPA]
+source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a
+summary: >-
+  Public-sector advisory describing active targeting of Siemens S7-series PLCs
+  and broader control-system exposure. This record captures defensive themes
+  only; it does not include malware samples, exploit steps or credential material.
+defensive_observables:
+  - id: unexpected_controller_communications
+    evidence: [source_asset_identity, destination_asset_identity, protocol, operation_class, timestamp]
+    review: "Compare source role and operation class with approved engineering/SCADA baselines."
+  - id: unexpected_script_or_utility
+    evidence: [process_name, signer, hash, parent_process, host_role, timestamp]
+    review: "Verify provenance and whether the host role is approved to communicate with PLCs."
+  - id: unauthorized_project_change
+    evidence: [project_hash_before, project_hash_after, change_ticket, operator_identity, timestamp]
+    review: "Correlate controller/project changes with approved engineering work."
+  - id: weak_or_exposed_access
+    evidence: [asset_inventory, network_zone, access_policy_reference, firewall_rule_id]
+    review: "Review exposure and access policy without attempting credential guessing."
+mitigations:
+  - "Maintain model/firmware inventory and compare against current vendor advisories."
+  - "Remove direct Internet exposure and segment engineering/control zones."
+  - "Restrict controller access to authorized engineering hosts and accounts."
+  - "Monitor source-role deviations and unauthorized project changes."
+  - "Retain known-good projects and tested recovery procedures."
+execution_policy:
+  sample_included: false
+  exploit_code_included: false
+  permitted_automation: "inventory, offline logs, baselines and clone simulation"
+source_ids:
+  - CISA-ICS
+  - MITRE-ATTACK-ICS
+review:
+  status: primary_sources_cross_checked
+  confidence: high
+  caveats:
+    - This record captures defensive themes only and is not a product-specific vulnerability assessment.
+
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a
+  - https://attack.mitre.org/matrices/ics/

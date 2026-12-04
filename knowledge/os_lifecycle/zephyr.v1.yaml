@@ -1,0 +1,157 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-18'
+records:
+- id: ZEPHYR-3-7-0-LTS
+  product:
+    vendor: Zephyr Project
+    name: Zephyr RTOS 3.7.0 (LTS3)
+    version: '3.7.0'
+    edition: LTS3 (Long Term Support release, third LTS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: '2024-07-26'
+    end_date: '2029-07-27'
+    reported_end_dates:
+    - date: '2029-07-27'
+      statement: Zephyr Project documentation (docs.zephyrproject.org/latest/releases/index.html) lists Zephyr 3.7.0 (LTS3) as a currently-supported LTS release with LTS release date 2024-07-26 and EOL date 2029-07-27. The LTS policy (project/release_process.html) states LTS releases are "maintained for approximately 5 years after they were released."
+      source_url: https://docs.zephyrproject.org/latest/releases/index.html
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Zephyr LTS model has no separate End of Sale (EOS) milestone; an LTS release is maintained with security fixes for approximately 5 years from its release date, then reaches End of Life directly. standard_support spans the full LTS period (GA 2024-07-26 to EOL 2029-07-27) and there is no extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - At review (2026-11-18) the release is within its LTS window (after GA 2024-07-26, before EOL 2029-07-27), so it is in mainstream (standard) support.
+  source_evidence:
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/releases/index.html
+    role: lts_release_table_with_eol_dates_for_zephyr_3_7_0_lts3
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/project/release_process.html
+    role: lts_policy_defining_5_year_maintenance_window
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Zephyr Project LTS release only; they do not prove that any host or embedded device has this Zephyr version installed.
+  - Zephyr 3.7.0 (LTS3) is a currently-supported LTS release; at review (2026-11-18) it is within its 5-year LTS maintenance window (GA 2024-07-26, EOL 2029-07-27) — mainstream_support.
+  - The Zephyr LTS model has no separate EOS milestone; standard_support spans GA to EOL and extended_support.status is not_offered.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: ZEPHYR-2-7-6-LTS
+  product:
+    vendor: Zephyr Project
+    name: Zephyr RTOS 2.7.6 (LTS2)
+    version: '2.7.6'
+    edition: LTS2 (Long Term Support release, second LTS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2025-01-26'
+    reported_end_dates:
+    - date: '2025-01-26'
+      statement: Zephyr Project documentation (docs.zephyrproject.org/latest/releases/index.html) lists Zephyr 2.7.6 (LTS2) as a previous LTS release that has reached end-of-life, with EOL date 2025-01-26. The EOL-releases page (releases/eol_releases.html) states "End-of-life releases are no longer maintained and do not receive security fixes."
+      source_url: https://docs.zephyrproject.org/latest/releases/index.html
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Zephyr LTS model has no separate EOS milestone; an LTS release is maintained for approximately 5 years then reaches EOL directly. standard_support.end_date is set to the EOL date (2025-01-26) and there is no extended-support phase, so extended_support.status is not_offered.
+    - The LTS release (GA) date for 2.7.6 is not published in the cited table at day level; standard_support.start_date remains UNKNOWN.
+    - At review (2026-11-18) the release is past EOL (2025-01-26) — end_of_support.
+  source_evidence:
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/releases/index.html
+    role: lts_release_table_with_eol_date_for_zephyr_2_7_6_lts2_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/releases/eol_releases.html
+    role: eol_releases_page_confirming_2_7_6_end_of_life_no_security_fixes
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Zephyr Project LTS release only; they do not prove that any host or embedded device has this Zephyr version installed.
+  - Zephyr 2.7.6 (LTS2) reached End of Life on 2025-01-26; at review (2026-11-18) it is past EOL and no longer receives security fixes — end_of_support.
+  - The LTS release (GA) date is not published at day level; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: ZEPHYR-1-14-1-LTS
+  product:
+    vendor: Zephyr Project
+    name: Zephyr RTOS 1.14.1 (LTS1)
+    version: '1.14.1'
+    edition: LTS1 (Long Term Support release, first LTS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-01-01'
+    reported_end_dates:
+    - date: '2022-01-01'
+      statement: Zephyr Project documentation (docs.zephyrproject.org/latest/releases/index.html) lists Zephyr 1.14.1 (LTS1) as a previous LTS release that has reached end-of-life, with EOL date 2022-01-01. The EOL-releases page states "End-of-life releases are no longer maintained and do not receive security fixes."
+      source_url: https://docs.zephyrproject.org/latest/releases/index.html
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Zephyr LTS model has no separate EOS milestone; an LTS release is maintained for approximately 5 years then reaches EOL directly. standard_support.end_date is set to the EOL date (2022-01-01) and there is no extended-support phase, so extended_support.status is not_offered.
+    - The LTS release (GA) date for 1.14.1 is not published in the cited table at day level; standard_support.start_date remains UNKNOWN.
+    - At review (2026-11-18) the release is past EOL (2022-01-01) — end_of_support.
+  source_evidence:
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/releases/index.html
+    role: lts_release_table_with_eol_date_for_zephyr_1_14_1_lts1_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: Zephyr Project
+    url: https://docs.zephyrproject.org/latest/releases/eol_releases.html
+    role: eol_releases_page_confirming_1_14_1_end_of_life_no_security_fixes
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Zephyr Project LTS release only; they do not prove that any host or embedded device has this Zephyr version installed.
+  - Zephyr 1.14.1 (LTS1) reached End of Life on 2022-01-01; at review (2026-11-18) it is past EOL and no longer receives security fixes — end_of_support.
+  - The LTS release (GA) date is not published at day level; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.

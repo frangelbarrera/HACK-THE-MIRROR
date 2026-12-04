@@ -1,0 +1,11 @@
+id: PROTO-BACNET
+protocol: bacnet
+name: BACnet
+default_port: null
+authentication: BACnet supports multiple datalinks and object services. Record the
+  actual datalink/profile and device role; security and authorization are deployment-specific.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.ashrae.org/technical-resources/tools-apps/technical-faqs/question-51-what-is-bacnet
+- https://attack.mitre.org/matrices/ics/

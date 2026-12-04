@@ -1,0 +1,19 @@
+id: VUL-S7COMM-PREAUTH
+name: S7comm enables session setup before authentication
+severity: high
+kind: protocol
+applicability:
+  - all_asset:
+      - service_protocol: [s7comm]
+        attributes: { preauth_session: true }
+summary: >
+  S7comm (TCP 102) establishes working sessions before credential exchange,
+  allowing enumeration and some operations pre-auth. Where engineering
+  access is unrestricted this becomes a direct manipulation path.
+techniques: [T0858, T0889, T0866]
+mitigations:
+  - "IEC 62443-3-3 SR 1.1/SR 1.2: restrict and authenticate engineering access."
+  - "Use Siemens security features (e.g. protection levels, newer firmware auth)."
+references:
+  - "Siemens Industrial Security advisories (SSA portal)"
+  - "Claroty Team82 research on S7comm security features"

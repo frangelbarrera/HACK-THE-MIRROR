@@ -1,0 +1,12 @@
+id: PROTO-HART
+protocol: hart
+name: HART
+default_port: null
+authentication: HART carries digital information over 4-20mA instrumentation loops.
+  Instrument, host and gateway roles plus configuration access must be verified; protocol
+  presence is not a security finding.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.fieldcommgroup.org/technologies/hart
+- https://attack.mitre.org/matrices/ics/

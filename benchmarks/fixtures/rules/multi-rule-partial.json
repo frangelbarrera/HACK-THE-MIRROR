@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ics-program-download",
+      "signature": "OT sensor: program download to controller",
+      "protocol": "modbus-tcp",
+      "technique_id": "T0843"
+    },
+    {
+      "id": "ics-operating-mode-change",
+      "signature": "OT sensor: controller operating mode change to programming",
+      "protocol": "modbus-tcp",
+      "technique_id": "T0858"
+    },
+    {
+      "id": "ics-alarm-suppression-sid",
+      "signature_id": 40211,
+      "protocol": "modbus-tcp",
+      "technique_id": "T0878"
+    }
+  ]
+}

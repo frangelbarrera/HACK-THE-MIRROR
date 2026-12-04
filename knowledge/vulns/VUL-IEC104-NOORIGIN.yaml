@@ -1,0 +1,18 @@
+id: VUL-IEC104-NOORIGIN
+name: IEC 60870-5-104 lacks command origin authentication
+severity: high
+kind: protocol
+applicability:
+  - any_asset:
+      service_protocol: [iec-104]
+summary: >
+  IEC 104 telecontrol (TCP 2404) was not designed with origin authentication:
+  any reachable client that speaks the protocol can issue select/operate
+  sequences. The exact property abused by Industroyer and Industroyer2.
+techniques: [T1692, T0835, T0831]
+mitigations:
+  - "Strict controlling-station allowlisting and TLS-based transport security profiles where available (IEC TS 60870-5-7 applying IEC 62351-5)."
+  - "IEC 62443-3-3 SR 5.1: isolate 2404 within the station network."
+references:
+  - "IEC 60870-5-104 standard; ENTSO-E guidance on IEC 104 security"
+  - "ESET Industroyer/Industroyer2 reports"

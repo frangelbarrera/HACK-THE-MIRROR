@@ -1,0 +1,15 @@
+id: PROTO-IEC-61850-GOOSE
+protocol: iec-61850-goose
+name: IEC 61850 GOOSE
+default_port: null
+authentication: >-
+  GOOSE is a peer-to-peer substation communication profile that operates over
+  Ethernet rather than a TCP/UDP service port. IEC 62351-6 specifies security
+  mechanisms for IEC 61850 peer-to-peer profiles. Actual protection depends on
+  supported, configured and interoperable implementations; do not infer
+  authentication or integrity from VLAN membership alone.
+posture_warnings: []
+lab_event_map: []
+references:
+  - https://webstore.iec.ch/en/publication/63742
+  - https://iec61850.dvl.iec.ch/what-is-61850/technical-principles/61850-cybersecurity/

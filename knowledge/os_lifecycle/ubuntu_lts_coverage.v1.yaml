@@ -1,0 +1,46 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-07'
+exhaustive_claim: false
+record_file: ubuntu_lts.v1.yaml
+coverage_statement: >-
+  Second bounded lifecycle batch: only the Ubuntu Desktop and Ubuntu Server editions of
+  Ubuntu 22.04 LTS and Ubuntu 24.04 LTS (one record per edition) have product-specific
+  lifecycle records. Canonical publishes month-level maintenance boundaries with one
+  day-level release-notes statement for 24.04, extended coverage is subscription-dependent,
+  and the 24.04 Legacy add-on terms differ across primary sources, so normalized boundaries
+  remain NEEDS_REVIEW. This is not universal Ubuntu or OT operating-system coverage.
+  Missing releases, editions, and point releases must not be inferred from the
+  "Ubuntu LTS" family name or a host label.
+covered_records:
+- record_id: CANONICAL-UBUNTU-22-04-LTS-DESKTOP
+  product: Ubuntu 22.04 LTS (Desktop edition)
+  status: documented_with_date_review
+- record_id: CANONICAL-UBUNTU-22-04-LTS-SERVER
+  product: Ubuntu 22.04 LTS (Server edition)
+  status: documented_with_date_review
+- record_id: CANONICAL-UBUNTU-24-04-LTS-DESKTOP
+  product: Ubuntu 24.04 LTS (Desktop edition)
+  status: documented_with_date_review
+- record_id: CANONICAL-UBUNTU-24-04-LTS-SERVER
+  product: Ubuntu 24.04 LTS (Server edition)
+  status: documented_with_date_review
+not_yet_represented:
+- Other Ubuntu LTS series, including 16.04 LTS, 18.04 LTS, 20.04 LTS, and 26.04 LTS.
+- Ubuntu interim releases and their nine-month support windows.
+- Ubuntu Cloud and Ubuntu Core, which the 22.04 release notes name alongside Desktop and
+  Server, and all other WSL, cloud, and image types beyond the four edition records above.
+- Official Ubuntu flavours and derivative distributions.
+- Point-release image support windows (for example the 22.04.5 or 24.04.x image dates).
+- Ubuntu kernel and HWE series support overlap, including real-time and FIPS kernel
+  variants.
+- Per-architecture support mapping beyond the architecture list published on the
+  release-cycle page.
+- Debian stable/oldstable releases beyond the debian_stable_oldstable.v1.yaml batch
+  (13 trixie stable and 12 bookworm oldstable), plus Debian LTS and third-party ELTS
+  coverage beyond the table values quoted in that batch.
+- macOS generations beyond the macos.v1.yaml batch (macOS 15 Sequoia, 14 Sonoma,
+  13 Ventura, and 12 Monterey), plus Apple security-release timelines for older
+  generations.
+- Exact Windows Server releases and editions beyond the windows_server_2012r2_2016.v1.yaml
+  batch (2012 R2 and 2016, Standard and Datacenter editions), plus every other Windows
+  Server channel variant and edition.

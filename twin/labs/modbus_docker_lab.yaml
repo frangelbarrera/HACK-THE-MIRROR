@@ -1,0 +1,70 @@
+# Example digital twin mirroring the Docker detection lab (SIMULATION ONLY)
+#
+# This twin models the containerized Modbus demo in lab/ so you can compare
+# the engine's assessment with what your sensors observe against the real
+# container. None of these assets exist on any production network.
+meta:
+  id: modbus-docker-lab
+  name: Modbus Docker Detection Lab Twin
+  industry: generic
+  version: 0.2.0
+  simulation: true
+  description: >
+    Mirrors lab/docker-compose.yml: one validation workstation and one
+    Modbus slave with an unauthenticated write channel, isolated lab net.
+
+zones:
+  - id: Z-VAL
+    name: Validation Workstation Net
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: true
+      program_change_audit: false
+      process_anomaly: false
+      sis_monitoring: false
+  - id: Z-LAB
+    name: Isolated Lab Net (docker internal)
+    kind: OT
+    trust: 2
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: >
+      Deliberately unmonitored in this twin so the report shows the honest
+      gap; your docker logs (lab/README) act as the ground-truth sensor.
+
+assets:
+  - id: VAL-WS
+    name: Validation Client
+    type: WORKSTATION
+    zone: Z-VAL
+    ip: 172.18.0.5
+    protocols: []
+    services:
+      - { protocol: modbus-tcp, port: 1502, direction: connects }
+    description: Your validation client / sensor test host.
+
+  - id: MODBUS-SLAVE
+    name: Modbus Demo Slave (container)
+    type: PLC
+    zone: Z-LAB
+    vendor: hack-the-mirror
+    model: lab/modbus-demo
+    firmware: "0.2.0"
+    ip: 172.18.0.10
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 1502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: The containerized Modbus slave (fc 3/6/16, JSONL ground truth).
+
+connections:
+  - src: VAL-WS
+    dst: MODBUS-SLAVE
+    protocol: modbus-tcp
+    port: 1502
+    allowed: true
+    description: Validation client writes/reads registers on the lab slave.

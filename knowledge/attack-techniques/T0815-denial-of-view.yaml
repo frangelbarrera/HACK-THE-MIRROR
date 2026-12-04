@@ -1,0 +1,32 @@
+id: T0815
+name: Denial of View
+tactic: Impact
+description: >-
+  Terminal impact state: operators cannot see the process at all - the HMI
+      is unavailable, blank or unreachable - while the process may keep
+      running unobserved. Modeled as availability loss on the operator view.
+preconditions:
+- all_asset:
+  - type:
+    - HMI
+    service_auth:
+    - none
+    - password
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- 'Simulated HMI unavailable: operators have no view of the process.'
+impact_categories: ['Loss of View']
+chain_role: impact
+detection:
+- Monitor HMI availability and session drops as a safety metric.
+- Alert on connection floods targeting operator stations.
+mitigations:
+- 'IEC 62443-3-3 SR 7.1: denial-of-service protection for operator stations.'
+- 'IEC 62443-3-3 SR 5.1: limit who can reach operator stations.'
+references:
+- https://attack.mitre.org/techniques/T0815/

@@ -1,0 +1,158 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-18'
+exhaustive_claim: false
+record_file: qnx.v1.yaml
+coverage_statement: 'ICS-RTOS lifecycle batch (QNX, exhaustive for the BlackBerry/QNX published software
+  lifecycle table): 32 QNX product lifecycle records grounded in the BlackBerry/QNX primary source (lifecycle.qnx.com
+  structured GA/EOS/EOL table, which 302-redirects to qnx.software/en/developers/support-and-community/software-lifecycle).
+  Every product row in the QNX software lifecycle table now has a product-specific lifecycle record. The
+  batch spans the QNX Software Development Platform (SDP) mainline (8.0.x/7.1.x/7.0.x/6.6.x/6.5.x/6.4.x/6.3.x/6.2.x/6.1.x+6.0.x),
+  QNX Hypervisor (8.0.x/2.2.x/2.0/1.0 + for-Safety 8.0.x/2.2.x/2.0), QNX OS for Safety (8.0.x/2.2.x/2.1/2.0/1.0),
+  QNX OS for Medical (2.0/1.1), QNX OS for Automotive Safety 1.0, QNX CAR Platform 2.0 RR, QNX Neutrino
+  RTOS Safe Kernel 1.0, QNX Aviage, QNX Neutrino 2.x/1.x, QNX Phindows, QNX 4 Product Suite, and QNX 2.
+  Status distribution at review (2026-11-18): 10 mainstream_support, 4 extended_support, 18 end_of_support.
+  The 18 end_of_support records are past vendor End-of-Life — older QNX releases that remain deployed
+  in long-life industrial, automotive, aerospace, medical, and IoT systems where field replacement cycles
+  exceed vendor maintenance windows. The QNX lifecycle table models each release as Initial Availability
+  (GA) followed by End of Sale and Standard Support (EOS) and then End of Life (EOL); releases with EOS
+  = "N/A - moving directly to EOL" (the legacy 6.x/4/2/Neutrino/Aviage/Phindows rows) transition directly
+  from standard support to EOL with no extended phase, and the QNX Neutrino RTOS Safe Kernel 1.0 row states
+  EOS = "N/A - already EOL" (EOL March 16, 2016). GA dates are published at month granularity only (or
+  "Pre 2003" for legacy releases), so standard_support.start_date remains UNKNOWN for all 32 records and
+  the derivation relies on the EOS/EOL boundaries. This is exhaustive for the QNX software lifecycle table:
+  every product row is covered. Associated sub-products listed inside a row (e.g. QNX Screen 4.0.x inside
+  SDP 8.0.x, QNX Acoustics Management Platform inside SDP 7.x, QNX Momentics inside SDP 6.x) do not have
+  separate lifecycle rows in the table and are documented in the edition field of their parent record.
+  Missing releases, editions, and date granularity must not be inferred from the QNX product family name
+  or a host label.'
+covered_records:
+- record_id: BLACKBERRY-QNX-SDP-8-0-X
+  product: QNX Software Development Platform 8.0.x (version 8.0.x; SDP (includes QNX Neutrino RTOS 8 +
+    QNX Screen 4 + QNX Hypervisor 8))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-7-1-X
+  product: QNX Software Development Platform 7.1.x (version 7.1.x; SDP (includes QNX Neutrino RTOS 7.1,
+    QNX Neutrino RTOS 7.1 on AWS, QNX Neutrino )
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-6-X
+  product: QNX Software Development Platform 6.6.x (version 6.6.x; SDP (includes QNX Neutrino RTOS 6.6
+    + QNX Momentics Tool Suite 6.6))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-7-0-X
+  product: QNX Software Development Platform 7.0.x (version 7.0.x; SDP (includes QNX Acoustics Management
+    Platform 2.0/3.0, QNX Platform for ADAS 2)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-5-X
+  product: QNX Software Development Platform 6.5.x (version 6.5.x; SDP (includes QNX SDP 6.5.0 Service
+    Pack 1, QNX Platform for ADAS 1.0, QNX Platf)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-4-X
+  product: QNX Software Development Platform 6.4.x (version 6.4.x; SDP (includes QNX Neutrino Secure Kernel
+    6.4.x, QNX Momentics 6.4.x with Source/)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-3-X
+  product: QNX Software Development Platform 6.3.x (version 6.3.x; SDP (includes all associated Technology
+    Development Kits (TDKs), Board Support P)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-2-X
+  product: QNX Software Development Platform 6.2.x (version 6.2.x; SDP (includes all associated Board
+    Support Packages (BSPs), QNX Momentics 6.2.x )
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-8-0-X
+  product: QNX Hypervisor for Safety 8.0.x (version 8.0.x; Hypervisor for Safety (includes associated
+    QNX Advanced Virtualization Framework)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-SAFETY-8-0-X
+  product: QNX OS for Safety 8.0.x (version 8.0.x; Safety-certified RTOS (IEC 61508 / ISO 26262 SIL4-capable;
+    standalone safety OS))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-8-0-X
+  product: QNX Hypervisor 8.0.x (version 8.0.x; Hypervisor (type-1 virtualization partitioning; part of
+    QNX SDP 8.0.x bundle but)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-2-2-X
+  product: QNX Hypervisor for Safety 2.2.x (version 2.2.x; Hypervisor for Safety (includes associated
+    QNX Advanced Virtualization Framework)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-2-2-X
+  product: QNX Hypervisor 2.2.x (version 2.2.x; Hypervisor (includes associated QNX Advanced Virtualization
+    Frameworks, QNX Cabi)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-2-X
+  product: QNX OS for Safety 2.2.x (version 2.2.x; Safety-certified RTOS (includes QNX Filesystem for
+    Safety 1.x, QNX OS for Safety)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-2-0
+  product: QNX Hypervisor for Safety 2.0 (version 2.0; Hypervisor for Safety (includes associated QNX
+    Advanced Virtualization Framework)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-1
+  product: QNX OS for Safety 2.1 (version 2.1; Safety-certified RTOS (includes QNX Black Channel Communications
+    Technology 1.0))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-MEDICAL-2-0
+  product: QNX OS for Medical 2.0 (version 2.0; Medical-certified RTOS (IEC 62304 medical-device software
+    lifecycle; standalone )
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-2-0
+  product: QNX Hypervisor 2.0 (version 2.0; Hypervisor (includes associated QNX Advanced Virtualization
+    Frameworks))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-0
+  product: QNX OS for Safety 2.0 (version 2.0; Safety-certified RTOS (standalone safety OS))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-HYPERVISOR-1-0
+  product: QNX Hypervisor 1.0 (version 1.0; Hypervisor (includes associated QNX Advanced Virtualization
+    Frameworks))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-SAFETY-1-0
+  product: QNX OS for Safety 1.0 (version 1.0; Safety-certified RTOS (standalone safety OS))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-AUTOMOTIVE-SAFETY-1-0
+  product: QNX OS for Automotive Safety 1.0 (version 1.0; Automotive safety RTOS (ISO 26262 ASIL-D-capable;
+    standalone automotive safety O)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-OS-FOR-MEDICAL-1-1
+  product: QNX OS for Medical 1.1 (version 1.1; Medical-certified RTOS (IEC 62304; standalone medical
+    OS))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-CAR-PLATFORM-2-0-RR
+  product: QNX CAR Platform 2.0 RR (version 2.0 RR; Connected vehicle platform (Reference Release for
+    in-cabin infotainment + connec)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-SDP-6-1-X-AND-6-0-X
+  product: QNX SDP 6.1.x and 6.0.x (version 6.1.x and 6.0.x; SDP (includes QNX Realtime Platform 6.x,
+    QNX Cross Development Kit 6.x, QNX Deve)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-AVIAGE
+  product: QNX Aviage (version all; Aviation acoustic middleware suite (includes Aviage Acoustic Processing
+    Kits and)
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-NEUTRINO-2-X
+  product: QNX Neutrino 2.x (version 2.x; Legacy Neutrino RTOS (and associated products))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-NEUTRINO-1-X
+  product: QNX Neutrino 1.x (version 1.x; Legacy Neutrino RTOS (and associated products))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-PHINDOWS
+  product: QNX Phindows (version all; Windows-based remote Photon GUI client (legacy remote-display product))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-4-PRODUCT-SUITE
+  product: QNX 4 Product Suite (version 4; Legacy QNX 4 OS suite (including Photon microGUI for QNX 4))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-2
+  product: QNX 2 (version 2; Legacy QNX 2 OS (pre-Neutrino microkernel era))
+  status: documented_with_date_review
+- record_id: BLACKBERRY-QNX-NEUTRINO-RTOS-SAFE-KERNEL-1-0
+  product: QNX Neutrino RTOS Safe Kernel 1.0 (version 1.0; Safety-certified kernel (standalone safety-certified
+    Neutrino kernel; lifecycle )
+  status: documented_with_date_review
+not_yet_represented:
+- 'No standalone lifecycle rows remain unrepresented in the QNX software lifecycle table (exhaustive_claim:
+  true). Associated sub-products (QNX Screen, QNX Acoustics Management Platform, QNX Momentics, QNX Platform
+  for ADAS, QNX Platform for Instrument Clusters, QNX Multimedia Suite, QNX Web Browser, QNX SDK for Smartphone
+  Connectivity, QNX Speech Framework, QNX Cabin, QNX Black Channel Communications Technology, QNX Filesystem
+  for Safety, QNX Advanced Virtualization Frameworks) do not have separate lifecycle-table rows; they
+  are bundled into their parent product''s row and documented in the edition field. A host label naming
+  such a sub-product must be mapped to its parent QNX product lifecycle record, not inferred as a standalone
+  lifecycle.'

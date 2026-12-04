@@ -1,0 +1,26 @@
+id: VUL-OBSOLETE-TLS
+name: Obsolete TLS/SSL protocol versions still offered
+severity: medium
+kind: configuration
+applicability:
+  - all_asset:
+      - service_protocol: [ssl-v3, sslv3, tls-1.0, tls1.0, tls-1.1, tls1.1]
+        reachable_from_zone_kind: [IT, DMZ]
+summary: >-
+  A service still offers obsolete SSL/TLS protocol versions (SSL v3, TLS 1.0,
+  TLS 1.1) that RFC 8996 formally deprecates. This is an exposure and hygiene
+  condition of inadequate encryption strength (CWE-326, with CWE-327 covering
+  the protocol/cipher choice), not a confirmed vulnerability, and no CVE is
+  implied. The predicate fires only when a modeled asset declares one of the
+  listed legacy protocol names on a service reachable from IT or DMZ; it does
+  not inspect certificates, cipher suites, or negotiated versions. Version
+  applicability of any vendor advisory remains UNKNOWN without the exact
+  software version, and no ATT&CK for ICS technique IDs are attached because
+  the attack-techniques registry is OT-scoped.
+techniques: []
+mitigations:
+  - "Disable SSL v3, TLS 1.0, and TLS 1.1; default to TLS 1.3 and allow TLS 1.2 only as a documented, time-boxed exception."
+  - "Track protocol and certificate configuration as configuration items and re-review them on every change."
+references:
+  - "OWASP Transport Layer Security Cheat Sheet (active successor of the deprecated Transport Layer Protection sheet): https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+  - "CWE-326: Inadequate Encryption Strength: https://cwe.mitre.org/data/definitions/326.html"

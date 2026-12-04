@@ -1,0 +1,33 @@
+id: T0852
+name: Screen Capture
+tactic: Collection
+description: >-
+  Adversary captures operator screens (HMI contents) to observe process
+      state and operator behavior. Modeled as collection from reachable HMIs
+      with open access.
+preconditions:
+- all_asset:
+  - type:
+    - HMI
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: screen_contents
+detection_sensors: ['protocol_logging', 'network_ids']
+simulated_effects:
+- Operator screen contents collected in the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on remote-view/capture sessions to operator stations.
+- Restrict HMI remote access to jump hosts.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate operator station access.'
+- 'IEC 62443-3-3 SR 5.2: bound cross-zone access to operator stations.'
+references:
+- https://attack.mitre.org/techniques/T0852/

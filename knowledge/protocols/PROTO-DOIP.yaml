@@ -1,0 +1,68 @@
+# Protocol catalog: DoIP — Diagnostics over Internet Protocol (ISO 13400)
+#
+# Declarative, defensive documentation of the in-vehicle DoIP diagnostic
+# transport. This record documents protocol security properties only; it does
+# NOT identify any deployed vehicle or ECU, and contains NO diagnostic command
+# sequences, payload-byte recipes, or operational intrusion procedures.
+# Posture warnings describe modeled conditions that ENABLE adversary technique
+# candidates.
+id: PROTO-DOIP
+protocol: doip
+name: DoIP (ISO 13400)
+default_port: null
+authentication: >-
+  Optional. DoIP (ISO 13400) carries UDS (ISO 14229) diagnostic traffic over
+  TCP/IP and UDP/IP. ISO 13400-2 assigns the well-known TCP and UDP port
+  13400 for DoIP entity discovery and communication (recorded here in text
+  rather than as default_port because the in-vehicle-protocol index
+  knowledge/intelligence/protocols.yaml does not yet carry a DOIP entry;
+  registering DOIP=13400 there requires a registered source_id and an
+  automotive_diagnostics domain-vocabulary entry, tracked as a follow-up).
+  The protocol defines a vehicle-side DoIP entity identity and an optional
+  entity authentication /
+  verification process, but baseline DoIP provides no mandatory transport-layer
+  confidentiality or integrity; TLS protection of the DoIP TCP connection is
+  optional and deployment-specific. A DoIP entity that accepts external TCP
+  connections without authentication or allowlisting is the modeled
+  precondition for the warnings below. Do not infer that any diagnostic
+  function is reachable or accepted from the open port alone; service_auth and
+  reachability must be modeled per twin.
+posture_warnings:
+  - id: PW-DOIP-NOAUTH
+    condition:
+      - all_asset:
+          - service_protocol: [doip]
+            service_auth: [none]
+    enables: [T1693, T0889, T0821, T0816]
+    note: >-
+      A DoIP entity modeled with service_auth=none represents a diagnostic
+      transport listener that accepts TCP/13400 connections without
+      authentication. Because DoIP carries UDS, the same reprogramming,
+      program-modification, controller-tasking and reset services as UDS apply:
+      modify-firmware (T1693), modify-program (T0889), modify-controller-
+      tasking (T0821) and device-restart/shutdown (T0816) are candidate
+      techniques. This is a candidate mapping from the protocol's service
+      model, not an observation that a specific ECU accepts reprogramming;
+      boot-time integrity verification, signature checks, and entity
+      authentication may constrain effective impact and are unknown unless
+      separately modeled.
+  - id: PW-DOIP-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [doip]
+            service_auth: [none]
+          - reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0831, T0827, T0879, T0880]
+    note: >-
+      Additionally requires a modeled topology path from an IT or DMZ zone onto
+      the DoIP TCP/13400 listener (e.g. via an exposed in-vehicle Ethernet
+      switch port reachable from a telematics, Wi-Fi, or external test-equipment
+      interface). The path is model-derived. VLAN segmentation, firewalls/ACLs,
+      entity authentication, and connector exposure may constrain effective
+      reachability; their presence or absence is unknown unless separately
+      modeled. Technique mappings are candidates, not proof of impact.
+references:
+  - "https://www.iso.org/standard/53765.html"
+  - "https://www.iso.org/standard/53766.html"
+  - "https://www.iso.org/standard/68424.html"
+  - "https://attack.mitre.org/matrices/ics/"

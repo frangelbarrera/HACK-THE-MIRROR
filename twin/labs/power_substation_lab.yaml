@@ -1,0 +1,111 @@
+# Example digital twin: power substation (SIMULATION ONLY)
+#
+# Simulated transmission substation with a control center and a station
+# network. Unlike the water treatment lab, this twin HAS monitoring coverage,
+# so the purple-team analysis will show detections instead of gaps for most
+# simulated techniques. None of these assets exist on any real network.
+meta:
+  id: power-substation-twin
+  name: Power Substation Digital Twin (Example Lab)
+  industry: energy
+  version: 0.1.0
+  simulation: true
+  description: >
+    Simulated substation: control center speaks IEC 60870-5-104 to a station
+    gateway that drives protection relays. Partial monitoring coverage.
+
+zones:
+  - id: Z-CC
+    name: Control Center
+    kind: IT
+    trust: 2
+    monitoring:
+      network_ids: true
+      protocol_logging: true
+    description: SCADA control center with telegrams logged.
+  - id: Z-STATION
+    name: Substation Automation Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: true
+      protocol_logging: true
+    description: Station bus with gateway and protection relays.
+
+assets:
+  - id: SCADA-CC
+    name: SCADA Master
+    type: SERVER
+    zone: Z-CC
+    vendor: SimVendor
+    model: GridMaster
+    firmware: "9.0"
+    ip: 10.5.10.10
+    protocols: [iec-104]
+    services:
+      - { protocol: iec-104, port: 2404, auth: none, direction: connects }
+    attributes: {}
+    description: Sends simulated telecontrol commands.
+
+  - id: GW-104
+    name: Substation Gateway
+    type: GATEWAY
+    zone: Z-STATION
+    vendor: SimVendor
+    model: SubGate 104
+    firmware: "2.6"
+    ip: 10.6.20.20
+    protocols: [iec-104]
+    services:
+      - { protocol: iec-104, port: 2404, auth: none, direction: listens }
+      - { protocol: iec-104, port: 2404, auth: none, direction: connects }
+    attributes:
+      preauth_session: true
+    description: Terminates IEC 104 from control center, forwards to relays.
+
+  - id: RELAY-01
+    name: Protection Relay Feeder 1
+    type: RTU
+    zone: Z-STATION
+    vendor: SimVendor
+    model: ProtRelay R1
+    firmware: "5.5"
+    ip: 10.6.20.31
+    protocols: [iec-104]
+    services:
+      - { protocol: iec-104, port: 2404, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: Simulated feeder protection relay (accepts commands from gateway).
+
+  - id: RELAY-02
+    name: Protection Relay Feeder 2
+    type: RTU
+    zone: Z-STATION
+    vendor: SimVendor
+    model: ProtRelay R1
+    firmware: "5.5"
+    ip: 10.6.20.32
+    protocols: [iec-104]
+    services:
+      - { protocol: iec-104, port: 2404, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: Simulated feeder protection relay (accepts commands from gateway).
+
+connections:
+  - src: SCADA-CC
+    dst: GW-104
+    protocol: iec-104
+    port: 2404
+    allowed: true
+  - src: GW-104
+    dst: RELAY-01
+    protocol: iec-104
+    port: 2404
+    allowed: true
+  - src: GW-104
+    dst: RELAY-02
+    protocol: iec-104
+    port: 2404
+    allowed: true

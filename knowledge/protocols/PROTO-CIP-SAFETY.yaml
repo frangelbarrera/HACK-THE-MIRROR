@@ -1,0 +1,12 @@
+id: PROTO-CIP-SAFETY
+protocol: cip-safety
+name: CIP Safety
+default_port: null
+authentication: CIP Safety provides functional-safety communication mechanisms. Safety
+  properties are not cybersecurity authentication or confidentiality and must not
+  be treated as such.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.odva.org/technology-standards/distinct-cip-services/cip-safety/
+- https://attack.mitre.org/matrices/ics/

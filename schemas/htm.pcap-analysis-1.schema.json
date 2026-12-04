@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.pcap.analysis:1",
+  "title": "HACK-THE-MIRROR Offline PCAP Analysis v1",
+  "description": "Bounded, offline TShark packet metadata and deterministic five-tuple aggregation. No asset identity or application protocol is inferred.",
+  "type": "object",
+  "required": [
+    "schema",
+    "source",
+    "parser",
+    "sandbox",
+    "field_occurrence_policy",
+    "completeness",
+    "packets",
+    "flows"
+  ],
+  "properties": {
+    "schema": {
+      "const": "htm.pcap.analysis/1"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "parser": {
+      "$ref": "#/$defs/parser"
+    },
+    "sandbox": {
+      "$ref": "#/$defs/sandbox"
+    },
+    "field_occurrence_policy": {
+      "const": "all_tshark_occurrences_with_comma_aggregator"
+    },
+    "completeness": {
+      "$ref": "#/$defs/completeness"
+    },
+    "packets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/packet"
+      },
+      "maxItems": 100000
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      },
+      "maxItems": 20000
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "kind",
+        "sha256",
+        "size_bytes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "operator_supplied_offline_capture"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 52428800
+        }
+      },
+      "additionalProperties": false
+    },
+    "parser": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "fields_schema"
+      ],
+      "properties": {
+        "id": {
+          "const": "tshark_offline_fields"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fields_schema": {
+          "const": "htm.pcap.fields/1"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sandbox": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "resource_limiter_version",
+        "network_isolated",
+        "user_namespace_required",
+        "capabilities_dropped",
+        "input_read_only",
+        "address_space_limit_bytes",
+        "cpu_limit_seconds",
+        "wall_limit_seconds",
+        "cgroup_v2_enforced",
+        "memory_limit_bytes",
+        "memory_swap_limit_bytes",
+        "task_limit_count"
+      ],
+      "properties": {
+        "id": {
+          "const": "bubblewrap+prlimit+cgroupv2"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "network_isolated": {
+          "const": true
+        },
+        "user_namespace_required": {
+          "const": true
+        },
+        "capabilities_dropped": {
+          "const": true
+        },
+        "input_read_only": {
+          "const": true
+        },
+        "address_space_limit_bytes": {
+          "const": 536870912
+        },
+        "cpu_limit_seconds": {
+          "const": 16
+        },
+        "wall_limit_seconds": {
+          "const": 15
+        },
+        "cgroup_v2_enforced": {
+          "const": true,
+          "description": "True only when a per-invocation delegated cgroup v2 job applied and verified memory.max, memory.swap.max, pids.max and memory.oom.group before the parser started."
+        },
+        "memory_limit_bytes": {
+          "const": 536870912
+        },
+        "memory_swap_limit_bytes": {
+          "const": 0
+        },
+        "task_limit_count": {
+          "const": 64
+        },
+        "resource_limiter_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "additionalProperties": false
+    },
+    "completeness": {
+      "type": "object",
+      "required": [
+        "complete",
+        "parser_complete",
+        "flow_aggregation_complete",
+        "packet_limit",
+        "flow_limit",
+        "packets_emitted",
+        "packets_seen",
+        "packets_aggregated",
+        "ungroupable_packets",
+        "flows_emitted",
+        "truncation_causes"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "parser_complete": {
+          "type": "boolean"
+        },
+        "flow_aggregation_complete": {
+          "type": "boolean"
+        },
+        "packet_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "flow_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "packets_emitted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "packets_seen": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "packets_aggregated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "ungroupable_packets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "flows_emitted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "truncation_causes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "packet_limit_exceeded",
+              "flow_limit_exceeded"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "address",
+        "ip_version",
+        "port"
+      ],
+      "properties": {
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 45
+        },
+        "ip_version": {
+          "enum": [
+            4,
+            6
+          ]
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "required": [
+        "packet_number",
+        "field_occurrence_policy",
+        "timestamp_epoch",
+        "frame_length_bytes",
+        "dissector_protocol_stack",
+        "ethernet_source",
+        "ethernet_destination",
+        "ipv4_source",
+        "ipv4_source_occurrences",
+        "ipv4_destination",
+        "ipv4_destination_occurrences",
+        "ipv6_source",
+        "ipv6_source_occurrences",
+        "ipv6_destination",
+        "ipv6_destination_occurrences",
+        "ambiguous_ip_occurrences",
+        "transport",
+        "source_port",
+        "destination_port",
+        "tcp_source_port",
+        "tcp_source_port_occurrences",
+        "tcp_destination_port",
+        "tcp_destination_port_occurrences",
+        "udp_source_port",
+        "udp_source_port_occurrences",
+        "udp_destination_port",
+        "udp_destination_port_occurrences",
+        "ambiguous_transport_occurrences"
+      ],
+      "properties": {
+        "packet_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "field_occurrence_policy": {
+          "const": "all_tshark_occurrences_with_comma_aggregator"
+        },
+        "timestamp_epoch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_length_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dissector_protocol_stack": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ethernet_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ethernet_destination": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipv4_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipv4_source_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ipv4_destination": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipv4_destination_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ipv6_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipv6_source_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ipv6_destination": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipv6_destination_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ambiguous_ip_occurrences": {
+          "type": "boolean"
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp",
+            "multiple",
+            null
+          ]
+        },
+        "source_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "destination_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "tcp_source_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "tcp_source_port_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "tcp_destination_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "tcp_destination_port_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "udp_source_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "udp_source_port_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "udp_destination_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "udp_destination_port_occurrences": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "ambiguous_transport_occurrences": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "flow_id",
+        "transport",
+        "endpoint_a",
+        "endpoint_b",
+        "packets_a_to_b",
+        "packets_b_to_a",
+        "bytes_a_to_b",
+        "bytes_b_to_a",
+        "packet_count",
+        "byte_count",
+        "first_timestamp_epoch",
+        "last_timestamp_epoch",
+        "packet_number_at_first_timestamp",
+        "packet_number_at_last_timestamp",
+        "first_seen_packet_number",
+        "last_seen_packet_number",
+        "first_dissector_protocol_stack",
+        "packets_with_different_protocol_stack"
+      ],
+      "properties": {
+        "flow_id": {
+          "type": "string",
+          "pattern": "^flow:[a-f0-9]{24}$"
+        },
+        "transport": {
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "endpoint_a": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "endpoint_b": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "packets_a_to_b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packets_b_to_a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_a_to_b": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_b_to_a": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packet_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_timestamp_epoch": {
+          "type": "number",
+          "minimum": 0
+        },
+        "last_timestamp_epoch": {
+          "type": "number",
+          "minimum": 0
+        },
+        "packet_number_at_first_timestamp": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "packet_number_at_last_timestamp": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_seen_packet_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last_seen_packet_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_dissector_protocol_stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packets_with_different_protocol_stack": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

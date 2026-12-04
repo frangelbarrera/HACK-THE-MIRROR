@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "9modbus-write",
+      "signature": "ET ICS Modbus single write coil/in register observed",
+      "protocol": "modbus-tcp",
+      "technique_id": "T0835"
+    }
+  ]
+}

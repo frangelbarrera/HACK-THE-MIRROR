@@ -1,0 +1,12 @@
+id: PROTO-PROFIBUS-DP
+protocol: profibus-dp
+name: PROFIBUS DP
+default_port: null
+authentication: Fieldbus profile requiring exact medium and topology. IP ports do
+  not identify a PROFIBUS segment; gateway and engineering-device boundaries must
+  be modeled separately.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.profibus.com/download/profibus-standard-dp-specification
+- https://attack.mitre.org/matrices/ics/

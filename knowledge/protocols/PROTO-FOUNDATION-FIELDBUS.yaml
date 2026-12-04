@@ -1,0 +1,11 @@
+id: PROTO-FOUNDATION-FIELDBUS
+protocol: foundation-fieldbus
+name: FOUNDATION Fieldbus
+default_port: null
+authentication: FOUNDATION Fieldbus has distinct H1 and HSE profiles and physical/media
+  requirements. Record the exact profile and host/gateway role.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.fieldcommgroup.org/technologies/foundation-fieldbus
+- https://attack.mitre.org/matrices/ics/

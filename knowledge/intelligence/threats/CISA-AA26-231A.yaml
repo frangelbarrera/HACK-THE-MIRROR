@@ -1,0 +1,49 @@
+schema_version: 1
+record_id: CISA-AA26-231A
+title: Defending Against an Active Threat to Siemens S7 Series PLCs
+record_type: defensive_advisory_summary
+published: "2026-08-19"
+reviewed_at: "2026-10-29"
+publisher:
+  - CISA
+  - NSA
+  - FBI
+  - DOE
+  - EPA
+source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a
+summary: >-
+  This joint advisory discusses active targeting of Siemens S7-series PLCs and
+  broader risks for industrial control environments. Its defensive lessons include
+  asset inventory, access hardening, network segmentation, source-role-aware
+  monitoring and integrity checks for engineering projects. Consult the full
+  advisory for the detailed observations and product-specific recommendations.
+defensive_priorities:
+  - Maintain an accurate inventory of PLC models, firmware and network exposure.
+  - Keep PLCs off the public Internet and separate engineering access from other zones.
+  - Review access controls and remove default or unnecessary access.
+  - Monitor whether communication source roles and operation patterns match approved baselines.
+  - Preserve known-good engineering projects and review unexpected changes.
+  - Treat scripts and utilities that access controller data according to approved change control.
+related_techniques:
+  - T0846
+  - T1694
+  - T0835
+  - T0836
+  - T0889
+  - T1701
+execution_policy:
+  malware_or_exploit_code_included: false
+  automatic_device_actions: false
+  safe_use: inventory, logs, defensive baseline checks and clone-only simulation
+source_ids:
+  - CISA-ICS
+  - MITRE-ATTACK-ICS
+review:
+  status: primary_sources_cross_checked
+  confidence: high
+  caveats:
+    - This is a defensive advisory summary; product-specific applicability requires the full advisory and vendor evidence.
+
+references:
+  - https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a
+  - https://attack.mitre.org/matrices/ics/

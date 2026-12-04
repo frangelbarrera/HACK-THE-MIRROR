@@ -1,0 +1,58 @@
+# Protocol catalog: CAN / CAN-FD (ISO 11898)
+#
+# Declarative, defensive documentation of the in-vehicle CAN data link layer.
+# This record documents protocol security properties only; it does NOT identify
+# any deployed vehicle or ECU, and contains no bus-attack tooling, frame
+# recipes, arbitration exploits, or operational intrusion procedures.
+# Posture warnings describe modeled conditions that ENABLE adversary technique
+# candidates; they never describe how to exploit a vehicle.
+id: PROTO-CAN
+protocol: can
+name: CAN / CAN-FD (ISO 11898)
+default_port: null
+authentication: >-
+  None by design. ISO 11898 (CAN 2.0A/B and CAN FD) is a multi-master broadcast
+  bus using CSMA/CR (collision resolution via non-destructive bitwise arbitration) on the identifier
+  field; the data link layer provides no cryptographic origin authentication,
+  no message integrity, and no confidentiality. Any ECU physically or logically
+  attached to the bus segment may arbitrate and transmit frames, and every node
+  on the segment receives every frame. CAN FD (ISO 11898-1:2015) raises the
+  payload and bit-rate but preserves the same trust model. Authentication,
+  segmentation, and gateway isolation are deployment facts (e.g. security
+  gateways, ID allowlists, message authentication codes such as AUTOSAR
+  SecOC) and must be modeled separately; their presence or absence is unknown
+  unless evidenced per twin. Do not infer write or injection capability from
+  protocol presence alone.
+posture_warnings:
+  - id: PW-CAN-NOAUTH-BUS
+    condition:
+      - all_asset:
+          - service_protocol: [can]
+            service_auth: [none]
+    enables: [T1692, T0831, T0827]
+    note: >-
+      CAN carries no protocol-native origin authentication; on a twin-modeled
+      bus segment with service_auth=none, unauthorized-message (T1692),
+      manipulation-of-control (T0831) and loss-of-control (T0827) become
+      candidate techniques. This is a candidate mapping derived from the
+      protocol's trust model, not an observation that any frame is accepted by
+      a given ECU; ECU-side validation, SecOC, and gateway policy may constrain
+      effective impact and are unknown unless separately modeled.
+  - id: PW-CAN-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [can]
+            service_auth: [none]
+          - reachable_from_zone_kind: [IT, DMZ]
+    enables: [T0827, T0879, T0880]
+    note: >-
+      Additionally requires a modeled topology path from an IT or DMZ zone
+      (e.g. exposed telematics, OBD-II diagnostic link, or a bridging gateway)
+      onto the CAN segment. The path is model-derived. Gateway policy,
+      firewalls/ACLs, and physical separation may constrain effective
+      reachability; their presence or absence is unknown unless separately
+      modeled. Technique mappings are candidates, not proof of impact.
+references:
+  - "https://www.iso.org/standard/63648.html"
+  - "https://www.iso.org/standard/85120.html"  # ISO 11898-2:2024 (CAN-FD physical layer + SIC mode). REVIEW_REQUIRED: the previously cited csnumber 72339 could not be verified as ISO 11898-2 (iso.org blocks automated access); replaced with the canonical current edition confirmed via search.
+  - "https://attack.mitre.org/matrices/ics/"

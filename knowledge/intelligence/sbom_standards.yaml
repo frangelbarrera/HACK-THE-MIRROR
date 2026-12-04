@@ -1,0 +1,305 @@
+schema_version: 1
+reviewed_at: "2026-11-18"
+policy:
+  declarative_and_defensive_only: true
+  no_exploit_code_no_payloads_no_credentials: true
+  unverified_facts_remain_unknown: true
+  sbom_does_not_authorize_active_testing_or_execution: true
+  promotion_to_curated_knowledge_requires_separate_review: true
+notes: >
+  Consolidation record for the SBOM cross-sector research leg of the
+  andromeda-evolution branch. This file is a standards/attestation/policy
+  landscape index, NOT a vulnerability or product record. Every entry
+  carries a primary source URL opened on 2026-11-18. Where a briefing
+  assumption about a version or date was found to be incorrect, the
+  correction is recorded explicitly in the `correction` field and the
+  evidence_ledger claim cited under `evidence_ref`. Volume / adoption
+  metrics are recorded as `unknown` rather than fabricated. See
+  research/cti/cross-sector/sbom/catalogue.yaml for the
+  full catalogue entries and research/cti/cross-sector/sbom/evidence_ledger.jsonl
+  for the per-claim evidence trail.
+sbom_standards:
+  - id: SPDX
+    name: SPDX (Software Package Data Exchange)
+    publisher: SPDX (Linux Foundation) / ISO/IEC
+    canonical_url: https://spdx.dev/specifications/
+    iso_standard: ISO/IEC 5962:2021
+    iso_publication_date: "2021-09-09"
+    current_spec_version: SPDX 3.0.1
+    current_spec_release_date: "2024-12-17"
+    prior_major_release: SPDX 3.0 (2024-04-15)
+    license: Community Specification License 1.0 (Community-Spec-1.0); pre-existing portions CC-BY-3.0
+    license_evidence_url: https://raw.githubusercontent.com/spdx/spdx-spec/development/v3.0.1/LICENSE
+    captures: component list, license/copyright, file/package/SNSP relationships, security references; SPDX 3.0 adds build/provenance and VEX use cases
+    evidence_ref: CL-SPDX-ISO-5962-2021
+    correction: >
+      ISO/IEC 5962:2021 corresponds to the SPDX 2.2.x lineage submitted to ISO
+      in 2021. SPDX 3.0.1 (2024-12-17) is the current SPDX specification but is
+      NOT yet a published ISO standard; ISO/IEC PRF 5962 (iso.org/standard/93810.html)
+      is the in-process draft for SPDX 3.0.
+  - id: CYCLONEDX
+    name: CycloneDX
+    publisher: OWASP Foundation / Ecma International TC54
+    canonical_url: https://cyclonedx.org/specification/overview/
+    ecma_standard: ECMA-424
+    ecma_publication_date: "2025-12-10"
+    current_spec_version: CycloneDX 1.7
+    current_spec_release_date: "2025-10-21"
+    prior_release: CycloneDX 1.6 (2024-04-09)
+    license: Apache-2.0 (specification repository)
+    license_evidence_url: https://raw.githubusercontent.com/CycloneDX/specification/master/LICENSE
+    captures: full-stack BOM (SBOM, HBOM, CBOM, OBOM, SaaSBOM, VDR, VEX); purl/cpe/swid/hashes per component; cryptographic bill of materials (1.6+)
+    evidence_ref: CL-CYCLONEDX-1-7-CURRENT
+    correction: >
+      The briefing assumption that CycloneDX 1.6 is current is incorrect.
+      CycloneDX 1.7 (2025-10-21) is the current spec version. CycloneDX is also
+      now an Ecma International standard (ECMA-424, published 2025-12-10), not
+      OWASP-only. This supersedes the master-catalogue CYCLONEDX-SPEC entry
+      (added 2026-11-16) which recorded only up to v1.6.
+  - id: SWID
+    name: SWID (Software Identification Tags)
+    publisher: ISO/IEC / IETF (CoSWID)
+    canonical_url: https://www.iso.org/standard/65666.html
+    iso_standard: ISO/IEC 19770-2:2015
+    ietf_concise_form: RFC 9393 (CoSWID, June 2023)
+    license: IETF RFC text (IETF Trust); ISO standard copyright (purchase required)
+    captures: per-instance software identity tags (XML per ISO; CBOR/JSON per RFC 9393); optional swid object inside CycloneDX components
+    evidence_ref: CL-SWID-COSWID-RFC9393
+    limitations: No public SWID dataset/registry exists; tags are emitted per-instance by vendors. ISO 19770-2:2015 text is paywalled.
+attestation_frameworks:
+  - id: SLSA
+    name: Supply-chain Levels for Software Artifacts
+    publisher: Open Source Security Foundation (OpenSSF) / Linux Foundation
+    canonical_url: https://slsa.dev/
+    current_spec_version: v1.2
+    prior_release: v1.0 (released 2023-04-19, now Retired)
+    license: Community Specification License 1.0 (Community-Spec-1.0)
+    license_evidence_url: https://slsa.dev/community
+    levels: Build track L0/L1/L2/L3 (L0=No guarantees, L1=Provenance exists, L2=Hosted build platform, L3=Hardened builds)
+    evidence_ref: CL-SLSA-V1-2-CURRENT
+    correction: >
+      The briefing assumption that v1.0 is current is incorrect. The live SLSA
+      spec site explicitly marks v1.0 status as Retired and states v1.2 is the
+      current version. The build track uses L0-L3, not the historical 1-4 of v1.0.
+  - id: INTOTO
+    name: in-toto Attestation Framework
+    publisher: in-toto (CNCF Graduated; originally NYU Tandon)
+    canonical_url: https://in-toto.io/
+    maturity: CNCF Graduated (moved to Graduated maturity level 2025-02-10; announced 2025-04-23)
+    license: Apache-2.0
+    license_evidence_url: https://raw.githubusercontent.com/in-toto/attestation/main/LICENSE
+    captures: verifiable attestation envelope (Statement + predicate); predicates include SLSA Provenance, SPDX, CycloneDX
+    evidence_ref: CL-INTOTO-GRADUATION-2025
+  - id: SIGSTORE
+    name: Sigstore (cosign / Fulcio / Rekor)
+    publisher: OpenSSF (Linux Foundation)
+    canonical_url: https://docs.sigstore.dev/
+    components: cosign (signing client), Fulcio (short-lived OIDC-bound code-signing CA), Rekor (immutable append-only transparency log)
+    license: Apache-2.0 (cosign)
+    license_evidence_url: https://raw.githubusercontent.com/sigstore/cosign/main/LICENSE
+    captures: ephemeral signing of artifacts including SBOMs; transparency-log witness for tamper-evidence
+    evidence_ref: CL-SIGSTORE-COMPONENTS
+policy_drivers:
+  - id: US-EO-14028
+    jurisdiction: US federal
+    name: Executive Order 14028 (Improving the Nation's Cybersecurity)
+    signed_date: "2021-05-12"
+    canonical_url: https://www.federalregister.gov/documents/2021/05/12/2021-10460/improving-the-nations-cybersecurity
+    sbom_relevance: Section 4(e) directed NTIA/NIST to define minimum SBOM elements and directed CISA to provide a self-attestation common form
+    status: in force
+    evidence_ref: CL-EO-14028-SIGNED-2021-05-12
+  - id: OMB-M-22-18
+    jurisdiction: US federal
+    name: OMB Memorandum M-22-18
+    issued_date: "2022-09-14"
+    rescinded_by: OMB M-26-05 (2026-01-23)
+    canonical_url: https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/09/M-22-18.pdf
+    sbom_relevance: Required federal agencies to obtain self-attestation from software producers; established CISA Secure Software Development Attestation Form
+    status: rescinded
+    evidence_ref: CL-OMB-M-22-18-DATE-RESCIND
+  - id: NTIA-SBOM-MIN-ELEMENTS
+    jurisdiction: US federal
+    name: NTIA Minimum Elements for an SBOM
+    published_date: "2021-07-12"
+    canonical_url: https://www.ntia.gov/files/ntia/publications/sbom_minimum_elements_report.pdf
+    data_fields: 7 (Supplier Name, Component Name, Version String, Unique Identifier, Dependency Relationship, SBOM Author, Timestamp)
+    superseded_by: CISA 2026 Minimum Elements (2026-07-29)
+    evidence_ref: CL-NTIA-SBOM-MIN-2021-07-12
+    correction: >
+      The briefing attribution of "23 fields" to NTIA is incorrect. The 2021
+      NTIA report defines 7 data fields plus Practices/Processes and Sharing
+      categories. The 23-element count belongs to the 2026 CISA update.
+  - id: CISA-SBOM-MIN-ELEMENTS-2026
+    jurisdiction: US federal
+    name: CISA 2026 Minimum Elements for an SBOM
+    published_date: "2026-07-29"
+    canonical_url: https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom
+    element_count: "23 (across SBOM Metadata, Component Data, Practices & Processes)"
+    new_fields_added: Component Hash Algorithm, Component License, SBOM Tool Name, SBOM Generation Context
+    status: current live US federal SBOM baseline
+    evidence_ref: CL-CISA-2026-MIN-ELEMENTS
+  - id: CISA-VEX-MIN-REQ
+    jurisdiction: US federal
+    name: CISA Minimum Requirements for Vulnerability Exploitability eXchange (VEX)
+    published_date: "2023-04"
+    canonical_url: https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf
+    named_vex_formats: [CSAF, CycloneDX, OpenVEX, SPDX]
+    verification_state: REVIEW_REQUIRED
+    evidence_ref: CL-CISA-VEX-MIN-REQ-2023-04
+    correction: >
+      The briefing referred to "CISA Minimum Requirements for SBOM (Sept 2023)".
+      No such CISA document dated September 2023 exists. The CISA "Minimum
+      Requirements" report is the VEX one, published April 2023. The PDF itself
+      403ed to direct fetch; publication month is inferred from the CISA URL
+      path /2023-04/.
+  - id: EU-CRA
+    jurisdiction: EU
+    name: EU Cyber Resilience Act (Regulation (EU) 2024/2847)
+    oj_publication_date: "2024-11-20"
+    entry_into_force_date: "2024-12-10"
+    article_14_reporting_obligations_date: "2026-09-11"
+    full_obligations_phase_in: "2027"
+    canonical_url: https://digital-strategy.ec.europa.eu/en/policies/cra-summary
+    eurlex_url: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+    sbom_relevance: Requires SBOM and vulnerability/process transparency for products with digital elements (IoT, OT/ICS, edge, software)
+    cross_sector_applicability: cloud/edge OT, IoT, general software
+    evidence_ref: CL-EU-CRA-FORCE-2024-12-10
+  - id: FDA-PREMARKET-CYBER-2023
+    jurisdiction: US (medical devices)
+    name: FDA Cybersecurity in Medical Devices (Quality System Considerations and Content of Premarket Submissions)
+    final_guidance_date: "2023-09-27"
+    superseded_by: FDA final guidance 2025-06-27
+    statutory_basis: Section 524B FD&C Act (added by FDORA, signed 2022-12-29)
+    statutory_effective_date: "2023-03-29"
+    sbom_relevance: Machine-readable SBOM required for "cyber devices" in premarket submissions under Section 524B(b)(3)
+    canonical_url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-management-system-considerations-and-content-premarket
+    cross_sector_applicability: medical devices
+    evidence_ref: CL-FDA-PREMARKET-2023-09-27
+  - id: UN-R156
+    jurisdiction: UNECE WP.29 (vehicle type approval)
+    name: UN Regulation No. 156 (Software Update Management System / SUMS)
+    entry_into_force_date: "2021-01-22"
+    eu_mandatory_new_types: "2024-07"
+    eu_mandatory_all_new_vehicles: "2026-07"
+    companion: UN R155 (Cybersecurity Management System / CSMS)
+    canonical_url: https://unece.org/transport/documents/2021/03/standards/un-regulation-no-156-software-update-and-software-update-management
+    sbom_relevance: Does NOT name an SBOM format directly; SBOM underpins SUMS component tracking, configuration management and update integrity
+    cross_sector_applicability: automotive (ECU software update management)
+    evidence_ref: CL-UN-R156-FORCE-2021-01-22
+    honesty_note: R156 mandates a SUMS but does not pin a named SBOM format (SPDX/CycloneDX); SBOM is the practical mechanism. Recorded to avoid overstating the legal mandate.
+vex_formats:
+  - id: CSAF-VEX
+    name: CSAF VEX (Profile 5 of CSAF 2.0)
+    publisher: OASIS CSAF TC
+    document_category: csaf_vex
+    csaf_standard_date: "2022-11-18"
+    integration_pattern: standalone advisory document
+    canonical_url: https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html
+    evidence_ref: CL-CSAF-VEX-PROFILE-5
+    andromeda_differentiation: >
+      The existing "pilar uno" ingests CSAF Security Advisory (Profile 4) streams
+      from CISA-ICS, Siemens, Red Hat, Cisco, CERT-VDE. The VEX profile is the
+      missing complement: it lets the twin consume vendor "not affected /
+      affected / fixed" impact statements that close the SBOM->CVE->advisory loop
+      without assuming a default-affected posture.
+  - id: CYCLONEDX-VEX
+    name: CycloneDX VEX capability
+    publisher: OWASP Foundation / Ecma TC54
+    integration_pattern: BOM-embedded (vulnerabilities[] with analysis.state and analysis.justification)
+    canonical_url: https://cyclonedx.org/capabilities/vex/
+    evidence_ref: CL-CYCLONEDX-VEX-CAPABILITY
+  - id: OPENVEX
+    name: OpenVEX Specification
+    publisher: openvex community
+    license: CC0-1.0
+    integration_pattern: minimal standalone JSON-LD documents + vexctl CLI
+    canonical_url: https://github.com/openvex/spec
+    evidence_ref: CL-OPENVEX-SPEC-CC0
+  - id: SPDX-VEX
+    name: SPDX VEX (in SPDX 3.0 security use case)
+    publisher: SPDX (Linux Foundation)
+    integration_pattern: SPDX 3.0 security profiles
+    canonical_url: https://spdx.github.io/spdx-spec/
+    verification_state: DISCOVERED
+    notes: Fourth VEX implementation named by the CISA VEX minimum-requirements document; not separately verified at the spec-page level in this session.
+firmware_sbom_tooling:
+  - id: SYFT
+    publisher: Anchore
+    license: Apache-2.0
+    outputs: [SPDX JSON, SPDX tag-value, CycloneDX JSON, CycloneDX XML, syft-json, syft-table]
+    inputs: [container images, filesystems]
+    canonical_url: https://github.com/anchore/syft
+    evidence_ref: CL-SYFT-ANCHORE-APACHE
+  - id: TRIVY
+    publisher: Aqua Security
+    license: Apache-2.0
+    outputs: [SPDX JSON, CycloneDX JSON, SARIF, JSON]
+    inputs: [container images, filesystems, repositories, Kubernetes]
+    canonical_url: https://github.com/aquasecurity/trivy
+    evidence_ref: CL-TRIVY-AQUA-APACHE
+  - id: CDXGEN
+    publisher: OWASP CycloneDX (CycloneDX org)
+    license: Apache-2.0
+    outputs: [CycloneDX JSON, CycloneDX XML, SPDX JSON, SPDX tag-value]
+    inputs: [project manifests, source trees, build artifacts]
+    canonical_url: https://github.com/CycloneDX/cdxgen
+    evidence_ref: CL-CDXGEN-CYCLONEDX-APACHE
+  - id: TERN
+    publisher: tern-tools community
+    license: BSD-2-Clause
+    outputs: [SPDX JSON, SPDX tag-value, CycloneDX JSON, JSON, YAML, HTML]
+    inputs: [container images, Dockerfiles]
+    canonical_url: https://github.com/tern-tools/tern
+    evidence_ref: CL-TERN-BSD2-TERNARY-CORRECTION
+    correction: >
+      The briefing listed a tool called "ternary". No widely-known SBOM tool by
+      that name was found; the intended tool is "tern" at github.com/tern-tools/tern.
+interoperability:
+  spdx_cyclonedx_conversion:
+    description: Conversion between CycloneDX and SPDX formats is supported by the CycloneDX Tool Center (web tool) and SPDX Tools.
+    cyclonedx_tool_center_url: https://cyclonedx.org/tool-center/
+    spdx_tools_url: https://spdx.dev/use/spdx-tools/
+    caveats: Conversion is lossy where one format captures fields the other does not (e.g. CycloneDX VEX/VDR fields, SPDX 3.0 build provenance).
+  purl_as_common_coordinate:
+    description: Package URL (purl) is the common component-coordinate adopted by SPDX, CycloneDX, OSV and deps.dev. See master-catalogue entry PURL-SPEC.
+cross_sector_mapping:
+  automotive:
+    driver: UN-R156 (SUMS, in force 2021-01-22; EU mandatory new types 2024-07, all new vehicles 2026-07) + UN R155 (CSMS)
+    sbom_role: SBOM underpins SUMS component/configuration tracking and update integrity; no named SBOM format is pinned by the regulation text itself
+    feeds_andromeda_blocks: Block 22-23 firmware measurements (ECU composition, third-party BSPs, RTOS composition)
+  medical:
+    driver: FDA Section 524B (effective 2023-03-29) + 2023 premarket guidance (final 2023-09-27, superseded 2025-06-27)
+    sbom_role: Machine-readable SBOM required for cyber devices in premarket submissions
+    feeds_andromeda_blocks: medical-device twin inventory and premarket-cyber posture
+  cloud_edge_ot:
+    driver: EU CRA (in force 2024-12-10; Article 14 reporting from 2026-09-11; full obligations by 2027) + US EO 14028 lineage
+    sbom_role: SBOM required for products with digital elements (IoT, OT/ICS, edge devices, software)
+    feeds_andromeda_blocks: edge/cloud-hosted OT gateway and platform composition
+  sbom_to_cve_to_advisory_loop:
+    description: >
+      SBOM enumerates components (purl/cpe/swid coordinates) -> matched against
+      CVE/NVD/OSV vulnerability feeds -> vendor publishes CSAF VEX (Profile 5)
+      or CycloneDX VEX or OpenVEX to assert per-product impact status ->
+      ANDROMEDA twin consumes VEX to avoid default-affected assumptions for
+      components that the vendor states are not affected.
+    related_catalogue_ids:
+      - CVE-LIST-V5
+      - NVD-CVE-API
+      - OSV
+      - GHSA
+      - CISA-ICS-CSAF
+      - CSAF-VEX-PROFILE
+      - CYCLONEDX-VEX
+      - OPENVEX-SPEC
+unverified_gaps:
+  - "SLSA v1.2 exact publication date: confirmed current via slsa.dev but the release date is not stated on the spec page; UNVERIFIED in this session."
+  - "Sigstore 1.0 GA release date: docs.sigstore.dev did not surface the date to WebFetch; UNVERIFIED."
+  - "CISA VEX minimum-requirements PDF returned HTTP 403 to direct fetch; publication month inferred from CISA URL path /2023-04/. Exact day UNVERIFIED."
+  - "FDA guidance PDF (fda.gov/media/119933/download) returned HTTP 401 to direct fetch; dates corroborated via Ropes & Gray alert and the Federal Register notice."
+  - "UN R156 direct UNECE page text not fetched verbatim; entry-into-force and EU mandatory dates corroborated by multiple secondary sources."
+  - "No public SWID dataset/registry exists; tagvault.org/swid/ returns 404 (already noted in master SWID entry)."
+  - "CRA harmonized standards pinning a specific SBOM format (SPDX vs CycloneDX) are still being defined under mandate; not yet pinned in the regulation text."
+  - "No SBOM tool named 'ternary' was found; recorded as 'tern' (github.com/tern-tools/tern)."
+catalogue_pointer: research/cti/cross-sector/sbom/catalogue.yaml
+evidence_ledger_pointer: research/cti/cross-sector/sbom/evidence_ledger.jsonl
+report_pointer: research/cti/cross-sector/sbom/REPORT.md

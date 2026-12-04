@@ -1,0 +1,33 @@
+id: T0861
+name: Point & Tag Identification
+tactic: Collection
+description: >-
+  Adversary enumerates points/tags (register maps, tag databases) to map
+      which values drive the process before manipulating any of them.
+preconditions:
+- all_asset:
+  - type:
+    - HMI
+    - HISTORIAN
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: tag_identifiers
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Point/tag inventory collected inside the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Log tag/point read volumes; alert on full-map enumeration.
+- Restrict tag databases to application identities.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate data access.'
+- 'IEC 62443-3-3 SR 6.2: monitor for enumeration behavior.'
+references:
+- https://attack.mitre.org/techniques/T0861/

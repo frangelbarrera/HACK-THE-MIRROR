@@ -1,0 +1,51 @@
+schema_version: 1
+record_id: MITRE-C0028-UKRAINE-POWER-2015
+title: Historical Ukraine power-sector campaign associated with BlackEnergy
+record_type: historical_campaign_summary
+published: "2016-02-25"
+reviewed_at: "2026-10-30"
+publisher: [MITRE, CISA]
+source: https://attack.mitre.org/campaigns/C0028/
+summary: >-
+  Historical campaign summary linking Sandworm activity, BlackEnergy and
+  destructive tooling to the 2015 Ukrainian power-sector incident. Preserve
+  attribution caveats: CISA documented BlackEnergy3 in the environment, but
+  public reporting does not prove that this malware family alone caused every
+  outage or operational effect.
+defensive_observables:
+  - id: suspicious_windows_host_activity
+    evidence: [host_role, process_name, signer, file_hash, parent_process, timestamp]
+    review: "Compare activity on engineering and HMI hosts with approved software and maintenance baselines."
+  - id: credential_collection_or_sniffing
+    evidence: [source_host, destination_host, process_identity, network_sensor_alert, timestamp]
+    review: "Correlate endpoint and network evidence; do not infer credential theft from a single alert."
+  - id: destructive_file_activity
+    evidence: [file_path, file_hash, process_identity, host_role, timestamp]
+    review: "Verify business impact and preserve evidence before recovery or reimaging."
+  - id: unauthorized_project_or_service_change
+    evidence: [project_hash_before, project_hash_after, service_state, change_ticket, operator_identity]
+    review: "Correlate with approved change records and known-good project backups."
+mitigations:
+  - Maintain allowlisted software and endpoint monitoring on engineering workstations and HMIs.
+  - Segment enterprise and OT zones and restrict lateral movement paths.
+  - Protect credentials and restrict privileged account use.
+  - Preserve offline backups of engineering projects and recovery images.
+  - Correlate network, endpoint and process evidence before assigning campaign attribution.
+execution_policy:
+  sample_included: false
+  exploit_code_included: false
+  permitted_automation: "offline logs, inventory, baselines and clone simulation"
+source_ids:
+  - MITRE-ATTACK-C0028
+  - MITRE-ATTACK-S0089
+  - CISA-BLACKENERGY-2016
+review:
+  status: primary_sources_cross_checked
+  confidence: medium
+  caveats:
+    - Historical attribution and causal impact remain qualified; malware presence alone does not prove causation.
+
+references:
+  - https://attack.mitre.org/campaigns/C0028/
+  - https://attack.mitre.org/software/S0089/
+  - https://www.cisa.gov/news-events/alerts/2016/02/25/blackenergy-malware

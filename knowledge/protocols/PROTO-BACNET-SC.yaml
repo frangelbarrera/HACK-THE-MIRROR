@@ -1,0 +1,11 @@
+id: PROTO-BACNET-SC
+protocol: bacnet-sc
+name: BACnet Secure Connect
+default_port: null
+authentication: BACnet/SC uses WebSockets and TLS with certificates; support, hub
+  function, certificates and policy must be verified for each deployment.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://bacnetinternational.org/bacnetsc/
+- https://attack.mitre.org/matrices/ics/

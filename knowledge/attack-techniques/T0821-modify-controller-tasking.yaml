@@ -1,0 +1,41 @@
+id: T0821
+name: Modify Controller Tasking
+tactic: Execution
+description: >-
+  Adversary alters how controller tasks are scheduled or which tasks run
+      (change cycle times, disable tasks, swap program association) so the
+      process behaves differently than designed. Requires controllers that
+      accept remote logic/task changes over an engineering-capable protocol.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    protocol:
+    - codesys
+    - s7comm
+    - modbus-tcp
+    attributes:
+      accepts_remote_logic_download: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: modify_tasking
+  params:
+    task: MainTask
+    state: disabled
+detection_sensors: ['program_change_audit', 'protocol_logging']
+simulated_effects:
+- Controller tasking changes inside the simulation model (task disabled or retimed).
+- Simulated process dynamics deviate from the designed control intent.
+impact_categories: ['Loss of Control']
+chain_role: movement
+detection:
+- Detect logic/task download events on engineering protocols.
+- Baseline controller task configuration and alert on changes.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: software and information integrity.'
+- 'IEC 62443-3-3 SR 1.1: authenticate engineering sessions.'
+references:
+- https://attack.mitre.org/techniques/T0821/

@@ -1,0 +1,155 @@
+"""Tests that require the optional MCP SDK (kept separate from Workspace tests)."""
+
+from __future__ import annotations
+
+import asyncio
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("mcp.server.fastmcp", reason="install the optional .[mcp] extra")
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_mcp_server_factory_registers_optional_connector():
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(ROOT))
+    assert server is not None
+
+
+def test_android_mcp_tools_expose_only_fixed_read_only_inputs(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    operation_enum = [
+        "device-identity", "app-manifest", "security-settings", "diagnostic-logs"
+    ]
+    forbidden = {"command", "shell", "argv", "script"}
+    for name in ("prepare_android_operation", "execute_android_operation"):
+        schema = tools[name].inputSchema
+        properties = schema["properties"]
+        assert not forbidden.intersection(properties)
+        assert properties["operation"]["enum"] == operation_enum
+        assert properties["max_bytes"]["type"] == "integer"
+        assert properties["max_lines"]["type"] == "integer"
+    assert "authorization_id" not in tools["prepare_android_operation"].inputSchema["properties"]
+    assert "authorization_id" in tools["execute_android_operation"].inputSchema["properties"]
+
+
+def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    # Verify the actual SDK registration surface, not merely Workspace helpers.
+    # Platform, CVE, registry, scope-declared operator and approval workflow tools.
+    server = create_server(Workspace(tmp_path))
+    tools = asyncio.run(server.list_tools())
+    assert {tool.name for tool in tools} == {
+        "list_simulation_twins",
+        "inspect_simulation_twin",
+        "list_knowledge_records",
+        "get_knowledge_record",
+        "validate_scenario",
+        "run_read_only_assessment",
+        "ingest_evidence_file",
+        "run_evidence_assessment",
+        "list_evidence_capabilities",
+        "list_intelligence_capabilities",
+        "audit_tail",
+        "credentials_list",
+        "read_only_query",
+        "inspect_file",
+        "discover_endpoints",
+        "collect_host_facts",
+        "plan_operator_workflow",
+        "get_operator_workflow",
+        "decide_operator_workflow",
+        "execute_approved_operator_workflow",
+        "list_connector_capabilities",
+        "inspect_connector_export",
+        "collect_local_endpoint_facts",
+        "prepare_android_operation",
+        "execute_android_operation",
+        "lookup_cve",
+        "search_cves",
+        "intel_sync_status",
+        "set_cve_source",
+        "cve_source_status",
+    }
+
+
+def test_standalone_cve_mcp_registers_only_the_five_expected_tools():
+    from intel.nvd_index.mcp import create_server
+
+    server = create_server()
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    assert set(tools) == {
+        "lookup_cve",
+        "search_cves",
+        "intel_sync_status",
+        "set_cve_source",
+        "cve_source_status",
+    }
+    source = tools["set_cve_source"]
+    assert source.inputSchema["properties"]["mode"]["enum"] == ["remote", "local"]
+    assert source.inputSchema.get("required") == ["mode"]
+
+
+def test_evidence_format_enums_track_the_registered_supported_formats(tmp_path):
+    """The hand-written tool Literals must stay in lockstep with
+    SUPPORTED_FORMATS (derived from the capability registry), so a format
+    promoted in the registry can never leave the advertised MCP surface
+    stale."""
+    from engine.ingest import SUPPORTED_FORMATS
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    ingest_enum = tools["ingest_evidence_file"].inputSchema["properties"][
+        "evidence_format"
+    ]["enum"]
+    assert sorted(ingest_enum) == sorted(SUPPORTED_FORMATS)
+    flow_enum = tools["run_evidence_assessment"].inputSchema["properties"][
+        "flow_format"
+    ]["enum"]
+    assert set(flow_enum) <= set(SUPPORTED_FORMATS)
+
+
+def test_mcp_ingest_evidence_tool_schema_is_bounded_and_read_only(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    tool = tools["ingest_evidence_file"]
+    assert tool.inputSchema["type"] == "object"
+    properties = tool.inputSchema["properties"]
+    assert set(properties) == {
+        "evidence_path", "evidence_format", "max_claims",
+        "claim_class", "claim_offset",
+    }
+    assert properties["evidence_format"]["enum"] == [
+        "asset-inventory-json", "suricata-eve", "zeek-json",
+        "syslog-text", "windows-evtx-json", "database-dump-sql",
+        "database-select-export",
+    ]
+    assert properties["claim_class"]["enum"] == [
+        "all", "observed", "matched", "inferred", "unknown"
+    ]
+    assert tool.inputSchema.get("required") == ["evidence_path"]
+
+
+def test_mcp_run_evidence_assessment_tool_schema_is_bounded_and_read_only(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+
+    server = create_server(Workspace(tmp_path))
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    tool = tools["run_evidence_assessment"]
+    assert tool.inputSchema["type"] == "object"
+    properties = tool.inputSchema["properties"]
+    assert set(properties) == {"inventory_path", "flow_path", "flow_format", "detail"}
+    assert properties["flow_format"]["enum"] == ["suricata-eve", "zeek-json"]
+    assert properties["detail"]["enum"] == ["summary", "full"]
+    assert tool.inputSchema.get("required") == ["inventory_path"]

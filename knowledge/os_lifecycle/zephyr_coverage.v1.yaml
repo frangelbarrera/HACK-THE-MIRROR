@@ -1,0 +1,45 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-18'
+exhaustive_claim: false
+record_file: zephyr.v1.yaml
+coverage_statement: >-
+  Embedded/IoT RTOS lifecycle batch (Zephyr): three Zephyr Project Long Term Support (LTS)
+  releases have product-specific lifecycle records grounded in Zephyr Project primary
+  sources (docs.zephyrproject.org LTS release table + EOL-releases page + LTS policy page).
+  Zephyr 3.7.0 (LTS3, GA 2024-07-26, EOL 2029-07-27, mainstream_support — currently supported
+  LTS), Zephyr 2.7.6 (LTS2, EOL 2025-01-26, end_of_support — past EOL, no security fixes),
+  and Zephyr 1.14.1 (LTS1, EOL 2022-01-01, end_of_support — past EOL, no security fixes). The
+  Zephyr LTS model (per the release-process policy page) maintains each LTS release for
+  approximately 5 years with security fixes, with no separate End of Sale (EOS) milestone;
+  standard_support spans GA to EOL and extended_support.status is not_offered. LTS releases
+  are published every 2.5 to 3 years. This is not universal Zephyr coverage: the non-LTS
+  Zephyr releases (e.g. 4.4.0, 4.5.0, and the main/development branch), the future LTS4 and
+  LTS5 (scheduled EOL April 2028 / April 2029 at month-level), and the per-architecture board
+  support packages have no record in this batch. Missing releases, editions, and date
+  granularity must not be inferred from the Zephyr family name or a host label.
+covered_records:
+- record_id: ZEPHYR-3-7-0-LTS
+  product: Zephyr RTOS 3.7.0 (LTS3), GA 2024-07-26, EOL 2029-07-27, currently supported
+  status: documented_with_date_review
+- record_id: ZEPHYR-2-7-6-LTS
+  product: Zephyr RTOS 2.7.6 (LTS2), EOL 2025-01-26, past EOL
+  status: documented_with_date_review
+- record_id: ZEPHYR-1-14-1-LTS
+  product: Zephyr RTOS 1.14.1 (LTS1), EOL 2022-01-01, past EOL
+  status: documented_with_date_review
+not_yet_represented:
+- Zephyr LTS4 and LTS5 (future LTS releases, scheduled EOL April 2028 / April 2029 at
+  month-level only in the source; no GA date published yet).
+- Non-LTS Zephyr releases (e.g. 4.4.0, 4.5.0 and the main development branch) which the
+  release table names with day-level release+EOL pairs but for which no standalone record is
+  included; non-LTS releases have shorter maintenance windows than LTS.
+- The LTS release (GA) dates for Zephyr 2.7.6 (LTS2) and 1.14.1 (LTS1), which are not
+  published at day level in the cited table; standard_support.start_date remains UNKNOWN for
+  those two records.
+- Zephyr board support packages (BSPs) and per-architecture/silicon-vendor variant support
+  mappings, which are not established by the cited lifecycle sources.
+- Other embedded/IoT RTOS vendors and product lines beyond VxWorks, QNX, and Zephyr,
+  including FreeRTOS LTS, INTEGRITY (Green Hills Software — no public lifecycle dates),
+  PikeOS (SYSGO — no public lifecycle page), micro-ROS, and other embedded RTOS.
+- The Zephyr Project's security-advisory cadence and per-CVE affected-version mapping, which
+  are lifecycle-adjacent but not lifecycle dates.

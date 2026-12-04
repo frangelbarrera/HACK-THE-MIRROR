@@ -1,0 +1,41 @@
+id: T0831
+name: Manipulation of Control
+tactic: Impact
+description: >-
+  Adversary actively manipulates process control: issues commands that
+      change actuator/controller behavior to states of their choosing. Distinct
+      from T0827 (control merely lost): here the adversary drives the process.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - SIS
+    protocol:
+    - modbus-tcp
+    - dnp3
+    - iec-104
+    - s7comm
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: write_value
+  params:
+    register: register_40001
+    value: 1
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Simulated actuators driven to adversary-chosen states via command channel.
+impact_categories: ['Loss of Control', 'Damage to Property and Environment']
+chain_role: impact
+detection:
+- Log and alert on command messages from non-master sources.
+- Cross-validate actuator states against independent instrumentation.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate telecontrol commands.'
+- 'IEC 62443-3-3 SR 5.1: restrict telecontrol reachability.'
+references:
+- https://attack.mitre.org/techniques/T0831/

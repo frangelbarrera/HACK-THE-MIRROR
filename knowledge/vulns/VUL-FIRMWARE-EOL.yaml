@@ -1,0 +1,21 @@
+id: VUL-FIRMWARE-EOL
+name: End-of-life / unsupported firmware
+severity: medium
+kind: lifecycle
+applicability:
+  - all_asset:
+      - attributes: { firmware_eol: true }
+merge_with: P-CONF-004
+summary: >
+  Devices past vendor support accumulate unpatchable vulnerabilities and
+  lose security-feature backports. When reachable across trust boundaries
+  they are the most probable lateral movement anchor (T0866). Where the
+  configuration probe (P-CONF-004) already flags the same assets, this
+  entry is merged into that finding instead of duplicating it.
+techniques: [T0866, T1693, T0851]
+mitigations:
+  - "Lifecycle program: replace or isolate EOL devices; document compensating controls."
+  - "IEC 62443-3-3 SR 5.1: remove cross-zone reachability for EOL assets."
+references:
+  - "NIST SP 800-82 Rev.3 (system lifecycle)"
+  - "IEC 62443-2-1 (asset inventory and patch management practices)"

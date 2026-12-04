@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.evidence-capability-registry:1",
+  "title": "HACK-THE-MIRROR Evidence Capability Registry v1",
+  "description": "Descriptive inventory of evidence adapters and product-scope boundaries. Registry entries never grant authorization.",
+  "type": "object",
+  "required": ["schema", "authority", "capabilities"],
+  "properties": {
+    "schema": {"const": "htm.evidence-capability-registry/1"},
+    "authority": {"const": "descriptive_only_not_an_authorization"},
+    "capabilities": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/capability"}
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": [
+        "capability_id",
+        "format",
+        "status",
+        "input",
+        "parser",
+        "execution",
+        "limitations"
+      ],
+      "properties": {
+        "capability_id": {"type": "string", "minLength": 1},
+        "format": {"type": "string", "minLength": 1},
+        "status": {
+          "enum": [
+            "implemented",
+            "not_implemented",
+            "not_implemented_requires_impact_review",
+            "partial_catalogue_only",
+            "prohibited_by_product_scope"
+          ]
+        },
+        "input": {
+          "oneOf": [
+            {"type": "object"},
+            {"type": "null"}
+          ]
+        },
+        "parser": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["id", "version"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "version": {"type": "integer", "minimum": 1}
+              },
+              "additionalProperties": true
+            },
+            {"type": "null"}
+          ]
+        },
+        "execution": {
+          "type": "object",
+          "required": [
+            "offline_only",
+            "network_access",
+            "target_interaction",
+            "target_writes",
+            "product_state_writes"
+          ],
+          "properties": {
+            "offline_only": {"type": "boolean"},
+            "network_access": {
+              "oneOf": [
+                {"type": "boolean"},
+                {"type": "string"}
+              ]
+            },
+            "target_interaction": {
+              "oneOf": [
+                {"type": "boolean"},
+                {"type": "string"}
+              ]
+            },
+            "target_writes": {"type": "boolean"},
+            "product_state_writes": {"type": "boolean"}
+          },
+          "additionalProperties": true
+        },
+        "output": {"type": "object"},
+        "implementation": {"type": "string"},
+        "tests": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "limitations": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

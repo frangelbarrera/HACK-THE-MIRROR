@@ -1,0 +1,35 @@
+id: T0879
+name: Damage to Property
+tactic: Impact
+description: >-
+  Terminal impact state: physical equipment or product is damaged as a
+      consequence of manipulated control (overpressure, overspeed, overheating
+      in the simulation model). Reached by chaining write/parameter techniques
+      against process controllers.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+    attributes:
+      unauthenticated_write: true
+state_effects:
+- op: overstress_process
+  params:
+    value: 120.0
+detection_sensors: ['process_anomaly']
+simulated_effects:
+- Simulated process driven into envelope that would damage equipment in reality.
+impact_categories: ['Damage to Property and Environment', 'Loss of Productivity and Revenue']
+chain_role: impact
+detection:
+- Alert on process values crossing engineered safety envelope.
+- Track write-level manipulation preceding envelope violations.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1/SR 5.1: authenticated, segmented control channels.'
+- Mechanical/process safeguards independent of network defenses.
+references:
+- https://attack.mitre.org/techniques/T0879/

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/firmware-corpus.schema.json",
+  "title": "Centaurus Firmware Corpus Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "record_kind", "name", "source", "scope", "license_disposition", "facts", "native_record", "review_state", "provenance"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^FW-[A-Z0-9][A-Z0-9._-]{1,120}$"},
+    "record_kind": {"enum": ["corpus", "study_corpus", "toolchain", "measured_findings"]},
+    "name": {"type": "string", "minLength": 1},
+    "source": {"type": "object", "required": ["publisher", "url"], "properties": {"publisher": {"type": "string", "minLength": 1}, "url": {"type": "string", "format": "uri"}, "paper_url": {"type": "string", "format": "uri"}, "report_url": {"type": "string", "format": "uri"}, "retrieval_date": {"type": "string", "format": "date"}}, "additionalProperties": true},
+    "scope": {"type": "string", "minLength": 1},
+    "license_disposition": {"enum": ["approved", "attribution_required", "restricted", "review_required", "prohibited", "unknown"]},
+    "facts": {"type": "object", "additionalProperties": true},
+    "native_record": {"type": "object"},
+    "review_state": {"const": "REVIEW_REQUIRED"},
+    "provenance": {"type": "object", "additionalProperties": false, "required": ["source_branch", "source_commit", "source_tree", "source_path", "source_blob_sha", "normalizer_version"], "properties": {"source_branch": {"const": "andromeda-evolution"}, "source_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "source_tree": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "source_path": {"type": "string", "minLength": 1}, "source_blob_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "normalizer_version": {"type": "string", "minLength": 1}}}
+  }
+}

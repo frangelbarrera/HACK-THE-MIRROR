@@ -1,0 +1,39 @@
+id: T0843
+name: Program Download
+tactic: Lateral Movement
+description: >-
+  Adversary downloads (replaces or appends) a controller program over an
+      engineering-capable channel, moving control of the device to code of
+      their choosing. Requires controllers that accept remote logic download.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    protocol:
+    - codesys
+    - s7comm
+    - modbus-tcp
+    attributes:
+      accepts_remote_logic_download: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: alter_logic
+  params:
+    version: downloaded-{tid}
+detection_sensors: ['program_change_audit', 'protocol_logging']
+simulated_effects:
+- Controller logic replaced inside the simulation model (version bumped).
+- Simulated process now follows adversary-authored control intent.
+impact_categories: ['Loss of Control']
+chain_role: movement
+detection:
+- Alert on program download events on engineering protocols.
+- Baseline logic checksums; treat any change without a change ticket as incident.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: protect program/logic integrity.'
+- 'IEC 62443-3-3 SR 1.1: authenticate engineering sessions.'
+references:
+- https://attack.mitre.org/techniques/T0843/

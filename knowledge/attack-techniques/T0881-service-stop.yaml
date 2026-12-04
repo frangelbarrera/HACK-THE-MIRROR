@@ -1,0 +1,34 @@
+id: T0881
+name: Service Stop
+tactic: Inhibit Response Function
+description: >-
+  Adversary stops a software service the operation depends on (data
+      collector, OPC server, alarm service) to blind or degrade response.
+      Modeled as availability loss on servers/historians with reachable,
+      weakly authenticated services.
+preconditions:
+- all_asset:
+  - type:
+    - HISTORIAN
+    - SERVER
+    - HMI
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: halt_device
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Modeled service enters stopped/unavailable state.
+impact_categories: ['Loss of View', 'Loss of Productivity and Revenue']
+chain_role: impact
+detection:
+- Alert on service-control operations from unexpected sources.
+- Monitor service availability as a monitored metric.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate service management.'
+- 'IEC 62443-3-3 SR 7.1: protect against denial of service.'
+references:
+- https://attack.mitre.org/techniques/T0881/

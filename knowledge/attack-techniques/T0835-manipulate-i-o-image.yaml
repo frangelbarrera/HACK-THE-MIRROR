@@ -1,0 +1,44 @@
+id: T0835
+name: Manipulate I/O Image
+tactic: Inhibit Response Function
+description: >-
+  Adversary corrupts the I/O image - the snapshot of input/output values
+      the controller and alarms operate on - so process response and alarm
+      decisions are computed from wrong data while looking normal. Modeled as a
+      direct write into the controller's I/O registers.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    protocol:
+    - modbus-tcp
+    - dnp3
+    - iec-104
+    - opc-da
+    - ethernet-ip
+    - fins
+    attributes:
+      unauthenticated_write: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: write_value
+  params:
+    register: register_40001
+    value: 65535
+detection_sensors: ['protocol_logging', 'process_anomaly']
+simulated_effects:
+- Simulated I/O registers/image set to attacker-chosen values.
+- Alarms and control decisions in the model now act on corrupted I/O data.
+impact_categories: ['Loss of Control', 'Damage to Property and Environment']
+chain_role: impact
+detection:
+- Log every write to field registers; alert on writes from non-operator sources.
+- Cross-validate output states against independent instrumentation.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate write channels.'
+- 'IEC 62443-3-3 SR 5.1: restrict reachability of field protocols.'
+references:
+- https://attack.mitre.org/techniques/T0835/

@@ -1,0 +1,18 @@
+id: PROTO-PROFINET
+protocol: profinet
+name: PROFINET RT / DCP
+default_port: null
+authentication: >-
+  PROFINET RT and DCP use Ethernet Layer 2 frames (EtherType 0x8892); RT
+  communication is based on MAC addressing rather than an IP transport.
+  The base DCP/RT channel is not itself a universal peer-authentication or
+  encryption service. PROFINET Security Classes and deployment controls must
+  be evaluated for the specific device and profile. Do not infer protection
+  from an IP address or from the presence of an IP-based management service.
+posture_warnings: []
+lab_event_map: []
+references:
+  - https://www.profibus.com/download/specifications-standards
+  - https://www.profinet.com/community/faq
+  - https://www.siemens.com/global/en/products/services/cert.html
+  - https://productcert.siemens.com/productcert/html/ssb-201698.html

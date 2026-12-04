@@ -1,0 +1,11 @@
+id: PROTO-MQTT
+protocol: mqtt
+name: MQTT
+default_port: null
+authentication: MQTT broker, client, topic, TLS, authentication and authorization
+  are separate deployment facts. Do not infer write access from protocol presence.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+- https://attack.mitre.org/matrices/ics/

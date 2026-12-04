@@ -1,0 +1,20 @@
+id: PB-LOSS-OF-VIEW
+name: Operator view can be spoofed without OT monitoring
+severity: medium
+trigger:
+  - any_of:
+      - all_asset:
+          - type: [HMI]
+            zone_kind: [OT]
+            attributes: { spoofable_display_values: true }
+      - all_asset:
+          - type: [HMI]
+            zone_kind: [OT]
+            attributes: { legacy_os: true }
+recommend:
+  techniques: [T0832, T0815]
+rationale: >
+  If the operator view can diverge from process reality (spoofable display
+  on a legacy platform), the twin matches the Stuxnet-class Loss of View
+  pattern: manipulation can proceed invisibly. Validate detection with
+  independent process instrumentation (T0832), not network IDS.

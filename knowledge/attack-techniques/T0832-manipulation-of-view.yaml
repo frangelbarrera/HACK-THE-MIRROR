@@ -1,0 +1,32 @@
+id: T0832
+name: Manipulation of View
+tactic: Impact
+description: >-
+  Adversary manipulates what operators see on their displays so the rendered
+      values no longer reflect actual process values (Stuxnet screen-spoofing
+      pattern). While the process is driven elsewhere, operators watch a
+      fabricated but plausible view. Only independent instrumentation
+      (cross-validation against the real process) reliably catches this; a
+      network IDS does not.
+preconditions:
+- all_asset:
+  - type:
+    - HMI
+    attributes:
+      spoofable_display_values: true
+state_effects:
+- op: decouple_view
+detection_sensors: ['process_anomaly']
+simulated_effects:
+- Operator view is decoupled from simulated process values (fabricated display).
+- Manipulation of controller state proceeds without operator alarm.
+impact_categories: ['Loss of View']
+chain_role: impact
+detection:
+- Cross-validate HMI displayed values against independent process instrumentation.
+- Alert when operator view and process values diverge beyond tolerance.
+mitigations:
+- 'IEC 62443-3-3 SR 3.1: communication integrity for operator channels.'
+- Independent process instrumentation cross-checked against operator view.
+references:
+- https://attack.mitre.org/techniques/T0832/

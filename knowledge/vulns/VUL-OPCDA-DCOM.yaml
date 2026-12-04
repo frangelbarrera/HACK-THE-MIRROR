@@ -1,0 +1,18 @@
+id: VUL-OPCDA-DCOM
+name: Legacy OPC DA rides on DCOM with brittle access control
+severity: medium
+kind: protocol
+applicability:
+  - any_asset:
+      service_protocol: [opc-da]
+summary: >
+  Classic OPC DA depends on DCOM/RPC with complex, frequently misconfigured
+  permissions, and typically runs on legacy Windows. It is a common pivot
+  and discovery path between IT and OT (Havex used OPC for mapping).
+techniques: [T0882, T0886]
+mitigations:
+  - "Prefer OPC UA (TLS + auth); harden DCOM rights where DA is mandatory."
+  - "IEC 62443-3-3 SR 5.1: confine OPC DA to the DMZ/OT boundary brokers."
+references:
+  - "OPC Foundation security guidance (OPC UA vs OPC DA)"
+  - "MITRE ATT&CK Software S0093 (Havex)"

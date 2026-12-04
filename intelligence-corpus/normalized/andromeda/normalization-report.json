@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "claims": 10,
+    "datasets": 28,
+    "dossier_reports": 11,
+    "frontier_evidence_claims": 10,
+    "frontier_overlap_assessments": 10,
+    "frontier_source_candidates": 10,
+    "malware_profiles": 4,
+    "snapshots": 18,
+    "sources": 13
+  },
+  "dossier_status": "partial-but-deliverable",
+  "integrity": "all schema and reference checks passed when this report is produced",
+  "license_policy": "review_required unless the captured native terms explicitly support a narrower disposition",
+  "normalizer_version": "1.0.0",
+  "promotion": "no automatic ACCEPTED_FOR_QUERY promotion",
+  "runtime_activation": false,
+  "source_snapshot_commit": "e73de4e42c01ebaaa69d22f0c908cdd1e93fa3bf",
+  "unexecuted_domains": [
+    "standards",
+    "unexpected",
+    "manufacturers",
+    "architecture"
+  ]
+}

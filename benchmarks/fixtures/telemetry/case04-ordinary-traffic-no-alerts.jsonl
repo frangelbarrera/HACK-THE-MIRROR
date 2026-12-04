@@ -1,0 +1,4 @@
+{"event": "connect", "protocol": "modbus-tcp", "source": "192.168.10.20", "destination": "10.20.0.50", "destination_port": 502, "ts": "2026-01-15T10:15:00Z"}
+{"event": "request", "protocol": "modbus-tcp", "source": "192.168.10.20", "destination": "10.20.0.50", "function_code": 3, "is_write": false, "ts": "2026-01-15T10:15:01Z"}
+{"event": "request", "protocol": "modbus-tcp", "source": "10.20.0.40", "destination": "10.20.0.51", "function_code": 4, "is_write": false, "ts": "2026-01-15T10:15:02Z"}
+{"event": "connect", "protocol": "opc-ua", "source": "10.20.0.40", "destination": "10.20.0.60", "destination_port": 4840, "ts": "2026-01-15T10:15:03Z"}

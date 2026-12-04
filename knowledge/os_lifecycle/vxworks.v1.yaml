@@ -1,0 +1,106 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-17'
+records:
+- id: WINDRIVER-VXWORKS-5-5
+  product:
+    vendor: Wind River
+    name: VxWorks 5.5
+    version: '5.5'
+    edition: General Purpose Platform (VxWorks Edition)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-17'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2018-07-01'
+    reported_end_dates:
+    - date: '2018-07-01'
+      statement: Wind River blog states VxWorks 5.5 reached its End-of-Life (EOL) stage on July 1st, 2018, in accordance with the Wind River Product Lifecycle policy; the release originally shipped in 2002.
+      source_url: https://www.windriver.com/blog/vxworks-past-and-future
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Wind River Support Terms define EOL Products as software products Wind River has discontinued and no longer sells or supports; post-EOL maintenance is offered only under separate special EOL support options.
+    - The blog notes special EOL support options were available to VxWorks 5.5 customers after the 2018-07-01 EOL date; the terms and duration of those options are not established by these sources.
+  source_evidence:
+  - publisher: Wind River
+    url: https://www.windriver.com/blog/vxworks-past-and-future
+    role: product_specific_eol_date_and_release_year
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-17'
+  - publisher: Wind River
+    url: https://www.windriver.com/support/SupportTerms.pdf
+    role: eol_policy_definition
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-17'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Wind River product release only; they do not prove that any host or embedded device has this OS installed.
+  - The EOL date (2018-07-01) is sourced from a Wind River blog post that names the Wind River Product Lifecycle policy; the blog does not link to a standalone lifecycle-policy page, and windriver.com/lifecycle returns 404 as of retrieval.
+  - The original release start date (stated only as the year 2002 in the blog) is not recorded at day granularity; standard_support.start_date remains UNKNOWN.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, package set, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: WINDRIVER-VXWORKS-7
+  product:
+    vendor: Wind River
+    name: VxWorks 7
+    version: '7'
+    edition: General Purpose (mainline)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-17'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+  extended_support:
+    status: unknown
+    start_date: UNKNOWN
+    end_date: NEEDS_REVIEW
+    reported_end_dates: []
+    conditions:
+    - The Wind River blog identifies VxWorks 7 SR0540 as the then-current VxWorks release (as of July 2018); no mainstream-support end date or extended-support schedule is stated for VxWorks 7 in the cited sources.
+    - Wind River continues to publish the VxWorks product line (including VxWorks Cert Edition and VxWorks 653 variants) as of retrieval; the mainline VxWorks 7 support window is not dated in these sources.
+  source_evidence:
+  - publisher: Wind River
+    url: https://www.windriver.com/blog/vxworks-past-and-future
+    role: current_release_identification_vxworks_7_sr0540
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-17'
+  - publisher: Wind River
+    url: https://www.windriver.com/products/embedded/vxworks
+    role: product_line_currency_confirmation
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-17'
+  - publisher: Wind River
+    url: https://www.windriver.com/support/SupportTerms.pdf
+    role: lifecycle_policy_definition
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-17'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Wind River product release only; they do not prove that any host or embedded device has this OS installed.
+  - The blog identifies VxWorks 7 SR0540 as the current release as of July 2018; it does not state a general-availability start date, mainstream-support end date, or extended-support end date for VxWorks 7.
+  - Specific VxWorks 7 support releases (SR numbers after SR0540) and their maintenance windows are not dated in these sources; the normalized standard_support.end_date remains NEEDS_REVIEW.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, package set, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.

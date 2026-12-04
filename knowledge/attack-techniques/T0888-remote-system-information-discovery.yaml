@@ -1,0 +1,35 @@
+id: T0888
+name: Remote System Information Discovery
+tactic: Discovery
+description: >-
+  Adversary collects device metadata (firmware, model, configuration) from
+      reachable controllers/services to pick targets and tailor technique
+      selection.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - GATEWAY
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: device_metadata
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Device metadata collected inside the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Log metadata/version queries; alert on new sources.
+- Minimize version banners on OT services.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1: limit service reachability for discovery.'
+- 'IEC 62443-3-3 SR 6.2: monitor discovery behavior.'
+references:
+- https://attack.mitre.org/techniques/T0888/

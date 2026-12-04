@@ -1,0 +1,216 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-29'
+records:
+- id: APPLE-IOS-27
+  product:
+    vendor: Apple Inc.
+    name: iOS 27
+    version: '27'
+    edition: iPhone
+    channel: current
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2026-09-14'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases page lists "iOS 27 and iPadOS 27" as the
+      first entry of the generation with release date 14 Sep 2026; the
+      recorded start boundary is that first listed release date.
+    - The page's newest visible iOS 27 entry at retrieval was dated 2026-11-09
+      (iOS 27.2.1). The presence of a recent security release establishes that
+      the generation is under active maintenance at the review date; it does
+      not establish a fixed end-of-support date, which Apple does not publish.
+    - Apple does not name a vendor lifecycle policy for iOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-release advisories, not a vendor policy classification with a
+      declared support duration.
+    - iOS is a mobile operating system; it is not a desktop OS, an OT runtime,
+      or an industrial control system component. Its inclusion supports
+      assessments that cover managed mobile devices in the corporate IT
+      environment model, not control-plane devices.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for iOS
+      generations comparable to Microsoft ESU, Ubuntu Pro/ESM/Legacy, or
+      Debian LTS/ELTS. Security updates are published per release on the
+      security-releases page; support ends when Apple stops publishing
+      updates, not on an announced date.
+    - The absence of an extended-support program is recorded as not_offered;
+      the end boundary remains UNKNOWN for the same reason as the standard
+      support end.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_generation_start_date_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact iOS generation only; they do not prove
+    that any device runs this generation, or that such a device is exposed,
+    vulnerable, or exploited.
+  - Apple does not publish a fixed end-of-support date for iOS generations;
+    the end boundary is UNKNOWN by design, not by omission. Do not infer a
+    support duration from the gap between the first release and the latest
+    observed security release.
+  - Per-device model support eligibility is outside this record; Apple's
+    updates may not apply to every iPhone model that can run a given iOS
+    generation, and the page's per-release device scoping varies.
+  - The channel value records the page's position at retrieval; channel labels
+    change when a new generation publishes and must not be read as a
+    permanent product property.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; iOS is not in the CI matrix (the repository states Linux/Ubuntu
+    CI only).
+
+- id: APPLE-IOS-26
+  product:
+    vendor: Apple Inc.
+    name: iOS 26
+    version: '26'
+    edition: iPhone
+    channel: current
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  lifecycle_policy: modern_lifecycle
+  standard_support:
+    start_date: '2025-09-15'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases page lists "iOS 26 and iPadOS 26" as the
+      first entry of the generation with release date 15 Sep 2025; the
+      recorded start boundary is that first listed release date.
+    - The page's newest visible iOS 26 entry at retrieval was dated 2026-11-09
+      (iOS 26.7.3, scoped to iPhone 11 and later device families per the
+      page's availability column). The presence of a recent security release
+      establishes that the generation is under active maintenance at the
+      review date; it does not establish a fixed end-of-support date, which
+      Apple does not publish.
+    - Apple does not name a vendor lifecycle policy for iOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-release advisories, not a vendor policy classification.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for iOS
+      generations. Security updates are published per release on the
+      security-releases page; support ends when Apple stops publishing
+      updates, not on an announced date.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_generation_start_date_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact iOS generation only; they do not prove
+    that any device runs this generation or receives these updates.
+  - Apple does not publish a fixed end-of-support date for iOS generations;
+    the end boundary is UNKNOWN by design. Do not infer a support duration
+    from the observed maintenance span.
+  - The observed newest-entry date (2026-11-09) is supplementary context
+    recorded in conditions, not a boundary field; do not promote it to an EOL
+    date.
+  - Per-device model eligibility varies per release on the page's availability
+    column and is not normalized into this record.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; iOS is not in the CI matrix.
+
+- id: APPLE-IOS-18
+  product:
+    vendor: Apple Inc.
+    name: iOS 18
+    version: '18'
+    edition: iPhone
+    channel: current
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: modern_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-29'
+  standard_support:
+    start_date: '2024-09-16'
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The Apple security releases page lists "iOS 18 and iPadOS 18" as the
+      first entry of the generation with release date 16 Sep 2024; the
+      recorded start boundary is that first listed release date.
+    - The page's newest visible iOS 18 entry at retrieval was dated 2026-11-09
+      (iOS 18.7.12, scoped to iPhone XS/XS Max/XR class devices per the
+      page's availability column). The presence of a security release more
+      than two years after the generation's first release establishes that
+      the generation was still under active maintenance at the review date;
+      it does not establish a fixed end-of-support date, which Apple does not
+      publish.
+    - Apple does not name a vendor lifecycle policy for iOS releases. The
+      modern_lifecycle value here describes only the observed pattern of
+      security-release advisories, not a vendor policy classification.
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - Apple does not offer a paid or extended-support program for iOS
+      generations. No iOS 18 end-of-support date is published; whether Apple
+      will publish further iOS 18 releases is not announced.
+  source_evidence:
+  - publisher: Apple Inc.
+    url: https://support.apple.com/en-us/100100
+    role: security_release_listing_with_generation_start_date_and_advisory_dates
+    source_revision_date: '2026-11-09'
+    retrieved_at: '2026-11-29'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact iOS generation only; they do not prove
+    that any device runs this generation or receives these updates.
+  - Apple does not publish a fixed end-of-support date for iOS generations;
+    the end boundary is UNKNOWN by design. The observed newest-entry date
+    (2026-11-09) is supplementary context recorded in conditions, not a
+    boundary field; do not promote it to an EOL date.
+  - The channel value records the page's position at retrieval; iOS 18 is two
+    generations behind the newest generation at review yet still receiving
+    security releases, so the channel label must not be read as a permanent
+    product property.
+  - Per-device model eligibility varies per release and is not normalized into
+    this record.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - This repository's tested platform support is not established by these
+    sources; iOS is not in the CI matrix.

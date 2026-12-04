@@ -1,0 +1,39 @@
+id: T0840
+name: Network Connection Enumeration
+tactic: Discovery
+description: >-
+  Adversary enumerates network connections/services from a foothold in the
+      user zone to map what is reachable before acting. Modeled as discovery
+      collection from a user-zone host while an OT path exists.
+preconditions:
+- all_asset:
+  - type:
+    - WORKSTATION
+    - ENGINEERING_STATION
+    - SERVER
+    zone_kind:
+    - IT
+    has_ip: true
+- any_asset:
+    type:
+    - PLC
+    - RTU
+    reachable_from_zone_kind:
+    - IT
+state_effects:
+- op: collect_data
+  params:
+    data: connection_inventory
+detection_sensors: ['network_ids']
+simulated_effects:
+- Connection/service inventory collected from the user-zone host.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on scan/enumeration patterns from user-zone hosts.
+- Log and baseline connection attempts across zone boundaries.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1: segmentation limits what enumeration can find.'
+- 'IEC 62443-3-3 SR 6.2: continuous monitoring of network activity.'
+references:
+- https://attack.mitre.org/techniques/T0840/

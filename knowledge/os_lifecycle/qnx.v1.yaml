@@ -1,0 +1,1578 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-18'
+records:
+- id: BLACKBERRY-QNX-SDP-8-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 8.0.x
+    version: '8.0.x'
+    edition: SDP (includes QNX Neutrino RTOS 8 + QNX Screen 4 + QNX Hypervisor 8)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2031-12-31'
+    reported_end_dates:
+    - date: '2031-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX SDP 8.0.x; Initial Availability listed as December 2023 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2031-12-31'
+    end_date: '2033-12-31'
+    reported_end_dates:
+    - date: '2033-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 8.0.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models each SDP release as Initial Availability (GA) followed by End of Sale and Standard Support (EOS) and then End of Life (EOL); the EOS→EOL window is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - The GA date (December 2023) is published at month granularity only; standard_support.start_date remains UNKNOWN because no day-level GA date is available in the source.
+    - Extended support is scheduled (EOS 2031 and EOL 2033 are both in the future at review); the terms and pricing of post-EOS maintenance are not established by this source.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_qnx_sdp_8_0_x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: BlackBerry
+    url: https://www.qnx.com/download/group.html?programid=64559
+    role: legacy_products_eol_page_corroboration_of_qnx_lifecycle_policy
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - The GA date (December 2023) is month-level only in the source; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-7-1-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 7.1.x
+    version: '7.1.x'
+    edition: SDP (includes QNX Neutrino RTOS 7.1, QNX Neutrino RTOS 7.1 on AWS, QNX Neutrino RTOS 7.1 on Azure, QNX Acoustics Management Platform 3.2)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2028-07-31'
+    reported_end_dates:
+    - date: '2028-07-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX SDP 7.1.x; Initial Availability listed as July 2020 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2028-07-31'
+    end_date: '2030-07-31'
+    reported_end_dates:
+    - date: '2030-07-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 7.1.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the SDP release as GA → EOS → EOL; the EOS→EOL window (2028-07-31 to 2030-07-31) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - The GA date (July 2020) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+    - Extended support is scheduled (EOS 2028 and EOL 2030 are both in the future at review).
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_qnx_sdp_7_1_x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - The GA date (July 2020) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS boundary.
+  - QNX SDP 7.1.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2028-07-31.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-6-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 6.6.x
+    version: '6.6.x'
+    edition: SDP (includes QNX Neutrino RTOS 6.6 + QNX Momentics Tool Suite 6.6)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX SDP 6.6.x; the qnx.com Legacy Products page independently states QNX SDP 6.6.x EOL as of Feb. 29, 2024. Initial Availability listed as February 2014 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2022-12-31'
+    end_date: '2024-02-29'
+    reported_end_dates:
+    - date: '2024-02-29'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.6.x; corroborated by the qnx.com Legacy Products page ("declared End of Life (EOL) as of Feb. 29, 2024").
+      source_url: https://lifecycle.qnx.com/
+    - date: '2024-02-29'
+      statement: qnx.com Legacy Products page (programid=64559) states QNX SDP 6.6.x and its associated products have been declared End of Life (EOL) as of Feb. 29, 2024; the page includes the QNX Neutrino RTOS 6.6 and QNX Momentics Tool Suite 6.6.
+      source_url: https://www.qnx.com/download/group.html?programid=64559
+    conditions:
+    - The QNX lifecycle table models the SDP release as GA → EOS → EOL; the EOS→EOL window (2022-12-31 to 2024-02-29) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2024-02-29).
+    - extended_support.status is 'available' because the EOS→EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (February 2014) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+    - The two independent QNX-published sources (lifecycle.qnx.com table + qnx.com Legacy Products page) agree on the EOL date (2024-02-29), strengthening the end_of_support determination.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_qnx_sdp_6_6_x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: BlackBerry
+    url: https://www.qnx.com/download/group.html?programid=64559
+    role: legacy_products_eol_page_independent_corroboration_of_6_6_x_eol_date
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 6.6.x reached End of Life on 2024-02-29 (confirmed by two independent QNX-published sources); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (February 2014) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS and EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-7-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 7.0.x
+    version: '7.0.x'
+    edition: SDP (includes QNX Acoustics Management Platform 2.0/3.0, QNX Platform for ADAS 2.0, QNX Platform for Instrument Clusters 2.0, QNX Multimedia Suite 2.0, QNX Web Browser 2.0, QNX SDK for Smartphone Connectivity 2.0, QNX Speech Framework 1.0)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: extended_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2025-03-31'
+    reported_end_dates:
+    - date: '2025-03-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX SDP 7.0.x; Initial Availability listed as March 2017 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2025-03-31'
+    end_date: '2027-03-31'
+    reported_end_dates:
+    - date: '2027-03-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 7.0.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the SDP release as GA -> EOS -> EOL; the EOS->EOL window (2025-03-31 to 2027-03-31) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) the product is past EOS (2025-03-31) but before EOL (2027-03-31), so it is in the extended-support window (extended_support.status available); the derivation returns extended_support.
+    - The GA date (March 2017) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_qnx_sdp_7_0_x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 7.0.x is past End of Sale and Standard Support (EOS 2025-03-31) but before End of Life (EOL 2027-03-31); at review (2026-11-18) it is in the extended-support window.
+  - The GA date (March 2017) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-5-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 6.5.x
+    version: '6.5.x'
+    edition: SDP (includes QNX SDP 6.5.0 Service Pack 1, QNX Platform for ADAS 1.0, QNX Platform for Instrument Clusters 1.0, QNX Neutrino Secure Kernel 6.5.x, QNX Neutrino RTOS Certified Plus 1.0, QNX Momentics 6.5.x, QNX Neutrino RTOS for Medical Devices 1.0)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.5.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for QNX SDP 6.5.x; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as August 2010 (month-level, no day); standard_support.start_date remains UNKNOWN.
+    - The EOL date (2022-12-31) is corroborated by the qnx.com Legacy Products page which lists QNX SDP 6.5.x EOL as of Dec. 31, 2022.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_eol_for_qnx_sdp_6_5_x_eos_na_direct_to_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: BlackBerry
+    url: https://www.qnx.com/download/group.html?programid=64559
+    role: legacy_products_eol_page_corroboration_of_6_5_x_eol_date
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 6.5.x reached End of Life on 2022-12-31 (corroborated by two independent QNX-published sources); the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase. At review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (August 2010) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-4-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 6.4.x
+    version: '6.4.x'
+    edition: SDP (includes QNX Neutrino Secure Kernel 6.4.x, QNX Momentics 6.4.x with Source/Development kits, Runtime kits, and Photon microGUI for QNX 6.4.x)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.4.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date.
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for QNX SDP 6.4.x; the release transitions directly from standard support to End of Life with no separate extended-support phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as November 2008 (month-level, no day); standard_support.start_date remains UNKNOWN.
+    - The EOL date (2022-12-31) is corroborated by the qnx.com Legacy Products page which lists QNX SDP 6.4.x EOL as of Dec. 31, 2022.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_eol_for_qnx_sdp_6_4_x_eos_na_direct_to_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  - publisher: BlackBerry
+    url: https://www.qnx.com/download/group.html?programid=64559
+    role: legacy_products_eol_page_corroboration_of_6_4_x_eol_date
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 6.4.x reached End of Life on 2022-12-31 (corroborated by two independent QNX-published sources); the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase. At review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (November 2008) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-3-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 6.3.x
+    version: '6.3.x'
+    edition: SDP (includes all associated Technology Development Kits (TDKs), Board Support Packages (BSPs), Driver Development Kits (DDKs), QNX Momentics 6.3.x with Source/Development kits, Runtime kits, and Photon microGUI for QNX 6.3.x)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.3.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date.
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for QNX SDP 6.3.x; the release transitions directly from standard support to End of Life with no separate extended-support phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as June 2004 (month-level, no day); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_eol_for_qnx_sdp_6_3_x_eos_na_direct_to_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 6.3.x reached End of Life on 2022-12-31 (per the QNX lifecycle table); the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase. At review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (June 2004) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-2-X
+  product:
+    vendor: BlackBerry
+    name: QNX Software Development Platform 6.2.x
+    version: '6.2.x'
+    edition: SDP (includes all associated Board Support Packages (BSPs), QNX Momentics 6.2.x with Source/Development kits and Runtime kits)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.2.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date. (The earlier coverage note "6.2.x EOS Dec 31 2022" was a mislabel; Dec 31 2022 is the EOL, not the EOS, per the official table.)
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for QNX SDP 6.2.x; the release transitions directly from standard support to End of Life with no separate extended-support phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as February 2003 (month-level, no day); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_eol_for_qnx_sdp_6_2_x_eos_na_direct_to_eol
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this SDP installed.
+  - QNX SDP 6.2.x reached End of Life on 2022-12-31 (per the QNX lifecycle table); the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase. At review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (February 2003) is month-level only; standard_support.start_date remains UNKNOWN, and the derivation relies on the EOL boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-8-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor for Safety 8.0.x
+    version: '8.0.x'
+    edition: Hypervisor for Safety (includes associated QNX Advanced Virtualization Frameworks for Safety; type-1 virtualization partitioning for safety-certified domains)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2034-03-31'
+    reported_end_dates:
+    - date: '2034-03-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor for Safety 8.0.x; Initial Availability listed as March 2026 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2034-03-31'
+    end_date: '2036-03-31'
+    reported_end_dates:
+    - date: '2036-03-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor for Safety 8.0.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2034-03-31 to 2036-03-31) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2034-03-31) and EOL (2036-03-31) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (March 2026) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-for-safety-8-0-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor for Safety 8.0.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2034-03-31.
+  - The GA date (March 2026) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-SAFETY-8-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Safety 8.0.x
+    version: '8.0.x'
+    edition: Safety-certified RTOS (IEC 61508 / ISO 26262 SIL4-capable; standalone safety OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2033-08-31'
+    reported_end_dates:
+    - date: '2033-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Safety 8.0.x; Initial Availability listed as August 2025 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2033-08-31'
+    end_date: '2035-08-31'
+    reported_end_dates:
+    - date: '2035-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Safety 8.0.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2033-08-31 to 2035-08-31) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2033-08-31) and EOL (2035-08-31) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (August 2025) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-safety-8-0-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Safety 8.0.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2033-08-31.
+  - The GA date (August 2025) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-8-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor 8.0.x
+    version: '8.0.x'
+    edition: Hypervisor (type-1 virtualization partitioning; part of QNX SDP 8.0.x bundle but listed as a distinct lifecycle row)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2033-02-28'
+    reported_end_dates:
+    - date: '2033-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor 8.0.x; Initial Availability listed as February 2025 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2033-02-28'
+    end_date: '2035-02-28'
+    reported_end_dates:
+    - date: '2035-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor 8.0.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2033-02-28 to 2035-02-28) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2033-02-28) and EOL (2035-02-28) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (February 2025) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-8-0-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor 8.0.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2033-02-28.
+  - The GA date (February 2025) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-2-2-X
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor for Safety 2.2.x
+    version: '2.2.x'
+    edition: Hypervisor for Safety (includes associated QNX Advanced Virtualization Frameworks for Safety)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2030-11-30'
+    reported_end_dates:
+    - date: '2030-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor for Safety 2.2.x; Initial Availability listed as November 2022 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2030-11-30'
+    end_date: '2032-11-30'
+    reported_end_dates:
+    - date: '2032-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor for Safety 2.2.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2030-11-30 to 2032-11-30) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2030-11-30) and EOL (2032-11-30) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (November 2022) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-for-safety-2-2-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor for Safety 2.2.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2030-11-30.
+  - The GA date (November 2022) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-2-2-X
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor 2.2.x
+    version: '2.2.x'
+    edition: Hypervisor (includes associated QNX Advanced Virtualization Frameworks, QNX Cabin 1.x, QNX Hypervisor 2.2 on AWS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2029-02-28'
+    reported_end_dates:
+    - date: '2029-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor 2.2.x; Initial Availability listed as February 2021 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2029-02-28'
+    end_date: '2031-02-28'
+    reported_end_dates:
+    - date: '2031-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor 2.2.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2029-02-28 to 2031-02-28) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2029-02-28) and EOL (2031-02-28) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (February 2021) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-2-2-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor 2.2.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2029-02-28.
+  - The GA date (February 2021) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-2-X
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Safety 2.2.x
+    version: '2.2.x'
+    edition: Safety-certified RTOS (includes QNX Filesystem for Safety 1.x, QNX OS for Safety 2.2.3 on AWS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2028-11-30'
+    reported_end_dates:
+    - date: '2028-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Safety 2.2.x; Initial Availability listed as November 2020 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2028-11-30'
+    end_date: '2030-11-30'
+    reported_end_dates:
+    - date: '2030-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Safety 2.2.x.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2028-11-30 to 2030-11-30) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2028-11-30) and EOL (2030-11-30) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (November 2020) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-safety-2-2-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Safety 2.2.x remains in mainstream (standard) support at review (2026-11-18); EOS is 2028-11-30.
+  - The GA date (November 2020) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-FOR-SAFETY-2-0
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor for Safety 2.0
+    version: '2.0'
+    edition: Hypervisor for Safety (includes associated QNX Advanced Virtualization Frameworks for Safety)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2027-11-30'
+    reported_end_dates:
+    - date: '2027-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor for Safety 2.0; Initial Availability listed as November 2019 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2027-11-30'
+    end_date: '2029-11-30'
+    reported_end_dates:
+    - date: '2029-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor for Safety 2.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2027-11-30 to 2029-11-30) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2027-11-30) and EOL (2029-11-30) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (November 2019) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-for-safety-2-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor for Safety 2.0 remains in mainstream (standard) support at review (2026-11-18); EOS is 2027-11-30.
+  - The GA date (November 2019) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-1
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Safety 2.1
+    version: '2.1'
+    edition: Safety-certified RTOS (includes QNX Black Channel Communications Technology 1.0)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2027-08-31'
+    reported_end_dates:
+    - date: '2027-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Safety 2.1; Initial Availability listed as August 2019 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: scheduled
+    start_date: '2027-08-31'
+    end_date: '2029-08-31'
+    reported_end_dates:
+    - date: '2029-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Safety 2.1.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2027-08-31 to 2029-08-31) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) both EOS (2027-08-31) and EOL (2029-08-31) are in the future, so the product is in mainstream (standard) support; extended_support.status is scheduled.
+    - The GA date (August 2019) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-safety-2-1
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Safety 2.1 remains in mainstream (standard) support at review (2026-11-18); EOS is 2027-08-31.
+  - The GA date (August 2019) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-MEDICAL-2-0
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Medical 2.0
+    version: '2.0'
+    edition: Medical-certified RTOS (IEC 62304 medical-device software lifecycle; standalone medical OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: extended_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2026-02-28'
+    reported_end_dates:
+    - date: '2026-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Medical 2.0; Initial Availability listed as February 2018 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2026-02-28'
+    end_date: '2028-02-29'
+    reported_end_dates:
+    - date: '2028-02-29'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Medical 2.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2026-02-28 to 2028-02-29) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) the product is past EOS (2026-02-28) but before EOL (2028-02-29), so it is in the extended-support window; extended_support.status is available.
+    - The GA date (February 2018) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-medical-2-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Medical 2.0 is past End of Sale and Standard Support (EOS 2026-02-28) but before End of Life (EOL 2028-02-29); at review (2026-11-18) it is in the extended-support window.
+  - The GA date (February 2018) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-2-0
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor 2.0
+    version: '2.0'
+    edition: Hypervisor (includes associated QNX Advanced Virtualization Frameworks)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: extended_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2026-04-30'
+    reported_end_dates:
+    - date: '2026-04-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor 2.0; Initial Availability listed as April 2018 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2026-04-30'
+    end_date: '2028-04-30'
+    reported_end_dates:
+    - date: '2028-04-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor 2.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2026-04-30 to 2028-04-30) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) the product is past EOS (2026-04-30) but before EOL (2028-04-30), so it is in the extended-support window; extended_support.status is available.
+    - The GA date (April 2018) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-2-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor 2.0 is past End of Sale and Standard Support (EOS 2026-04-30) but before End of Life (EOL 2028-04-30); at review (2026-11-18) it is in the extended-support window.
+  - The GA date (April 2018) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-SAFETY-2-0
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Safety 2.0
+    version: '2.0'
+    edition: Safety-certified RTOS (standalone safety OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: extended_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2026-02-28'
+    reported_end_dates:
+    - date: '2026-02-28'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Safety 2.0; Initial Availability listed as February 2018 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2026-02-28'
+    end_date: '2028-02-29'
+    reported_end_dates:
+    - date: '2028-02-29'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Safety 2.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2026-02-28 to 2028-02-29) is the extended-support phase, so extended_support.start_date is set to the EOS date.
+    - At review (2026-11-18) the product is past EOS (2026-02-28) but before EOL (2028-02-29), so it is in the extended-support window; extended_support.status is available.
+    - The GA date (February 2018) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-safety-2-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Safety 2.0 is past End of Sale and Standard Support (EOS 2026-02-28) but before End of Life (EOL 2028-02-29); at review (2026-11-18) it is in the extended-support window.
+  - The GA date (February 2018) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-HYPERVISOR-1-0
+  product:
+    vendor: BlackBerry
+    name: QNX Hypervisor 1.0
+    version: '1.0'
+    edition: Hypervisor (includes associated QNX Advanced Virtualization Frameworks)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2023-11-30'
+    reported_end_dates:
+    - date: '2023-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX Hypervisor 1.0; Initial Availability listed as November 2015 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2023-11-30'
+    end_date: '2025-11-30'
+    reported_end_dates:
+    - date: '2025-11-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Hypervisor 1.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2023-11-30 to 2025-11-30) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2025-11-30).
+    - extended_support.status is 'available' because the EOS->EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (November 2015) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-hypervisor-1-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Hypervisor 1.0 reached End of Life on 2025-11-30 (per the QNX lifecycle table); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (November 2015) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-SAFETY-1-0
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Safety 1.0
+    version: '1.0'
+    edition: Safety-certified RTOS (standalone safety OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2023-08-31'
+    reported_end_dates:
+    - date: '2023-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Safety 1.0; Initial Availability listed as August 2015 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2023-08-31'
+    end_date: '2025-08-31'
+    reported_end_dates:
+    - date: '2025-08-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Safety 1.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2023-08-31 to 2025-08-31) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2025-08-31).
+    - extended_support.status is 'available' because the EOS->EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (August 2015) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-safety-1-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Safety 1.0 reached End of Life on 2025-08-31 (per the QNX lifecycle table); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (August 2015) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-AUTOMOTIVE-SAFETY-1-0
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Automotive Safety 1.0
+    version: '1.0'
+    edition: Automotive safety RTOS (ISO 26262 ASIL-D-capable; standalone automotive safety OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Automotive Safety 1.0; Initial Availability listed as July 2014 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2022-12-31'
+    end_date: '2024-07-31'
+    reported_end_dates:
+    - date: '2024-07-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Automotive Safety 1.0.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2022-12-31 to 2024-07-31) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2024-07-31).
+    - extended_support.status is 'available' because the EOS->EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (July 2014) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-automotive-safety-1-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Automotive Safety 1.0 reached End of Life on 2024-07-31 (per the QNX lifecycle table); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (July 2014) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-OS-FOR-MEDICAL-1-1
+  product:
+    vendor: BlackBerry
+    name: QNX OS for Medical 1.1
+    version: '1.1'
+    edition: Medical-certified RTOS (IEC 62304; standalone medical OS)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX OS for Medical 1.1; Initial Availability listed as July 2014 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2022-12-31'
+    end_date: '2024-06-30'
+    reported_end_dates:
+    - date: '2024-06-30'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX OS for Medical 1.1.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2022-12-31 to 2024-06-30) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2024-06-30).
+    - extended_support.status is 'available' because the EOS->EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (July 2014) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-os-for-medical-1-1
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX OS for Medical 1.1 reached End of Life on 2024-06-30 (per the QNX lifecycle table); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (July 2014) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-CAR-PLATFORM-2-0-RR
+  product:
+    vendor: BlackBerry
+    name: QNX CAR Platform 2.0 RR
+    version: '2.0 RR'
+    edition: Connected vehicle platform (Reference Release for in-cabin infotainment + connectivity)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Sale and Standard Support (EOS) date for QNX CAR Platform 2.0 RR; Initial Availability listed as January 2013 (month-level, no day).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: available
+    start_date: '2022-12-31'
+    end_date: '2023-01-31'
+    reported_end_dates:
+    - date: '2023-01-31'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX CAR Platform 2.0 RR.
+      source_url: https://lifecycle.qnx.com/
+    conditions:
+    - The QNX lifecycle table models the release as GA -> EOS -> EOL; the EOS->EOL window (2022-12-31 to 2023-01-31) was the extended-support phase, now exhausted at review (2026-11-18 > EOL 2023-01-31).
+    - extended_support.status is 'available' because the EOS->EOL extended phase was an offered QNX maintenance window; it is now closed (past EOL), and the derivation returns end_of_support.
+    - The GA date (January 2013) is published at month granularity only; standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-car-platform-2-0-rr
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX CAR Platform 2.0 RR reached End of Life on 2023-01-31 (per the QNX lifecycle table); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (January 2013) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-SDP-6-1-X-AND-6-0-X
+  product:
+    vendor: BlackBerry
+    name: QNX SDP 6.1.x and 6.0.x
+    version: '6.1.x and 6.0.x'
+    edition: SDP (includes QNX Realtime Platform 6.x, QNX Cross Development Kit 6.x, QNX Development Kit (Self-hosted) 6.x)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX SDP 6.1.x and 6.0.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-sdp-6-1-x-and-6-0-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX SDP 6.1.x and 6.0.x reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-AVIAGE
+  product:
+    vendor: BlackBerry
+    name: QNX Aviage
+    version: 'all'
+    edition: Aviation acoustic middleware suite (includes Aviage Acoustic Processing Kits and Cores, all Aviage Middleware products)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Aviage. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-aviage
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Aviage reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-NEUTRINO-2-X
+  product:
+    vendor: BlackBerry
+    name: QNX Neutrino 2.x
+    version: '2.x'
+    edition: Legacy Neutrino RTOS (and associated products)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Neutrino 2.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-neutrino-2-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Neutrino 2.x reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-NEUTRINO-1-X
+  product:
+    vendor: BlackBerry
+    name: QNX Neutrino 1.x
+    version: '1.x'
+    edition: Legacy Neutrino RTOS (and associated products)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Neutrino 1.x. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-neutrino-1-x
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Neutrino 1.x reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-PHINDOWS
+  product:
+    vendor: BlackBerry
+    name: QNX Phindows
+    version: 'all'
+    edition: Windows-based remote Photon GUI client (legacy remote-display product)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Phindows. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-phindows
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Phindows reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-4-PRODUCT-SUITE
+  product:
+    vendor: BlackBerry
+    name: QNX 4 Product Suite
+    version: '4'
+    edition: Legacy QNX 4 OS suite (including Photon microGUI for QNX 4)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX 4 Product Suite. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-4-product-suite
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX 4 Product Suite reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-2
+  product:
+    vendor: BlackBerry
+    name: QNX 2
+    version: '2'
+    edition: Legacy QNX 2 OS (pre-Neutrino microkernel era)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-03-01'
+    reported_end_dates:
+    - date: '2022-03-01'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX 2. The lifecycle table explicitly states EOS = "N/A - moving directly to EOL" for this release, so the standard-support end_date is set to the EOL date (there is no separate EOS milestone).
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - moving directly to EOL" for this release; the release transitions directly from standard support to End of Life with no separate extended-support (EOS->EOL) phase, so extended_support.status is not_offered.
+    - Initial Availability (GA) listed as Pre 2003 (no day-level date); standard_support.start_date remains UNKNOWN.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-2
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX 2 reached End of Life on 2022-03-01 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - moving directly to EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: BLACKBERRY-QNX-NEUTRINO-RTOS-SAFE-KERNEL-1-0
+  product:
+    vendor: BlackBerry
+    name: QNX Neutrino RTOS Safe Kernel 1.0
+    version: '1.0'
+    edition: Safety-certified kernel (standalone safety-certified Neutrino kernel; lifecycle table states EOS = 'N/A - already EOL')
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2016-03-16'
+    reported_end_dates:
+    - date: '2016-03-16'
+      statement: QNX lifecycle table (lifecycle.qnx.com) End of Life (EOL) date for QNX Neutrino RTOS Safe Kernel 1.0 (March 16, 2016). The lifecycle table explicitly states EOS = "N/A - already EOL" for this release, indicating the product was already past End of Life at the time the table was published, with no separate EOS milestone.
+      source_url: https://lifecycle.qnx.com/
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The QNX lifecycle table states EOS = "N/A - already EOL" for this release; the product was already past End of Life when the table was published, so there is no separate extended-support (EOS->EOL) phase and extended_support.status is not_offered.
+  source_evidence:
+  - publisher: BlackBerry
+    url: https://lifecycle.qnx.com/
+    role: structured_lifecycle_table_ga_eos_eol_for_blackberry-qnx-neutrino-rtos-safe-kernel-1-0
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact BlackBerry QNX product release only; they do not prove that any host or embedded device has this product installed.
+  - QNX Neutrino RTOS Safe Kernel 1.0 reached End of Life on 2016-03-16 (per the QNX lifecycle table; the lifecycle table states EOS = "N/A - already EOL", so there is no extended-support phase); at review (2026-11-18) it is past EOL — end_of_support.
+  - The GA date (Pre 2003) is month-level only (or 'Pre 2003' for legacy releases); standard_support.start_date remains UNKNOWN, and the derivation relies on the EOS/EOL boundaries.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.

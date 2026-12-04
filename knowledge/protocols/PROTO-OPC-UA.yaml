@@ -1,0 +1,41 @@
+# Protocol catalog: OPC UA (IEC 62541)
+id: PROTO-OPC-UA
+protocol: opc-ua
+name: OPC UA
+default_port: 4840
+authentication: >-
+  Feature-rich but configuration-dependent. OPC UA supports None, Basic128Rsa15,
+  Basic256, Basic256Sha256 and newer security policies; anonymous and
+  user/password or certificate identities exist per endpoint. A server
+  configured with security policy None plus anonymous logon provides no
+  origin authentication or confidentiality - a frequent legacy default that
+  undermines the protocol's own capabilities.
+posture_warnings:
+  - id: PW-OPCUA-SECURITY-NONE
+    condition:
+      - all_asset:
+          - service_protocol: [opc-ua]
+            service_auth: [none]
+    enables: [T0882, T0861, T0811]
+    note: >-
+      Security policy None + anonymous identity exposes address space,
+      tags and history to any reachable client: theft of operational
+      information and tag/repository enumeration are enabled.
+  - id: PW-OPCUA-REACHABLE-ACROSS-TRUST
+    condition:
+      - all_asset:
+          - service_protocol: [opc-ua]
+            service_auth: [none]
+            reachable_from_zone_kind: [IT]
+    enables: [T0830, T0882]
+    note: >-
+      Data-access servers reachable from user zones support mediation and
+      bulk extraction postures.
+references:
+  - "IEC 62541 'OPC Unified Architecture' specification"
+  - "OPC Foundation, 'OPC UA Security - Best Practices'"
+  - "https://reference.opcfoundation.org/specs/OPC-10000-2/full"
+  - "https://reference.opcfoundation.org/specs/OPC-10000-7/full"
+  - "https://opcfoundation.org/security-bulletins/"
+  - "https://files.opcfoundation.org/SecurityBulletins/OPC%20Foundation%20Security%20Bulletin%20CVE-2024-42513.pdf"
+  - "https://attack.mitre.org/matrices/ics/"

@@ -1,0 +1,28 @@
+id: VUL-DATABASE-ON-UNTRUSTED-INTERFACE
+name: Database service reachable from a non-management network
+severity: high
+kind: configuration
+applicability:
+  - all_asset:
+      - service_protocol: [postgresql, mysql, mariadb, sqlserver, oracle-db, mongodb, redis]
+        reachable_from_zone_kind: [IT, DMZ]
+summary: >-
+  A relational or NoSQL database service (PostgreSQL, MySQL/MariaDB, Microsoft
+  SQL Server, Oracle Database, MongoDB, Redis) listens on an interface
+  reachable from a non-management zone instead of being confined to the
+  application or management network. This is an exposure and hygiene
+  condition, not a confirmed vulnerability: reachability alone does not
+  establish exploitation and no CVE is implied. The predicate fires only when
+  a modeled asset declares one of the listed service protocols and the asset
+  is reachable from IT or DMZ; it does not evaluate authentication state or
+  data exposure. Version applicability of any vendor advisory remains UNKNOWN
+  without the exact software version, and no ATT&CK for ICS technique IDs are
+  attached for the same registry-scope reason as the other web-domain posture
+  records.
+techniques: []
+mitigations:
+  - "Restrict database listeners to the application/management network segment and enforce segmentation at the zone boundary (IEC 62443-3-3 SR 5.1)."
+  - "Require authentication on every database listener; for Redis use the vendor-documented protected mode and ACLs."
+references:
+  - "Redis security documentation (network security and protected mode): https://redis.io/docs/latest/operate/oss_and_stack/management/security/"
+  - "OWASP API Security Top 10 (2023) - top ten risk list: https://api-security.owasp.org/editions/2023/en/0x11-t10"

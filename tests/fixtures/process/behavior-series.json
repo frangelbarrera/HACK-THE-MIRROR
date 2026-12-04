@@ -1,0 +1,37 @@
+{
+  "schema": "htm.process-signals/1",
+  "series": [
+    {
+      "series_id": "plc01-calm-window",
+      "asset_id": "PLC-01",
+      "rule_id": "BEH-PROCESS-SPEED-OSCILLATION",
+      "signal": "rotational_speed",
+      "unit": "rpm",
+      "sample_interval_seconds": 1,
+      "samples": [
+        1480,
+        1482,
+        1479,
+        1481,
+        1478,
+        1482
+      ]
+    },
+    {
+      "series_id": "plc01-oscillating-window",
+      "asset_id": "PLC-01",
+      "rule_id": "BEH-PROCESS-SPEED-OSCILLATION",
+      "signal": "rotational_speed",
+      "unit": "rpm",
+      "sample_interval_seconds": 1,
+      "samples": [
+        1470,
+        1510,
+        1465,
+        1515,
+        1460,
+        1520
+      ]
+    }
+  ]
+}

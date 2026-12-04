@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "claim_records": 123,
+    "dataset_records": 90,
+    "native_dataset_catalogue_entries": 86,
+    "native_evidence_claims": 123,
+    "native_matrix_records": 123,
+    "quarantined_relationship_records": 0,
+    "relationship_records": 109,
+    "snapshot_records": 4,
+    "source_records": 190
+  },
+  "license_policy": "Dataset licenses are mapped conservatively. PER_RECORD/REVIEW_REQUIRED/unknown are not promoted. Internal research artifacts remain review_required.",
+  "normalizer_version": "1.0.0",
+  "promotion_policy": "ACCEPTED_FOR_INGESTION is mapped to REVIEW_REQUIRED; no record becomes ACCEPTED_FOR_QUERY automatically.",
+  "provisional_source_records": 85,
+  "runtime_activation": false,
+  "source_files": {
+    "catalogue": {
+      "path": "centaurus/raw/andromeda-evolution/research/andromeda-evolution/master_dataset_catalogue.yaml",
+      "sha256": "e3a32047f8a8591aa8aa667861dcd4503451045cf7b1680bb3d1715cc1414667",
+      "size_bytes": 158025
+    },
+    "evidence": {
+      "path": "centaurus/raw/andromeda-evolution/research/andromeda-evolution/evidence_ledger.jsonl",
+      "sha256": "c57898851e1435a5c6d0fad68ee4c3082439f734964af87979200424ad87ad4d",
+      "size_bytes": 184526
+    },
+    "matrix": {
+      "path": "centaurus/raw/andromeda-evolution/research/andromeda-evolution/corroboration_matrix.yaml",
+      "sha256": "378430690c0d70102b2b372d02d4bc403fe180c872fdbe5b59b33bedca0deeb3",
+      "size_bytes": 58999
+    },
+    "source_registry": {
+      "path": "centaurus/raw/shared/knowledge/intelligence/andromeda-sources.yaml",
+      "sha256": "1b6d6107af3db0b524641981cca599732e1a1fe2a338860f520c2c43b51dfdba",
+      "size_bytes": 1097910
+    }
+  },
+  "source_reference_crosswalk": {
+    "exact_matches": 1,
+    "missing_source_ref": 82,
+    "unresolved_native_aliases": 3
+  },
+  "source_registry_records": 104,
+  "source_snapshot_commit": "2d5944f234d811b4ec686637b710412aaccd65dc",
+  "validation": {
+    "json_schema": "passed",
+    "referential_integrity": "passed",
+    "unresolved_native_relationships": 0
+  }
+}

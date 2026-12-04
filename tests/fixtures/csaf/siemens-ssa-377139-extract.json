@@ -1,0 +1,194 @@
+{
+  "$schema": "https://docs.oasis-open.org/csaf/csaf/v2.0/csaf_json_schema.json",
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "title": "SSA-377139: Path Traversal Vulnerabilities in Industrial Edge Device Kit",
+    "tracking": {
+      "current_release_date": "2026-10-13T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-377139",
+      "initial_release_date": "2026-10-13T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-10-13T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "interim",
+      "version": "1"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-377139 HTML",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-377139.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-377139 CSAF",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-377139.json"
+      }
+    ]
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Siemens",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "Industrial Edge Device Kit - arm64 V1.10",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "Industrial Edge Device Kit - arm64 V1.10",
+                  "product_id": "1"
+                }
+              }
+            ]
+          },
+          {
+            "category": "product_name",
+            "name": "Industrial Edge Device Kit - arm64 V1.26",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/<1.26.2.1",
+                "product": {
+                  "name": "Industrial Edge Device Kit - arm64 V1.26 < V1.26.2-1",
+                  "product_id": "17"
+                }
+              }
+            ]
+          },
+          {
+            "category": "product_name",
+            "name": "Industrial Edge Device Kit - arm64 V1.27",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/<1.27.1.1",
+                "product": {
+                  "name": "Industrial Edge Device Kit - arm64 V1.27 < V1.27.1-1",
+                  "product_id": "18"
+                }
+              }
+            ]
+          },
+          {
+            "category": "product_name",
+            "name": "Industrial Edge Device Kit - arm64 V1.28",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:intdot/<1.28.0.6",
+                "product": {
+                  "name": "Industrial Edge Device Kit - arm64 V1.28 < V1.28.0-6",
+                  "product_id": "19"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-44414",
+      "cwe": {
+        "id": "CWE-35",
+        "name": "Path Traversal: '.../...//'"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Affected systems do not properly restrict access to internal APIs and paths for authenticated users. This could allow an authenticated remote attacker to access sensitive internal information, which in the worst case could be leveraged to facilitate unauthorized access to the system.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "Ensure network access to affected products is limited to trusted parties only",
+          "product_ids": [
+            "1",
+            "17",
+            "18",
+            "19"
+          ]
+        },
+        {
+          "category": "no_fix_planned",
+          "details": "Currently no fix is planned",
+          "product_ids": [
+            "1"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V1.26.2-1 or later version",
+          "product_ids": [
+            "17"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V1.27.1-1 or later version",
+          "product_ids": [
+            "18"
+          ]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "Update to V1.28.0-6 or later version",
+          "product_ids": [
+            "19"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 9.1,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "1",
+            "17",
+            "18",
+            "19"
+          ]
+        }
+      ],
+      "title": "CVE-2026-44414"
+    }
+  ]
+}

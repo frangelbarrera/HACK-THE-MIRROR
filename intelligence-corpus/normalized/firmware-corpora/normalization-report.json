@@ -1,0 +1,20 @@
+{
+  "license_policy": "Research/vendor-published terms remain REVIEW_REQUIRED; no firmware images or tools are acquired or executed.",
+  "normalizer": "centaurus-firmware-corpora",
+  "output_sha256": {
+    "records.jsonl": "7c9902f2d092f70255e168ac262d1194e433429977934057c7686f8020e0d939"
+  },
+  "record_count": 6,
+  "record_kinds": {
+    "corpus": 3,
+    "measured_findings": 1,
+    "study_corpus": 1,
+    "toolchain": 1
+  },
+  "runtime_activation": false,
+  "source_commit": "e9b3b8a5b0a033e47198d124d00d4ddc48a94f4f",
+  "source_path": "knowledge/firmware_corpora/firmware_corpora.v1.yaml",
+  "source_sha256": "4a80524d60e57eec04186e58cf7d00dd0d7311439d866b14076320ed641489ce",
+  "source_tree": "e5897450fccc93ec443d0a72359cfa32bdee88f6",
+  "version": "1.0.0"
+}

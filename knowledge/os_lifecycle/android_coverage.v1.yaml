@@ -1,0 +1,33 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-29'
+exhaustive_claim: false
+record_file: android.v1.yaml
+coverage_statement: >-
+  Sixth bounded lifecycle batch: only the Android platform version listed
+  below has a product-specific lifecycle record in this repository. Android
+  patch delivery to devices is an OEM/carrier action per the AOSP
+  documentation, and Google publishes no device-independent end-of-support
+  date for platform versions, so the record's end boundary is UNKNOWN by
+  design. This is not universal Android coverage. Missing platform versions,
+  per-OEM device programs, and form-factor variants must not be inferred from
+  the "Android" family name or a device label.
+covered_records:
+- record_id: GOOGLE-ANDROID-16
+  product: Android 16 (stable release)
+  status: documented_with_date_review
+not_yet_represented:
+- Android platform versions other than 16, including Android 15 (whose
+  general-availability date was not verified from a Google primary source in
+  this pass) and any successor platform release published after the review
+  date.
+- Android form-factor variants as separate products, including Wear OS,
+  Android TV, Android Automotive, Android XR, and Android Go.
+- Per-OEM and per-device patch commitments (Google Pixel device programs,
+  Samsung, and other manufacturers), including per-device end-of-update
+  dates.
+- Per-carrier delivery behavior and carrier-locked device variants.
+- Android Enterprise / managed-device posture and patch-compliance states.
+- Point releases and quarterly platform releases (QPRs) beyond the initial
+  stable release covered by the announcement post.
+- iOS, iPadOS, and other mobile platforms, which are covered by their own
+  batches or remain unrepresented.

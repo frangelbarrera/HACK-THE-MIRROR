@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+- Clarified that bounded active discovery is supported only after explicit operator approval through the local policy and per-call structured scope.
+- Separated non-destructive TCP discovery from prohibited exploitation, payload injection, credential guessing, fuzzing and target writes.
+- Removed internal audit reports, agent/process traces, research snapshots and historical development material from the public tree.
+- Updated public repository references to https://github.com/frangelbarrera/HACK-THE-MIRROR.
+- Disabled ambient HTTP proxy inheritance in the live-read client to reduce destination confusion.
+
+## 0.3.0
+
+Initial Alpha packaging of the defensive assessment and local MCP surface. See the current README and SECURITY.md for the supported boundary and limitations.

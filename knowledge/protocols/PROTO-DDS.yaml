@@ -1,0 +1,11 @@
+id: PROTO-DDS
+protocol: dds
+name: Data Distribution Service
+default_port: null
+authentication: DDS is data-centric publish/subscribe. DDS Security, governance, permissions
+  and discovery configuration must be assessed per implementation.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.omg.org/spec/DDS/1.4/About-DDS
+- https://attack.mitre.org/matrices/ics/

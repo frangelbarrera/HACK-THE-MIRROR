@@ -1,0 +1,11 @@
+id: PROTO-ISA100-WIRELESS
+protocol: isa100-wireless
+name: ISA100 Wireless / IEC 62734
+default_port: null
+authentication: Industrial wireless protocol for process automation. Device joining,
+  system manager, gateway, IPv6/6LoWPAN and key-management state are implementation-specific.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://isa100wci.org/news-events/everything-you-need-to-develop-an-isa100-wireless
+- https://attack.mitre.org/matrices/ics/

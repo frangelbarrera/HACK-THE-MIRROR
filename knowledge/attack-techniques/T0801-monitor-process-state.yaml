@@ -1,0 +1,40 @@
+id: T0801
+name: Monitor Process State
+tactic: Collection
+description: >-
+  Adversary reads live process state (values, modes, statuses) from
+      controllers over an unauthenticated read channel to learn the process
+      before acting. Modeled as data collection from readable controllers.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    service_protocol:
+    - modbus-tcp
+    - dnp3
+    - iec-104
+    - opc-ua
+    - ethernet-ip
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: process_state
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Process state read/collected from simulated controllers.
+impact_categories: []
+chain_role: movement
+detection:
+- Baseline read volumes per client; alert on new read sources.
+- Restrict read channels to master/station identities.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate read access where the protocol supports it.'
+- 'IEC 62443-3-3 SR 5.1: limit read-channel reachability.'
+references:
+- https://attack.mitre.org/techniques/T0801/

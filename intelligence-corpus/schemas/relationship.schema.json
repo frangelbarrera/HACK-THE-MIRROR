@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/relationship.schema.json",
+  "title": "Centaurus Intelligence Relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "subject",
+    "predicate",
+    "object",
+    "supporting_claim_ids",
+    "source_snapshot_ids",
+    "review_state"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string",
+      "pattern": "^RL-[A-Z0-9][A-Z0-9._-]{1,140}$"
+    },
+    "subject": {
+      "$ref": "#/$defs/entity_ref"
+    },
+    "predicate": {
+      "enum": [
+        "AFFECTS",
+        "AGGREGATES",
+        "CONTRADICTS",
+        "CONTRASTS_WITH",
+        "CORRELATES_WITH",
+        "DERIVED_FROM",
+        "DETECTS",
+        "EXPLOITS",
+        "IMPLEMENTS",
+        "INDICATES",
+        "MIRRORS",
+        "MITIGATES",
+        "OBSERVED_ON",
+        "PART_OF",
+        "REFERENCES",
+        "SAME_AS",
+        "SUPERSEDES",
+        "SUPPORTS",
+        "USES"
+      ]
+    },
+    "object": {
+      "$ref": "#/$defs/entity_ref"
+    },
+    "supporting_claim_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_snapshot_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_state": {
+      "enum": [
+        "DISCOVERED",
+        "SOURCE_VERIFIED",
+        "NORMALIZED",
+        "CORROBORATED",
+        "ACCEPTED_FOR_QUERY",
+        "REVIEW_REQUIRED",
+        "QUARANTINED",
+        "REJECTED"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "native_relation": {
+      "type": "string",
+      "description": "Exact source-native relation label, preserved when mapped to the canonical predicate."
+    }
+  },
+  "$defs": {
+    "entity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "properties": {
+        "entity_type": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

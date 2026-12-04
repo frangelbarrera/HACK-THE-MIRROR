@@ -1,0 +1,17 @@
+id: PROTO-IEC-61850-MMS
+protocol: iec-61850-mms
+name: IEC 61850 MMS (client/server)
+default_port: 102
+authentication: >-
+  IEC 61850 MMS commonly maps to the ISO 9506 MMS profile over TCP/IP. Security
+  is profile- and implementation-dependent: IEC 62351-4 defines security
+  mechanisms for MMS, while non-secure profiles may also exist. Verify the
+  negotiated profile, certificate validation, authentication and endpoint
+  configuration; TCP/102 alone proves neither secure nor insecure operation.
+posture_warnings: []
+lab_event_map: []
+references:
+  # IEC 62351-4:2018 - profiles including MMS (the security part that covers
+  # this protocol; the 61850 cybersecurity overview page covers the family).
+  - https://webstore.iec.ch/en/publication/30079
+  - https://iec61850.dvl.iec.ch/what-is-61850/technical-principles/61850-cybersecurity/

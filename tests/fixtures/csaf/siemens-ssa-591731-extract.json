@@ -1,0 +1,166 @@
+{
+  "$schema": "https://docs.oasis-open.org/csaf/csaf/v2.0/csaf_json_schema.json",
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "productcert@siemens.com",
+      "name": "Siemens ProductCERT",
+      "namespace": "https://www.siemens.com"
+    },
+    "title": "SSA-591731: Multiple Vulnerabilities in SIMATIC S7 PLCs Web Server",
+    "tracking": {
+      "current_release_date": "2026-10-13T00:00:00.000Z",
+      "generator": {
+        "engine": {
+          "name": "Siemens ProductCERT CSAF Generator",
+          "version": "1"
+        }
+      },
+      "id": "SSA-591731",
+      "initial_release_date": "2026-10-13T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2026-10-13T00:00:00.000Z",
+          "legacy_version": "1.0",
+          "number": "1",
+          "summary": "Publication Date"
+        }
+      ],
+      "status": "interim",
+      "version": "1"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "SSA-591731 HTML",
+        "url": "https://cert-portal.siemens.com/productcert/html/ssa-591731.html"
+      },
+      {
+        "category": "self",
+        "summary": "SSA-591731 CSAF",
+        "url": "https://cert-portal.siemens.com/productcert/csaf/ssa-591731.json"
+      }
+    ]
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Siemens",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0)",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC Drive Controller CPU 1504D TF (6ES7615-4DF10-0AB0)",
+                  "product_id": "1",
+                  "product_identification_helper": {
+                    "model_numbers": [
+                      "6ES7615-4DF10-0AB0"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "category": "product_name",
+            "name": "SIMATIC S7-1500 CPU 1515T-2 PN (6ES7515-2TN03-0AB0)",
+            "branches": [
+              {
+                "category": "product_version_range",
+                "name": "vers:all/*",
+                "product": {
+                  "name": "SIMATIC S7-1500 CPU 1515T-2 PN (6ES7515-2TN03-0AB0)",
+                  "product_id": "52",
+                  "product_identification_helper": {
+                    "model_numbers": [
+                      "6ES7515-2TN03-0AB0"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-63350",
+      "cwe": {
+        "id": "CWE-95",
+        "name": "Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "text": "Affected devices do not properly restrict executable content contained in imported trace files. This could allow an attacker to social engineer an authorized user who holds the function right 'Read diagnostics' into importing a specially crafted trace file. Successful exploitation could allow attacker-controlled JavaScript to execute in the user's browser session and perform PLC operations through the web server within the scope of the user's authorization.",
+          "title": "CVE Description"
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "1",
+          "52"
+        ]
+      },
+      "remediations": [
+        {
+          "category": "mitigation",
+          "details": "Disable the webserver if not required on the affected systems. Restrict the access to Port 80/tcp and 443/tcp to trusted IP address only",
+          "product_ids": [
+            "1",
+            "52"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Ensure only qualified personnel is authorized to access the web server",
+          "product_ids": [
+            "1",
+            "52"
+          ]
+        },
+        {
+          "category": "mitigation",
+          "details": "Only upload trusted trace files",
+          "product_ids": [
+            "1",
+            "52"
+          ]
+        },
+        {
+          "category": "none_available",
+          "details": "Currently no fix is available",
+          "product_ids": [
+            "1",
+            "52"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 9.6,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "1",
+            "52"
+          ]
+        }
+      ],
+      "title": "CVE-2026-63350"
+    }
+  ]
+}

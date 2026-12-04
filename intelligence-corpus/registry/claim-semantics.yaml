@@ -1,0 +1,23 @@
+version: "1.0"
+claim_semantics:
+  OBSERVED: "Directly present in a source, artifact or measurement."
+  MATCHED: "Deterministically matched under an explicit rule and known identity/version scope."
+  DERIVED: "Reproducibly computed from identified inputs."
+  INFERRED: "Reasoned conclusion; never displayed as direct observation."
+  MODELED: "Produced by a declared simulation or analytical model."
+  UNKNOWN: "Evidence insufficient, conflicting, unsupported or incomplete."
+  HUMAN_CONFIRMED: "Explicit human review with reviewer and timestamp."
+review_states:
+  DISCOVERED: "Registered but not yet source-verified."
+  SOURCE_VERIFIED: "Publisher/source identity checked."
+  NORMALIZED: "Mapped into canonical records."
+  MEASURED: "Completeness/coverage measured with a documented method."
+  CORROBORATED: "Supported by independent evidence."
+  ACCEPTED_FOR_QUERY: "Approved for query publication."
+  REVIEW_REQUIRED: "Human or licensing decision required."
+  QUARANTINED: "Failed a blocking quality or integrity gate."
+  REJECTED: "Explicitly rejected with rationale."
+unknown_policy:
+  - "Unknown is a valid query result, not a null to silently infer."
+  - "A missing product version never implies a positive applicability match."
+  - "Conflicting claims remain separately attributable until resolution."

@@ -1,0 +1,14 @@
+id: PB-ROCKWELL-LOGIX-DOS-2026
+name: Clone-only availability assessment for affected Rockwell Logix firmware
+severity: high
+trigger:
+  - all_asset:
+      - type: [PLC]
+        vendor: [Rockwell Automation]
+        attributes: { cve_2026_11317_affected: true }
+recommend:
+  techniques: [T0814]
+rationale: >-
+  Verify exact controller catalog number and firmware branch from SD1772.
+  Model availability loss and recovery readiness in the digital twin only.
+  Never generate or send crafted CIP messages to physical controllers.

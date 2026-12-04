@@ -1,0 +1,27 @@
+id: VUL-ADMIN-INTERFACE-EXPOSED
+name: Administrative interface reachable outside the management zone
+severity: high
+kind: configuration
+applicability:
+  - all_asset:
+      - type: [SERVER, HMI, GATEWAY, ENGINEERING_STATION]
+        attributes: { engineering_access_open: true }
+        reachable_from_zone_kind: [IT, DMZ]
+summary: >-
+  A web, API, or identity product administrative UI or API is reachable from
+  outside its dedicated management zone. This is an exposure and hygiene
+  condition, not a confirmed vulnerability: no CVE is implied and a reachable
+  administrative surface alone does not establish exploitability. In the
+  closed twin risk-attribute vocabulary this condition is modeled through the
+  engineering_access_open attribute (an unrestricted engineering or management
+  surface), the closest declared marker; a dedicated administrative-interface
+  attribute would require a reviewed twin-schema change and is intentionally
+  not invented here. No ATT&CK for ICS technique IDs are attached because the
+  attack-techniques registry is OT-scoped and mapping a web administration
+  condition onto ICS technique identities would fabricate applicability.
+techniques: []
+mitigations:
+  - "Place administrative interfaces in a dedicated management zone and restrict cross-zone reachability with network segmentation (IEC 62443-3-3 SR 5.1)."
+  - "Require authentication and authorization on every administrative UI/API route and log administrative sessions for review."
+references:
+  - "OWASP API Security Top 10 (2023) - top ten risk list: https://api-security.owasp.org/editions/2023/en/0x11-t10"

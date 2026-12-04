@@ -1,0 +1,14 @@
+id: PROTO-IEC-60870-5-101
+protocol: iec-60870-5-101
+name: IEC 60870-5-101
+default_port: null
+authentication: Serial telecontrol profile. Record the serial medium, station role
+  and gateway boundary; do not infer it from an IP scan.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://webstore.iec.ch/en/publication/3743
+- https://webstore.iec.ch/en/publication/87773
+- https://webstore.iec.ch/en/publication/3751
+- https://www.iec.ch/blog/cyber-security-understanding-iec-62351
+- https://attack.mitre.org/matrices/ics/

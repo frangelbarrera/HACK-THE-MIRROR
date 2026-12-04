@@ -1,0 +1,26 @@
+id: BEH-PROCESS-SPEED-OSCILLATION
+name: Process speed oscillation beyond modeled band
+description: >-
+  Detects a rotational-speed series whose peak-to-peak amplitude exceeds a
+  declared illustrative threshold across one fixed sample window.
+signal: rotational_speed
+unit: rpm
+window:
+  sample_count: 6
+  sample_interval_seconds: 1.0
+condition:
+  metric: peak_to_peak
+  operator: greater_than
+  threshold: 15.0
+evidence:
+  class: behavior_match
+  basis: modeled
+  basis_statement: >-
+    The six-sample, one-second window and 15 rpm peak-to-peak threshold are
+    synthetic examples for deterministic evaluation only. They are not
+    engineering setpoints, operating limits, alarm thresholds, safety limits,
+    or claims about any real machine. A site must provide its own validated
+    signal definition, sampling cadence and operating envelope before using
+    a rule for a real assessment.
+severity: medium
+references: []

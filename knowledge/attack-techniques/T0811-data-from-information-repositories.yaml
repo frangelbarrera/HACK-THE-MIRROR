@@ -1,0 +1,33 @@
+id: T0811
+name: Data from Information Repositories
+tactic: Collection
+description: >-
+  Adversary queries information repositories (databases, historians, OPC
+      stores) using default or absent credentials to extract process and
+      topology data without touching controllers.
+preconditions:
+- all_asset:
+  - type:
+    - HISTORIAN
+    attributes:
+      default_credentials: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: repository_export
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Repository contents queried/extracted inside the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on queries from non-application sources.
+- Rotate default database credentials; log query volumes.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: unique managed accounts on data services.'
+- 'IEC 62443-3-3 SR 5.1: repository reachability limited to collectors.'
+references:
+- https://attack.mitre.org/techniques/T0811/

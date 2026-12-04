@@ -1,0 +1,33 @@
+id: T0809
+name: Data Destruction
+tactic: Inhibit Response Function
+description: >-
+  Adversary destroys or corrupts stored operational data (historian
+      archives, configuration, logged events) so the organization loses the
+      records needed to understand or restore the process.
+preconditions:
+- all_asset:
+  - type:
+    - HISTORIAN
+    - SERVER
+    service_auth:
+    - none
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: corrupt_data
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Stored data integrity flag cleared inside the simulation model.
+- Historical records no longer trustworthy for response/recovery.
+impact_categories: ['Loss of Productivity and Revenue', 'Loss of View']
+chain_role: impact
+detection:
+- Alert on bulk delete/truncate operations on data stores.
+- Keep immutable, off-path backups of historian data.
+mitigations:
+- 'IEC 62443-3-3 SR 3.1/SR 3.4: communication and information integrity.'
+- 'IEC 62443-3-3 SR 7.3: control system backup.'
+references:
+- https://attack.mitre.org/techniques/T0809/

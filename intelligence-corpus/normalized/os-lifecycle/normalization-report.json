@@ -1,0 +1,139 @@
+{
+  "batches": [
+    {
+      "covered": 2,
+      "dataset": "WINDRIVER-VXWORKS-LIFECYCLE",
+      "exhaustive_claim": false,
+      "records": 2,
+      "states": {
+        "end_of_support": 1,
+        "needs_review": 1
+      }
+    },
+    {
+      "covered": 32,
+      "dataset": "BLACKBERRY-QNX-LIFECYCLE",
+      "exhaustive_claim": false,
+      "records": 32,
+      "states": {
+        "end_of_support": 18,
+        "extended_support": 4,
+        "mainstream_support": 10
+      }
+    },
+    {
+      "covered": 3,
+      "dataset": "ZEPHYR-LIFECYCLE",
+      "exhaustive_claim": false,
+      "records": 3,
+      "states": {
+        "end_of_support": 2,
+        "mainstream_support": 1
+      }
+    },
+    {
+      "covered": 4,
+      "dataset": "FREERTOS-LTS-LIFECYCLE",
+      "exhaustive_claim": false,
+      "records": 4,
+      "states": {
+        "end_of_support": 3,
+        "mainstream_support": 1
+      }
+    }
+  ],
+  "counts": {
+    "coverage_records": 4,
+    "datasets": 5,
+    "exact_version_cpe_metrics": 14,
+    "family_keyword_metrics": 4,
+    "lifecycle_records": 41,
+    "nvd_metrics": 18,
+    "snapshots": 9,
+    "sources": 6,
+    "unlinked_vxworks_6x_cpe_metrics": 5
+  },
+  "inputs": {
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/freertos.v1.yaml": {
+      "git_blob_sha": "14b94cc2c70523666b0fcdb8e259f47144b7e343",
+      "sha256": "5c02246b33e1029fb561030feb8374cd7d9e282b8f5f3521ec52f12e3f97f806",
+      "size_bytes": 11000,
+      "source_path": "knowledge/os_lifecycle/freertos.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/freertos_coverage.v1.yaml": {
+      "git_blob_sha": "ca6014c575b271bc455a1b133a0965f79cfcce86",
+      "sha256": "212f484c79183d6d5119a7a5efb88e4bebca4a7f7658396b50603cac9f91d899",
+      "size_bytes": 3460,
+      "source_path": "knowledge/os_lifecycle/freertos_coverage.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/qnx.v1.yaml": {
+      "git_blob_sha": "0d067835aea080e72638057a9667d76343c3e685",
+      "sha256": "e30b1b6155ceaede99e3c11caf1c2c9b325e373948b657908821194c06443219",
+      "size_bytes": 90848,
+      "source_path": "knowledge/os_lifecycle/qnx.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/qnx_coverage.v1.yaml": {
+      "git_blob_sha": "e9c0190e0957d7c80ebc7cf6d50e448db941b05b",
+      "sha256": "9c2507ea55044dbc4bfa8230a8c19804766d70ae70ebb5fbcc5a3cca5cad5319",
+      "size_bytes": 10097,
+      "source_path": "knowledge/os_lifecycle/qnx_coverage.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/vxworks.v1.yaml": {
+      "git_blob_sha": "23be7846183d56072878f46aec8b172070085fb4",
+      "sha256": "217642d066a75ddd42d1b19cc150de2218fc804203b8e835dc8e39765a7e920c",
+      "size_bytes": 5505,
+      "source_path": "knowledge/os_lifecycle/vxworks.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/vxworks_coverage.v1.yaml": {
+      "git_blob_sha": "00ce078d66b3c0d1bb6021c4e79a1bff3fdff001",
+      "sha256": "e4a6a3a018256edff1d0a171e48e384818199c977192160bf455f23bc9811e36",
+      "size_bytes": 3933,
+      "source_path": "knowledge/os_lifecycle/vxworks_coverage.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/zephyr.v1.yaml": {
+      "git_blob_sha": "7b7cb54c3c0b4d48868cf6f2c5ba409aa497d24a",
+      "sha256": "d30a1d1f2088de3bdd41f41d4276a924a08dce3302a5bbd933dbf2057e216d76",
+      "size_bytes": 9155,
+      "source_path": "knowledge/os_lifecycle/zephyr.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/knowledge/os_lifecycle/zephyr_coverage.v1.yaml": {
+      "git_blob_sha": "dc31cd3dc398e201579d5ea12acf06685621c2e2",
+      "sha256": "cc7130e4e3f01f1b89ed8c37ce59005e91e213742426cd4a3bb4b796cf58ec9e",
+      "size_bytes": 3028,
+      "source_path": "knowledge/os_lifecycle/zephyr_coverage.v1.yaml"
+    },
+    "centaurus/raw/andromeda-evolution/scripts/nvd_eol_cve_cache.json": {
+      "git_blob_sha": "241a6dc3aa567287f53b790d91e8449bb8004209",
+      "sha256": "678b2d7baa4baece2a9d09a134f994423f3c8aaefab5a78c4d6ded22bf7a0d4e",
+      "size_bytes": 983,
+      "source_path": "scripts/nvd_eol_cve_cache.json"
+    }
+  },
+  "normalizer": "centaurus-os-lifecycle",
+  "output_sha256": {
+    "datasets.jsonl": "42b8b5420a3045825a5ab20c0d591f4341da6ea4131504cab7eff83703b57e38",
+    "lifecycle_coverages.jsonl": "a308c8f3ebed6afd011475a3e86c840d1fbfac13078de42c636019ed6a9820a1",
+    "lifecycle_records.jsonl": "b4c37a4ed6f51fa50ad2f4ebca045094664bc816d8b904bfb78fcffaa91c9c6d",
+    "nvd_metrics.jsonl": "c7c3174c2d0414ff8e6566c315dff76e35a4873c315a534176a57e98efa03ff6",
+    "snapshots.jsonl": "3ca99e96ac108ebc180508dba27c082dc8a8148408717f3a5d233746551aa7ca",
+    "sources.jsonl": "150d5f075be26b1e545883e2fbc0d8205453011251514d40f2f45ccdbc23bd5f"
+  },
+  "policies": {
+    "coverage": "all lifecycle coverage exhaustive_claim values are false",
+    "licensing": "REVIEW_REQUIRED retained; no automatic promotion",
+    "nvd": "2026-11-18 cache; family keyword and exact CPE counts are separate; exact CPE counts may overlap; no host matching",
+    "unknown": "UNKNOWN/NEEDS_REVIEW retained; installed-host, vulnerability applicability and exploitation remain UNKNOWN",
+    "vxworks_6x": "five CPE counts have no primary-source lifecycle record; 6.9/6.9.1 secondary Legacy is not primary EOL proof; 6.8/6.6/6.4 status UNKNOWN"
+  },
+  "runtime_activation": false,
+  "source_commit": "e9b3b8a5b0a033e47198d124d00d4ddc48a94f4f",
+  "source_tree": "e5897450fccc93ec443d0a72359cfa32bdee88f6",
+  "status_counts": {
+    "end_of_support": 24,
+    "extended_support": 4,
+    "mainstream_support": 12,
+    "needs_review": 1
+  },
+  "validation": "JSON Schema, referential integrity, lifecycle status derivation, and source blob identities checked",
+  "version": "1.0.0"
+}

@@ -1,0 +1,3 @@
+{"timestamp":"2026-11-05T10:00:00.000000Z","event_type":"flow","proto":"TCP","app_proto":"modbus","src_ip":"10.40.1.10","dest_ip":"10.40.2.10","dest_port":502,"modbus":{"function":3}}
+{"timestamp":"2026-11-05T10:00:05.000000Z","event_type":"flow","proto":"TCP","app_proto":"modbus","src_ip":"10.40.2.20","dest_ip":"10.40.2.10","dest_port":502,"modbus":{"function":3}}
+{"timestamp":"2026-11-05T10:00:09.000000Z","event_type":"flow","proto":"TCP","app_proto":"modbus","src_ip":"10.40.9.9","dest_ip":"10.40.2.10","dest_port":502}

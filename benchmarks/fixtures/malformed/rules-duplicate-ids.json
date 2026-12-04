@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "dup-rule",
+      "signature": "ET ICS Modbus single write coil/in register observed",
+      "protocol": "modbus-tcp",
+      "technique_id": "T0835"
+    },
+    {
+      "id": "dup-rule",
+      "signature": "OT sensor: program download to controller",
+      "protocol": "modbus-tcp",
+      "technique_id": "T0843"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+id: T0822
+name: External Remote Services
+tactic: Initial Access
+description: >-
+  Adversary enters through remote-access services intended for legitimate
+      external use (VPN/RDP jump hosts, vendor remote support). In the twin
+      this is the posture of a listening remote service on a user-zone host.
+preconditions:
+- all_asset:
+  - type:
+    - SERVER
+    - WORKSTATION
+    - ENGINEERING_STATION
+    service_protocol:
+    - rdp
+    - ssh
+    - https
+    service_auth:
+    - password
+    - none
+    zone_kind:
+    - IT
+    has_ip: true
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids']
+simulated_effects:
+- Session established through the modeled remote-access service.
+impact_categories: []
+chain_role: entry
+detection:
+- Baseline remote-service sessions; alert on new source/destination pairs.
+- MFA and jump-host-only exposure for remote services.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1/SR 1.2: identify and authenticate remote users.'
+- 'IEC 62443-3-3 SR 5.2: zone boundary protection for remote access.'
+references:
+- https://attack.mitre.org/techniques/T0822/

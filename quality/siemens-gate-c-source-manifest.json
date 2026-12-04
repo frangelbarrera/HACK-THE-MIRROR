@@ -1,0 +1,1117 @@
+{
+ "advisories": {
+  "SIEMENS-SSA-377139": {
+   "cves": [
+    "CVE-2026-44414",
+    "CVE-2026-44415"
+   ],
+   "row_count": 48,
+   "rows": [
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.5 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 6
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.6 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 7
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.7 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 8
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.8 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 9
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.9 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 10
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.10 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 11
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.11 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 12
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.12 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 13
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.13 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 14
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.14 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 15
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.15 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 16
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.16 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 17
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.17 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 18
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.18 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 19
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.19 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 20
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.20 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 21
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.21 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 22
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.22 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 23
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.23 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 24
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.24 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 25
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.25 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 26
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.26 All versions < V1.26.2-1 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.26.2-1 or later version See further recommendations from section Mitigations",
+     "row_index": 27
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.27 All versions < V1.27.1-1 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.27.1-1 or later version See further recommendations from section Mitigations",
+     "row_index": 28
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - arm64 V1.28 All versions < V1.28.0-6 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.28.0-6 or later version See further recommendations from section Mitigations",
+     "row_index": 29
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.5 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 30
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.6 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 31
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.7 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 32
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.8 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 33
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.9 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 34
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.10 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 35
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.11 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 36
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.12 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 37
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.13 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 38
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.14 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 39
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.15 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 40
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.16 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 41
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.17 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 42
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.18 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 43
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.19 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 44
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.20 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 45
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.21 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 46
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.22 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 47
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.23 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 48
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.24 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 49
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.25 All versions affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Currently no fix is planned See further recommendations from section Mitigations",
+     "row_index": 50
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.26 All versions < V1.26.2-1 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.26.2-1 or later version See further recommendations from section Mitigations",
+     "row_index": 51
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.27 All versions < V1.27.1-1 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.27.1-1 or later version See further recommendations from section Mitigations",
+     "row_index": 52
+    },
+    {
+     "cves": [
+      "CVE-2026-44414",
+      "CVE-2026-44415"
+     ],
+     "family": "Industrial Edge Device Kit",
+     "product": "Industrial Edge Device Kit - x86-64 V1.28 All versions < V1.28.0-6 affected by all CVEs CVE-2026-44414 CVE-2026-44415",
+     "remediation": "Update to V1.28.0-6 or later version See further recommendations from section Mitigations",
+     "row_index": 53
+    }
+   ]
+  },
+  "SIEMENS-SSA-832641": {
+   "cves": [
+    "CVE-2026-44414",
+    "CVE-2026-44415"
+   ],
+   "row_count": 66,
+   "rows": [
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "IECD",
+     "product": "Industrial Edge Cloud Device (IECD) All versions < V1.28.1 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28.1/industrial-edge-virtual/cloud-device/release-notes See further recommendations from section Mitigations",
+     "row_index": 6
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "IEOD",
+     "product": "Industrial Edge Own Device (IEOD) All versions < V1.28.1 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28.1/industrial-edge-own-device/release-notes See further recommendations from section Mitigations",
+     "row_index": 7
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "IEVD",
+     "product": "Industrial Edge Virtual Device (IEVD) All versions < V1.28.1 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28.1/industrial-edge-virtual/cloud-device/release-notes See further recommendations from section Mitigations",
+     "row_index": 8
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SCALANCE LPE9413",
+     "product": "SCALANCE LPE9413 (6GK5998-3GS01-2AC2) All versions affected by CVE-2026-44414",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 9
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SCALANCE LPE9433",
+     "product": "SCALANCE LPE9433 (6GK5998-3GS11-2AC2) All versions affected by CVE-2026-44414",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 10
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro for stand (expandable, flange at the bottom) (6AV2128-3MB27-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 15
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro for support arm (expandable, round tube) and extension unit (6AV2128-3MB27-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 16
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro for support arm (not extendable, flange on top) (6AV2128-3MB27-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 17
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro neutral design for stand (expandable, flange at the bottom) (6AV2128-3MB57-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 18
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro neutral design for support arm (expandable, round tube) and extension (6AV2128-3MB57-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 19
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1200 Comfort Pro neutral design for support arm (not extendable, flange on top) (6AV2128-3MB57-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 20
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro for stand (expandable, flange at the bottom) (6AV2128-3QB27-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 21
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro for support arm (expandable, round tube) and extension unit (6AV2128-3QB27-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 22
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro for support arm (not extendable, flange on top) (6AV2128-3QB27-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 23
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro neutral design for stand (expandable, flange at the bottom) (6AV2128-3QB57-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 24
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro neutral design for support arm (expandable, round tube) and extension (6AV2128-3QB57-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 25
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1500 Comfort Pro neutral design for support arm (not extendable, flange on top) (6AV2128-3QB57-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 26
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro for stand (expandable, flange at the bottom) (6AV2128-3UB27-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 27
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro for support arm (expandable, round tube) and extension unit (6AV2128-3UB27-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 28
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro for support arm (not extendable, flange on top) (6AV2128-3UB27-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 29
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro neutral design for stand (expandable, flange at the bottom) (6AV2128-3UB57-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 30
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro neutral design for support arm (expandable, round tube) and extension (6AV2128-3UB57-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 31
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP1900 Comfort Pro neutral design for support arm (not extendable, flange on top) (6AV2128-3UB57-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 32
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro for stand (expandable, flange at the bottom) (6AV2128-3XB27-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 33
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro for support arm (expandable, round tube) and extension unit (6AV2128-3XB27-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 34
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro for support arm (not extendable, flange on top) (6AV2128-3XB27-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 35
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro neutral design for stand (expandable, flange at the bottom) (6AV2128-3XB57-1BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 36
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro neutral design for support arm (expandable, round tube) and extension (6AV2128-3XB57-0BX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 37
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Pro",
+     "product": "SIMATIC HMI MTP2200 Comfort Pro neutral design for support arm (not extendable, flange on top) (6AV2128-3XB57-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 38
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP700 Unified Comfort Panel hygienic neutral design (6AV2128-3GB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 40
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP700 Unified Comfort Panel hygienic neutral design (6AV2128-3GB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 41
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1000 Unified Comfort Panel hygienic (6AV2128-3KB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 42
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1000 Unified Comfort Panel hygienic neutral design (6AV2128-3KB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 43
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1200 Unified Comfort Panel hygienic (6AV2128-3MB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 44
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1200 Unified Comfort Panel hygienic neutral design (6AV2128-3MB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 45
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1500 Unified Comfort Panel hygienic (6AV2128-3QB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 46
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1500 Unified Comfort Panel hygienic neutral design (6AV2128-3QB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 47
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1900 Unified Comfort Panel hygienic (6AV2128-3UB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 48
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1900 Unified Comfort Panel hygienic neutral design (6AV2128-3UB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 49
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP2200 Unified Comfort Hygienic (6AV2128-3XB40-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 50
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP2200 Unified Comfort Hygienic neutral design (6AV2128-3XB70-0AX0) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 51
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP700, Unified Comfort Panel neutral design (6AV2128-3GB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 53
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP700 Unified Comfort Panel (6AV2128-3GB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 54
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1000 Unified Comfort Panel (6AV2128-3KB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 55
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1000, Unified Comfort Panel neutral (6AV2128-3KB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 56
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1200 Unified Comfort Panel (6AV2128-3MB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 57
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1200 Unified Comfort Panel neutral design (6AV2128-3MB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 58
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1500 Unified Comfort Panel (6AV2128-3QB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 59
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1500 Unified Comfort Panel neutral design (6AV2128-3QB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 60
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1900 Unified Comfort Panel (6AV2128-3UB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 61
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP1900 Unified Comfort Panel neutral design (6AV2128-3UB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 62
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP2200 Unified Comfort Panel (6AV2128-3XB06-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 63
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIMATIC HMI Unified Comfort Panels",
+     "product": "SIMATIC HMI MTP2200 Unified Comfort Panel neutral design (6AV2128-3XB36-0AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 64
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIPLUS HMI Unified Comfort Panels",
+     "product": "SIPLUS HMI MTP700 Unified Comfort (6AG1128-3GB06-4AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 66
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIPLUS HMI Unified Comfort Panels",
+     "product": "SIPLUS HMI MTP1000 Unified Comfort (6AG1128-3KB06-4AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 67
+    },
+    {
+     "cves": [
+      "CVE-2026-44415"
+     ],
+     "family": "SIPLUS HMI Unified Comfort Panels",
+     "product": "SIPLUS HMI MTP1200 Unified Comfort (6AG1128-3MB06-4AX1) All versions affected by CVE-2026-44415",
+     "remediation": "Currently no fix is available See further recommendations from section Mitigations",
+     "row_index": 68
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IoT2050 Advanced",
+     "product": "SIMATIC IoT2050 Advanced IED (6ES7647-0BW00-1YA2) All versions < V1.28.1-2 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1-2 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28/one-db-simatic-iot2050-industrial-edge-device/all-release-notes/release-notes-v1.28 See further recommendations from section Mitigations",
+     "row_index": 69
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IED SM",
+     "product": "SIMATIC IoT2050 SM IED (6ES7647-0CW00-1AA2) All versions < V1.28.1-2 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1-2 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28/one-db-simatic-iot2050-industrial-edge-device/all-release-notes/release-notes-v1.28 See further recommendations from section Mitigations",
+     "row_index": 70
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC127E",
+     "product": "SIMATIC IPC127E Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 71
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC227E",
+     "product": "SIMATIC IPC227E Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 72
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC227G",
+     "product": "SIMATIC IPC227G Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 73
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC427E",
+     "product": "SIMATIC IPC427E Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 74
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC847E",
+     "product": "SIMATIC IPC847E Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 75
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC BX-21A",
+     "product": "SIMATIC IPC BX-21A Industrial Edge Device All versions < V1.28.1-2 affected by CVE-2026-44414",
+     "remediation": "Update to V1.28.1-2 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v1.28/one-db-simatic-ipc-industrial-edge-device/all-release-notes/release-notes-v1.28 See further recommendations from section Mitigations",
+     "row_index": 76
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC BX-39A",
+     "product": "SIMATIC IPC BX-39A Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 77
+    },
+    {
+     "cves": [
+      "CVE-2026-44414"
+     ],
+     "family": "SIMATIC IPC BX-59A",
+     "product": "SIMATIC IPC BX-59A Industrial Edge Device All versions < V3.2.0-17 affected by CVE-2026-44414",
+     "remediation": "Update to V3.2.0-17 or later version https://docs.industrial-operations-x.siemens.cloud/r/en-us/v3.2/simatic-ipc-ied-os/all-release-notes/release-notes-v3.2 See further recommendations from section Mitigations",
+     "row_index": 78
+    }
+   ]
+  }
+ },
+ "extractor": "scripts/extract_siemens_scope_rows.py",
+ "generated_at": "2026-11-26",
+ "schema_version": 1,
+ "sources": [
+  {
+   "advisory_id": "SIEMENS-SSA-377139",
+   "bytes": 115255,
+   "retrieved_at": "2026-11-26",
+   "sha256": "645596feb8766f8aa947eec82993dcce13e3b241ce05126ec2be9a08f40be6a1",
+   "snapshot": "research/cti/cross-sector/cloud-edge-ot/source_snapshots/ssa-377139.html",
+   "url": "https://cert-portal.siemens.com/productcert/html/ssa-377139.html"
+  },
+  {
+   "advisory_id": "SIEMENS-SSA-832641",
+   "bytes": 174419,
+   "retrieved_at": "2026-11-26",
+   "sha256": "4fac4d07ddce73acac9e1c185073699a0101c8e654427c956905a771312ab065",
+   "snapshot": "research/cti/cross-sector/cloud-edge-ot/source_snapshots/ssa-832641.html",
+   "url": "https://cert-portal.siemens.com/productcert/html/ssa-832641.html"
+  }
+ ]
+}

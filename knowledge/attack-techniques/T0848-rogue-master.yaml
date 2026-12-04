@@ -1,0 +1,39 @@
+id: T0848
+name: Rogue Master
+tactic: Initial Access
+description: >-
+  Adversary (or an unmanaged device) acts as a protocol master/station and
+      issues commands to field devices that accept any master. Modeled as
+      command-channel reachability of master/slave protocol services without
+      authentication.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    service_protocol:
+    - dnp3
+    - modbus-tcp
+    - iec-104
+    service_auth:
+    - none
+    service_direction:
+    - listens
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: establish_session
+detection_sensors: ['protocol_logging', 'network_ids']
+simulated_effects:
+- Unauthorized master/station session accepted by the simulated field device.
+impact_categories: ['Loss of Control']
+chain_role: entry
+detection:
+- Enforce master/station identity at the firewall or gateway.
+- Alert on command traffic from sources outside the master allowlist.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate command origins where possible.'
+- 'IEC 62443-3-3 SR 5.1: field networks accept masters from OT zones only.'
+references:
+- https://attack.mitre.org/techniques/T0848/

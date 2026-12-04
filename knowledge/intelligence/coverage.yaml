@@ -1,0 +1,436 @@
+schema_version: 1
+reviewed_at: '2026-11-11'
+exhaustive_claim: false
+coverage_statement: Selected, source-attributed starting coverage. This index is not
+  a complete inventory of global OT products, operating systems, controllers, logic
+  languages, protocol implementations or sector assets. Record identity, release,
+  firmware, configuration, lifecycle and applicability separately; absence from this
+  index means unknown, not absent or safe. Entries are descriptive only and never
+  authorize automatic or active testing.
+domains:
+- id: OS-WINDOWS-IOT-ENTERPRISE
+  category: operating_system
+  name: Windows IoT Enterprise
+  scope: Microsoft documents this fixed-purpose Windows Enterprise edition for devices
+    including industrial automation systems. Match exact release and LTSC servicing
+    channel; this is not evidence of any site's installed OS.
+  reference: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/overview
+  source_ids:
+  - MICROSOFT-WINDOWS-IOT-ENTERPRISE
+  status: documented
+  automatic_testing: false
+- id: OS-UBUNTU-LTS
+  category: operating_system
+  name: Ubuntu LTS
+  scope: Catalog release, repository, package scope and support offer separately.
+    Canonical distinguishes standard maintenance from Ubuntu Pro ESM/Legacy coverage;
+    do not treat LTS as a single universal lifecycle.
+  reference: https://ubuntu.com/about/release-cycle
+  source_ids:
+  - CANONICAL-UBUNTU-LIFECYCLE
+  status: documented
+  automatic_testing: false
+- id: OS-MACOS
+  category: operating_system
+  name: macOS
+  scope: Apple publishes versioned security-release notices. Treat macOS as a candidate
+    general-purpose engineering or administrative host platform only where local inventory
+    proves presence; do not infer use as a PLC runtime.
+  reference: https://support.apple.com/en-us/100100
+  source_ids:
+  - APPLE-SECURITY-RELEASES
+  status: documented
+  automatic_testing: false
+- id: OS-FREERTOS
+  category: operating_system
+  name: FreeRTOS
+  scope: An embedded RTOS for microcontrollers and small microprocessors. LTS support
+    applies to documented libraries and releases; match exact component and version.
+  reference: https://www.freertos.org/
+  source_ids:
+  - FREERTOS-OVERVIEW
+  status: documented
+  automatic_testing: false
+- id: OS-SIMATIC-INDUSTRIAL-OS
+  category: operating_system
+  name: SIMATIC Industrial OS
+  scope: Siemens lists this product in its industrial operating-system catalog. The
+    reviewed listing does not establish supported versions, hardware qualification
+    or lifecycle; all such details remain unknown pending product-level verification.
+  reference: https://sieportal.siemens.com/en-ww/products-services/10355854?tree=CatalogTree
+  source_ids:
+  - SIEMENS-SIMATIC-INDUSTRIAL-OS
+  status: needs_review
+  automatic_testing: false
+- id: PLATFORM-SIMATIC-IPC-WIN11-IOT-2024-LTSC
+  category: vendor_platform
+  name: Siemens SIMATIC IPC Windows 11 IoT Enterprise 2024 LTSC OS packages
+  scope: Vendor documentation identifies OS packages for SIMATIC IPCs. Qualification
+    is model/package-specific and must not be generalized to every IPC or Windows
+    deployment.
+  reference: https://support.industry.siemens.com/cs/document/109978320/simatic-ipc-operating-system-packages-with-windows-11-iot-enterprise-2024-ltsc?dti=0&dl=en&lc=de-UZ
+  source_ids:
+  - SIEMENS-IPC-OS-PACKAGES
+  status: documented
+  automatic_testing: false
+- id: PLC-IEC61131-3-ST
+  category: plc_language
+  name: Structured Text (ST)
+  scope: IEC 61131-3:2025 edition 4.0 identifies ST as a textual language. Support
+    and extensions remain product- and edition-specific; no program execution or parsing
+    authority is implied.
+  reference: https://webstore.iec.ch/en/publication/68533
+  source_ids:
+  - IEC-61131-3
+  - PLCOPEN-IEC61131-3
+  status: documented
+  automatic_testing: false
+- id: PLC-IEC61131-3-LD
+  category: plc_language
+  name: Ladder Diagram (LD)
+  scope: IEC 61131-3:2025 edition 4.0 identifies LD as a graphical language. Vendor
+    implementations and project representations may differ.
+  reference: https://webstore.iec.ch/en/publication/68533
+  source_ids:
+  - IEC-61131-3
+  - PLCOPEN-IEC61131-3
+  status: documented
+  automatic_testing: false
+- id: PLC-IEC61131-3-FBD
+  category: plc_language
+  name: Function Block Diagram (FBD)
+  scope: IEC 61131-3:2025 edition 4.0 identifies FBD as a graphical language. Catalog
+    representation separately from vendor-specific project formats.
+  reference: https://webstore.iec.ch/en/publication/68533
+  source_ids:
+  - IEC-61131-3
+  - PLCOPEN-IEC61131-3
+  status: documented
+  automatic_testing: false
+- id: PLC-IEC61131-3-SFC
+  category: plc_language
+  name: Sequential Function Chart (SFC) elements
+  scope: IEC 61131-3:2025 describes SFC elements for structuring programs and function
+    blocks. Record the edition and distinguish these structuring elements from a standalone
+    universal source-file format.
+  reference: https://webstore.iec.ch/en/publication/68533
+  source_ids:
+  - IEC-61131-3
+  - PLCOPEN-IEC61131-3
+  status: documented
+  automatic_testing: false
+- id: PLC-IEC61131-IL-HISTORICAL
+  category: plc_language
+  name: Instruction List (IL)
+  scope: 'Historical/edition-qualified only: earlier IEC 61131-3 descriptions and
+    IEC 61131-10 exchange scope include IL, while the IEC 61131-3:2025 page does not
+    list it among the current suite. Do not treat it as current without evidence.'
+  reference: https://webstore.iec.ch/en/publication/68533
+  source_ids:
+  - IEC-61131-3
+  - IEC-61131-10
+  - PLCOPEN-IEC61131-3
+  status: partial
+  automatic_testing: false
+- id: PLC-IEC61499
+  category: control_architecture
+  name: IEC 61499 function-block architecture
+  scope: IEC 61499-1 defines a generic architecture for function blocks in distributed
+    industrial-process measurement and control systems; it is distinct from the IEC
+    61131-3 language suite.
+  reference: https://webstore.iec.ch/en/publication/5506
+  source_ids:
+  - IEC-61499
+  status: documented
+  automatic_testing: false
+- id: FORMAT-IEC61131-10-PLCOPEN-XML
+  category: logic_format
+  name: IEC 61131-10 PLCopen XML exchange format
+  scope: IEC 61131-10 specifies an XML project exchange format and schema for defined
+    IEC 61131-3 project components. Standardized exchange does not guarantee universal
+    vendor, version or feature portability.
+  reference: https://webstore.iec.ch/en/publication/33034
+  source_ids:
+  - IEC-61131-10
+  status: documented
+  automatic_testing: false
+- id: FORMAT-ROCKWELL-L5X
+  category: logic_format
+  name: Rockwell Studio 5000 .L5X
+  scope: Rockwell documentation describes .L5X as XML-formatted project or component
+    interchange for documented Logix Designer objects. Files may encode executable
+    control logic; this record is for identification, not import or execution.
+  reference: https://www.rockwellautomation.com/en-id/docs/studio-5000-logix-designer/38-01/contents-ditamap/studio-5000-logix-designer/import-and-export.html
+  source_ids:
+  - ROCKWELL-L5X-IMPORT-EXPORT
+  status: documented
+  automatic_testing: false
+- id: FORMAT-ROCKWELL-L5K
+  category: logic_format
+  name: Rockwell Studio 5000 .L5K
+  scope: Rockwell documentation identifies .L5K as an ASCII project representation
+    distinct from .L5X. Product/version support and object scope must be verified;
+    no operational use is implied.
+  reference: https://www.rockwellautomation.com/en-id/docs/studio-5000-logix-designer/38-01/contents-ditamap/studio-5000-logix-designer/import-and-export.html
+  source_ids:
+  - ROCKWELL-L5X-IMPORT-EXPORT
+  status: documented
+  automatic_testing: false
+- id: ENGINEERING-SIEMENS-TIA-OPENNESS
+  category: engineering_platform
+  name: Siemens TIA Portal Openness
+  scope: A versioned API for automating TIA Portal engineering tasks. The cited overview
+    does not establish a universal Siemens logic-file extension or cross-version project
+    interchange guarantee.
+  reference: https://support.industry.siemens.com/cs/document/109792902/tia-portal-openness-overview-of-the-most-important-documents-and-links?dti=0&lc=en-WW
+  source_ids:
+  - SIEMENS-TIA-OPENNESS
+  status: documented
+  automatic_testing: false
+- id: VENDOR-SIEMENS
+  category: vendor_platform
+  name: Siemens industrial product catalog
+  scope: SiePortal/Industry Online Support is a product-selection and support entrypoint.
+    Treat it as a catalog gateway, not an exhaustive machine-readable product or lifecycle
+    matrix.
+  reference: https://support.industry.siemens.com/cs/products
+  source_ids:
+  - SIEMENS-PRODUCT-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-ROCKWELL
+  category: vendor_platform
+  name: Rockwell Automation industrial portfolio
+  scope: Official portfolio categories include control, safety, motion, HMI, I/O,
+    networking and PlantPAx DCS; exact products, models and versions require individual
+    records.
+  reference: https://www.rockwellautomation.com/en-us/products.html
+  source_ids:
+  - ROCKWELL-PRODUCT-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-SCHNEIDER
+  category: vendor_platform
+  name: Schneider Electric Industrial Automation & Control
+  scope: Official catalog spans controllers, process control and safety, software,
+    communications, HMI, measurement, drives, robotics, sensors and telemetry/SCADA;
+    scope is portfolio-level.
+  reference: https://www.se.com/us/en/work/products/industrial-automation-control/
+  source_ids:
+  - SCHNEIDER-PRODUCT-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-ABB
+  category: vendor_platform
+  name: ABB Automation
+  scope: Official business-area overview covers control systems, machine automation,
+    measurement/analytics and sector solutions. It is an overview, not a product-level
+    lifecycle or security database.
+  reference: https://www.abb.com/global/en/areas/automation
+  source_ids:
+  - ABB-AUTOMATION-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-HONEYWELL
+  category: vendor_platform
+  name: Honeywell Process Automation
+  scope: Portfolio entrypoint for DCS, control and safety solutions, SCADA, industrial
+    software and services; verify exact product identity and support status separately.
+  reference: https://process.honeywell.com/us/en
+  source_ids:
+  - HONEYWELL-PROCESS-AUTOMATION
+  status: documented
+  automatic_testing: false
+- id: VENDOR-EMERSON
+  category: vendor_platform
+  name: Emerson Automation Systems
+  scope: Portfolio includes automation-system brands and categories such as DCS, SCADA/remote
+    monitoring, safety systems and RTUs. Overview-level evidence only.
+  reference: https://www.emerson.com/en/automation-systems
+  source_ids:
+  - EMERSON-AUTOMATION-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-MITSUBISHI
+  category: vendor_platform
+  name: Mitsubishi Electric Factory Automation
+  scope: Official portfolio lists programmable controllers, motion, CNC, sensors,
+    HMI, drives, robots and industrial computers; exact model and lifecycle evidence
+    is product-specific.
+  reference: https://www.mitsubishielectric.com/fa/index.html
+  source_ids:
+  - MITSUBISHI-FA-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-OMRON
+  category: vendor_platform
+  name: OMRON Automation
+  scope: Official product and Sysmac platform entrypoint. Product names alone do not
+    establish an installed asset, version or security status.
+  reference: https://automation.omron.com/en/us/
+  source_ids:
+  - OMRON-AUTOMATION-CATALOG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-YOKOGAWA
+  category: vendor_platform
+  name: Yokogawa Products & Services
+  scope: Portfolio covers information, control, measurement and services; classify
+    individual products before treating them as OT assets.
+  reference: https://www.yokogawa.com/solutions/products-platforms/
+  source_ids:
+  - YOKOGAWA-PRODUCT-CATALOG
+  status: documented
+  automatic_testing: false
+- id: SECTOR-ENERGY
+  category: sector
+  name: 'Energy: electricity, oil and natural gas'
+  scope: CISA's U.S. sector taxonomy groups electricity, oil and natural gas under
+    Energy. Do not infer facility-level assets or global sector boundaries from this
+    taxonomy.
+  reference: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/energy-sector
+  source_ids:
+  - CISA-ENERGY-SECTOR
+  - CISA-CRITICAL-INFRASTRUCTURE-SECTORS
+  status: documented
+  automatic_testing: false
+- id: SECTOR-WATER-WASTEWATER
+  category: sector
+  name: Water and Wastewater Systems
+  scope: CISA's U.S. sector includes public drinking-water and wastewater treatment
+    systems. Published aggregate counts are not an enumerated asset registry.
+  reference: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/water-and-wastewater-sector
+  source_ids:
+  - CISA-WATER-WASTEWATER
+  status: documented
+  automatic_testing: false
+- id: WATER-WASTEWATER-OT-ASSET-TAXONOMY
+  category: sector
+  name: Water and wastewater OT asset taxonomy
+  scope: >-
+    CISA's asset-inventory guidance gives a notional, non-exhaustive taxonomy
+    for water and wastewater process areas and asset classes, including pumps,
+    PLCs/RTUs, SCADA/DCS, HMIs, sensors, chemical dosing, water-quality
+    monitoring, switches and firewalls. It is a planning reference for
+    inventory matching only; it is not evidence that any named asset exists at
+    a site, uses Modbus, or has a particular version or configuration.
+  reference: https://www.cisa.gov/resources-tools/resources/foundations-ot-cybersecurity-asset-inventory-guidance-owners-and-operators
+  source_ids:
+  - CISA-OT-ASSET-INVENTORY-2025
+  status: documented
+  automatic_testing: false
+- id: WATER-WASTEWATER-SIEMENS-AUTOMATION-CONTEXT
+  category: sector
+  name: Siemens automation context for water and wastewater
+  scope: >-
+    Siemens water-industry guidance describes SIMATIC S7-300, S7-400, S7-1200,
+    S7-1500 and PCS 7 families in water-management architectures, with
+    telecontrol integrations such as SINAUT ST7, IEC 60870-5-101/103/104, DNP3
+    and Modbus. This is sector/application context only. It does not establish
+    that every family supports every listed protocol, nor identify an installed
+    model, firmware, configuration or site deployment.
+  reference: https://support.industry.siemens.com/cs/document/109748869/plant-wide-automation-in-the-water-industry?dti=0&lc=en-ww
+  source_ids:
+  - SIEMENS-WATER-AUTOMATION-109748869
+  - SIEMENS-WATER-DNP3-109978736
+  status: documented
+  automatic_testing: false
+- id: SECTOR-CRITICAL-MANUFACTURING
+  category: sector
+  name: Critical Manufacturing
+  scope: CISA's U.S. taxonomy identifies primary metals, machinery, electrical equipment/appliances/components
+    and transportation equipment manufacturing as core industry groups.
+  reference: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/critical-manufacturing-sector
+  source_ids:
+  - CISA-CRITICAL-MANUFACTURING
+  status: documented
+  automatic_testing: false
+- id: SECTOR-TRANSPORTATION
+  category: sector
+  name: Transportation Systems
+  scope: CISA's U.S. sector taxonomy covers multiple modes, including aviation, highway/motor
+    carrier, maritime, transit/passenger rail, pipelines, freight rail and postal/shipping.
+  reference: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/transportation-systems-sector
+  source_ids:
+  - CISA-TRANSPORTATION-SYSTEMS
+  status: documented
+  automatic_testing: false
+- id: SECTOR-COMMERCIAL-FACILITIES
+  category: sector
+  name: Commercial Facilities
+  scope: CISA's U.S. sector taxonomy includes commercial real-estate examples. Apply
+    NIST OT scope separately when identifying building automation systems; this is
+    not a site inventory.
+  reference: https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/commercial-facilities-sector
+  source_ids:
+  - CISA-COMMERCIAL-FACILITIES
+  - NIST-SP800-82-R3
+  status: documented
+  automatic_testing: false
+- id: SECTOR-OIL-GAS-PIPELINES
+  category: sector
+  name: Oil and natural gas pipeline OT
+  scope: 'A cross-cutting asset domain: CISA treats oil and natural gas within Energy
+    while also including pipeline systems in Transportation Systems. It is not modeled
+    here as a standalone global sector.'
+  reference: https://www.cisa.gov/resources-tools/programs/pipeline-cybersecurity
+  source_ids:
+  - CISA-PIPELINE-CYBERSECURITY
+  - CISA-ENERGY-SECTOR
+  - CISA-TRANSPORTATION-SYSTEMS
+  status: documented
+  automatic_testing: false
+- id: SECTOR-BUILDING-AUTOMATION-OT
+  category: sector
+  name: Building automation OT systems
+  scope: NIST SP 800-82 Rev. 3 includes building automation and building management
+    systems in OT scope. This is a system class, not a separate CISA critical-infrastructure
+    sector.
+  reference: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  source_ids:
+  - NIST-SP800-82-R3
+  - NIST-BUILDING-SYSTEMS
+  status: documented
+  automatic_testing: false
+- id: VENDOR-BECKHOFF
+  category: vendor_platform
+  name: Beckhoff Automation
+  scope: Portfolio-level entry for TwinCAT, IPC/CX, EtherCAT terminals and automation
+    I/O; exact model, build and firmware evidence remain required.
+  reference: https://www.beckhoff.com/en-us/products/i-o/ethercat/
+  source_ids:
+  - BECKHOFF-ETHERCAT
+  - ETHERCAT-ETG
+  status: documented
+  automatic_testing: false
+- id: VENDOR-PHOENIX-CONTACT
+  category: vendor_platform
+  name: Phoenix Contact automation
+  scope: Portfolio-level entry for PLCnext controllers, I/O and industrial communication;
+    exact product and firmware evidence remain required.
+  reference: https://www.phoenixcontact.com/en-pc/products/plcs-controllers-and-i-os
+  source_ids:
+  - PHOENIX-PLCnext
+  - PROFIBUS-PROFINET-PI
+  status: documented
+  automatic_testing: false
+- id: VENDOR-WAGO
+  category: vendor_platform
+  name: WAGO automation technology
+  scope: Portfolio-level entry for PFC controllers, I/O, HMI and edge automation;
+    exact product, firmware and enabled services remain required.
+  reference: https://www.wago.com/us/products/automation-technology
+  source_ids:
+  - WAGO-AUTOMATION
+  status: documented
+  automatic_testing: false
+- id: VENDOR-MOXA
+  category: vendor_platform
+  name: Moxa industrial edge connectivity
+  scope: Portfolio-level entry for industrial device servers, switches and gateways;
+    exact product, firmware and enabled services remain required.
+  reference: https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers
+  source_ids:
+  - MOXA-NPORT-5100-SERIES-PRODUCT-PAGE
+  status: documented
+  automatic_testing: false

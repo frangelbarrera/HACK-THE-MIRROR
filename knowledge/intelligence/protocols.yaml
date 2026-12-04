@@ -1,0 +1,366 @@
+schema_version: 1
+reviewed_at: '2026-11-11'
+coverage_policy:
+  exhaustive_claim: false
+  port_match_confirms_vulnerability: false
+  authorizes_active_testing: false
+  rules:
+  - This is a selected, source-attributed index, not a complete inventory of all industrial protocols or editions.
+  - A protocol name, EtherType, service port or product family is not proof that an asset uses the protocol or is vulnerable.
+  - Record only port values verified against an authoritative source; otherwise omit default_ports.
+  - Protocol security extensions describe capabilities, not proof that a product supports or enables them.
+  - CIP Safety and other functional-safety properties must not be presented as cybersecurity controls.
+protocols:
+- id: MODBUS-TCP
+  name: Modbus/TCP
+  domain: industrial_ethernet
+  layer: application
+  transport: TCP
+  default_ports:
+  - 502
+  assessment: Classic Modbus/TCP uses MBAP over TCP/502 and has no native cryptographic peer authentication, confidentiality
+    or message integrity. Optional remote-IP connection filtering is not cryptographic identity or authorization. Gateways
+    may bridge TCP clients to serial slaves. Product TLS implementations and Modbus Security are separate; a port or protocol
+    label does not establish endpoint configuration or write acceptance.
+  reference: https://www.modbus.org/file/secure/messagingimplementationguide.pdf
+  source_ids:
+  - MODBUS-ORG
+  - MODBUS-TCP-IMPLEMENTATION-GUIDE-V1-0B
+  - MODBUS-APPLICATION-PROTOCOL-V1-1B3
+- id: MODBUS-RTU
+  name: Modbus RTU
+  domain: process_instrumentation
+  layer: serial
+  transport: serial
+  default_ports: []
+  assessment: Modbus RTU is a serial framing profile, not an IP service. CRC and parity support transmission-error detection;
+    they do not provide cryptographic peer authentication, confidentiality or tamper-resistant integrity. Physical medium,
+    serial gateway, master policy and endpoint behavior are product/site-specific.
+  reference: https://www.modbus.org/file/secure/modbusoverserial.pdf
+  source_ids:
+  - MODBUS-ORG
+  - MODBUS-SERIAL-LINE-GUIDE-V1-02
+- id: MODBUS-SECURITY
+  name: Modbus Security
+  domain: industrial_ethernet
+  layer: application
+  transport: MBAP over TLS/TCP
+  default_ports:
+  - 802
+  assessment: Modbus Security specifies TLS over TCP/802, TLS 1.2 or later and mutual client/server X.509v3 authentication,
+    with confidentiality, integrity and anti-replay. Certificate provisioning and authorization-role mapping remain implementation-specific.
+    Do not infer this profile from classic TCP/502 or unrelated HTTPS/IPsec management.
+  reference: https://www.modbus.org/file/secure/modbussecurityprotocol.pdf
+  source_ids:
+  - MODBUS-ORG
+  - MODBUS-SECURITY-V3-6
+- id: S7COMM
+  name: Siemens S7 communication
+  domain: industrial_ethernet
+  layer: application
+  transport: TCP / ISO-on-TCP (RFC 1006), model-dependent
+  default_ports:
+  - 102
+  assessment: Siemens documents protocol support by exact CPU and firmware. Do not infer service enablement, access control
+    or vulnerability from a family name or port.
+  reference: https://support.industry.siemens.com/cs/document/38051505/with-which-devices-can-the-s7-1200-communicate-via-the-integrated-profinet-interface-and-which-protocols-does-the-s7-1200-support-?lc=en-de
+  source_ids:
+  - SIEMENS-S7-COMMUNICATIONS
+  - SIEMENS-S7-MANUALS
+- id: ETHERNET-IP
+  name: EtherNet/IP
+  domain: industrial_ethernet
+  layer: application
+  transport: TCP and UDP/IP profiles
+  default_ports:
+  - 44818
+  assessment: ODVA describes EtherNet/IP as CIP over standard Ethernet/TCP/IP, with explicit and implicit messaging patterns.
+    Product profile and security capability vary.
+  reference: https://www.odva.org/technology-standards/key-technologies/ethernet-ip/
+  source_ids:
+  - ODVA-CIP
+- id: CIP-SAFETY
+  name: CIP Safety
+  domain: industrial_ethernet
+  layer: application
+  transport: CIP-based, profile-dependent
+  default_ports: []
+  assessment: CIP Safety is a functional-safety communication protocol. Its safety mechanisms and certification claims are
+    not cybersecurity authentication, confidentiality or product-security assurance.
+  reference: https://www.odva.org/technology-standards/distinct-cip-services/cip-safety/
+  source_ids:
+  - ODVA-CIP-SAFETY
+- id: CIP-SECURITY
+  name: CIP Security
+  domain: industrial_ethernet
+  layer: application
+  transport: CIP over TCP/UDP, profile-dependent
+  default_ports: []
+  assessment: CIP Security is a cybersecurity extension. Support and behavior depend on the device, profile, firmware and
+    deployment; its presence must be verified for each exact product.
+  reference: https://www.odva.org/technology-standards/distinct-cip-services/cip-security/
+  source_ids:
+  - ODVA-CIP-SECURITY
+- id: OPC-UA
+  name: OPC Unified Architecture Client/Server
+  domain: industrial_messaging
+  layer: application
+  transport: OPC UA TCP and implementation-supported mappings
+  default_ports:
+  - 4840
+  assessment: OPC UA defines security policies and modes, but endpoint configuration, trust, identity tokens and enabled profiles
+    are installation-specific. Do not assume encryption or authentication is enabled.
+  reference: https://reference.opcfoundation.org/specs/OPC-10000-1/full
+  source_ids:
+  - OPC-UA-FOUNDATION
+- id: OPC-UA-PUBSUB
+  name: OPC UA PubSub
+  domain: industrial_messaging
+  layer: application
+  transport: broker-less datagram or broker-based mapping, profile-dependent
+  default_ports: []
+  assessment: PubSub is distinct from Client/Server. Message security, transport security, SecurityGroups and key distribution
+    are separate configuration concerns.
+  reference: https://reference.opcfoundation.org/specs/OPC-10000-14/4
+  source_ids:
+  - OPC-UA-PUBSUB
+- id: IEC-60870-5-101
+  name: IEC 60870-5-101
+  domain: telecontrol
+  layer: application
+  transport: serial
+  default_ports: []
+  assessment: IEC describes this as a telecontrol companion standard for coded bit-serial transmission. Security extensions
+    and product support must be checked separately.
+  reference: https://webstore.iec.ch/en/publication/3743
+  source_ids:
+  - IEC-60870-IEC
+- id: IEC-60870-5-104
+  name: IEC 60870-5-104
+  domain: telecontrol
+  layer: application
+  transport: TCP/IP profile for IEC 60870-5-101
+  default_ports:
+  - 2404
+  assessment: IEC 60870-5-104 defines network access for the 101 application profile. Verify security extensions and exact
+    product implementation; no live interrogation is implied.
+  reference: https://webstore.iec.ch/en/publication/3746
+  source_ids:
+  - IEC-60870-IEC
+- id: DNP3
+  name: DNP3
+  domain: telecontrol
+  layer: application
+  transport: serial, TCP or UDP implementation profile
+  default_ports:
+  - 20000
+  assessment: DNP Users Group describes DNP3 in utility telecontrol and adjacent sectors. Secure Authentication support and
+    configuration are implementation-dependent.
+  reference: https://www.dnp.org/About/Overview-of-DNP3-Protocol
+  source_ids:
+  - DNP3-USERS-GROUP
+- id: IEC-61850-MMS
+  name: IEC 61850 MMS mapping
+  domain: substation
+  layer: application
+  transport: MMS mapping; implementation-specific network profile
+  default_ports:
+  - 102
+  assessment: IEC 61850 MMS is catalogued separately from GOOSE and Sampled Values. IEC 62351 security applicability must
+    be checked by exact part and product.
+  reference: https://webstore.iec.ch/en/publication/6028
+  source_ids:
+  - IEC-61850-BASE
+  - IEC-61850-CYBERSECURITY
+- id: IEC-61850-GOOSE
+  name: IEC 61850 GOOSE
+  domain: substation
+  layer: ethernet_l2
+  transport: Ethernet Layer 2 profile
+  default_ports: []
+  assessment: GOOSE is a substation event profile; do not assign TCP/UDP ports or infer a deployment from IP-layer scans.
+    Consult the relevant IEC 61850 and IEC 62351 parts.
+  reference: https://webstore.iec.ch/en/publication/6028
+  source_ids:
+  - IEC-61850-BASE
+  - IEC-61850-CYBERSECURITY
+- id: IEC-61850-SV
+  name: IEC 61850 Sampled Values
+  domain: substation
+  layer: ethernet_l2
+  transport: Ethernet Layer 2 profile
+  default_ports: []
+  assessment: Sampled Values are catalogued as a distinct substation profile. Do not assign TCP/UDP ports or infer support
+    from an IP service inventory.
+  reference: https://webstore.iec.ch/en/publication/6028
+  source_ids:
+  - IEC-61850-BASE
+  - IEC-61850-CYBERSECURITY
+- id: PROFINET
+  name: PROFINET RT / DCP
+  domain: industrial_ethernet
+  layer: ethernet_l2
+  transport: Ethernet Layer 2 and IP/TCP services by profile
+  default_ports: []
+  assessment: PI documents PROFINET specifications and security profiles. RT/DCP Layer 2 traffic must not be represented by
+    invented TCP/UDP default ports; model the exact service/profile.
+  reference: https://www.profibus.com/download/profinet-specification
+  source_ids:
+  - PROFIBUS-PROFINET-PI
+  - PROFIBUS-PROFINET-SECURITY
+- id: PROFIBUS-DP
+  name: PROFIBUS DP
+  domain: fieldbus
+  layer: serial
+  transport: PROFIBUS fieldbus media/profile
+  default_ports: []
+  assessment: PI identifies PROFIBUS as an IEC 61158/61784 fieldbus family. Record the exact profile and physical medium;
+    IP ports do not identify a serial bus.
+  reference: https://www.profibus.com/download/profibus-standard-dp-specification
+  source_ids:
+  - PROFIBUS-PROFINET-PI
+- id: ETHERCAT
+  name: EtherCAT
+  domain: industrial_ethernet
+  layer: ethernet_l2
+  transport: Ethernet frames / EtherType profile
+  default_ports: []
+  assessment: ETG identifies EtherCAT in IEC 61158 Type 12 and IEC 61784 CPF 12. Do not assign TCP/UDP ports to the Layer
+    2 protocol or infer product support from a network scan.
+  reference: https://www.ethercat.org/en/technology.html
+  source_ids:
+  - ETHERCAT-ETG
+- id: MQTT
+  name: MQTT
+  domain: industrial_messaging
+  layer: application
+  transport: TCP/IP or an ordered, lossless, bidirectional transport mapping
+  default_ports: []
+  assessment: MQTT is a client-server publish/subscribe messaging transport. Authentication, TLS, broker policy and topic
+    authorization depend on implementation and deployment.
+  reference: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+  source_ids:
+  - OASIS-MQTT
+- id: SPARKPLUG
+  name: Sparkplug
+  domain: industrial_messaging
+  layer: application
+  transport: MQTT-based conventions
+  default_ports: []
+  assessment: Sparkplug defines industrial MQTT topic, payload and state conventions; it is not a separate network transport.
+  reference: https://projects.eclipse.org/projects/iot.tahu
+  source_ids:
+  - ECLIPSE-SPARKPLUG
+- id: DDS
+  name: Data Distribution Service
+  domain: industrial_messaging
+  layer: application
+  transport: implementation/profile-dependent data-centric publish-subscribe
+  default_ports: []
+  assessment: OMG DDS defines data-centric publish-subscribe semantics and QoS. DDS Security is a separate specification;
+    support and configuration must be verified per implementation.
+  reference: https://www.omg.org/spec/DDS/1.4/About-DDS
+  source_ids:
+  - OMG-DDS
+  - OMG-DDS-SECURITY
+- id: BACNET
+  name: BACnet
+  domain: building_automation
+  layer: application
+  transport: IP, MS/TP and other standardized datalinks
+  default_ports: []
+  assessment: ASHRAE describes BACnet for interoperable building controls. Record the actual datalink and product profile;
+    BACnet/SC is a separate complementary option.
+  reference: https://www.ashrae.org/technical-resources/tools-apps/technical-faqs/question-51-what-is-bacnet
+  source_ids:
+  - ASHRAE-BACNET
+- id: BACNET-SC
+  name: BACnet Secure Connect
+  domain: building_automation
+  layer: application
+  transport: WebSockets with TLS
+  default_ports: []
+  assessment: BACnet/SC is a complementary secure datalink option. Support, certificates and configuration are product/site-specific
+    and do not establish that a deployment is secure.
+  reference: https://bacnetinternational.org/bacnetsc/
+  source_ids:
+  - BACNET-SECURE-CONNECT
+- id: KNX
+  name: KNX
+  domain: building_automation
+  layer: application
+  transport: TP, RF, IP and other standard-defined media
+  default_ports: []
+  assessment: KNX is a building-automation ecosystem with multiple media and security options. Catalog the exact media, product
+    and specification edition; do not generalize security from the protocol family.
+  reference: https://www.knx.org/knx-en/for-professionals/what-is-knx/
+  source_ids:
+  - KNX-ASSOCIATION
+- id: HART
+  name: HART
+  domain: process_instrumentation
+  layer: physical_process
+  transport: digital communication over analog 4-20 mA instrumentation loops
+  default_ports: []
+  assessment: FieldComm describes HART communications between instruments and host systems over common analog current loops.
+    A digital overlay is not cryptographic security; verify exact instrument and host implementation.
+  reference: https://www.fieldcommgroup.org/technologies/hart
+  source_ids:
+  - FIELDCOMM-GROUP
+- id: WIRELESSHART
+  name: WirelessHART
+  domain: process_instrumentation
+  layer: wireless
+  transport: industrial wireless mesh
+  default_ports: []
+  assessment: FieldComm describes field devices, gateways and a Network Manager as distinct roles. Wireless support and security
+    configuration must be verified against exact products and standards editions.
+  reference: https://www.fieldcommgroup.org/technologies/wirelesshart
+  source_ids:
+  - FIELDCOMM-GROUP
+- id: FOUNDATION-FIELDBUS
+  name: FOUNDATION Fieldbus
+  domain: process_instrumentation
+  layer: fieldbus
+  transport: H1 and High Speed Ethernet (HSE) profiles
+  default_ports: []
+  assessment: FieldComm distinguishes H1, HSE and physical-layer specifications. Record the exact profile and physical medium;
+    do not infer one transport from the family name.
+  reference: https://www.fieldcommgroup.org/technologies/foundation-fieldbus
+  source_ids:
+  - FIELDCOMM-GROUP
+- id: ISA100-WIRELESS
+  name: ISA100 Wireless / IEC 62734
+  domain: process_instrumentation
+  layer: wireless
+  transport: industrial wireless networking
+  default_ports: []
+  assessment: The ISA100 WCI overview identifies the standard family and broad scope. Detailed implementation, edition, security
+    and product applicability require the relevant normative source and exact device.
+  reference: https://isa100wci.org/news-events/everything-you-need-to-develop-an-isa100-wireless
+  source_ids:
+  - ISA100-WCI
+- id: FINS
+  name: Omron FINS
+  domain: industrial_ethernet
+  layer: application
+  transport: TCP / UDP (FINS/TCP, FINS/UDP); transport-independent message service also carried over other
+    OMRON networks and serial Host Link
+  default_ports:
+  - 9600
+  assessment: OMRON documents FINS commands as message-service communications commands that do not depend on
+    a particular transmission path. Classic FINS over Ethernet (FINS/UDP and FINS/TCP) uses default port 9600
+    — verified for the NJ/NX-series built-in EtherNet/IP port in W506 section 5-2 and not separately
+    verified for CS/CJ/CP Ethernet Units — with no protocol-native cryptographic peer authentication,
+    confidentiality or message integrity documented in the reviewed manuals, and protections are
+    configuration-dependent (network FINS write protection in PLC Setup, the NJ/NX built-in
+    port Packet Filter, and Sysmac Studio Use/Do-not-use FINS settings). A port or protocol label does not
+    establish the endpoint vendor, service enablement, protection state or vulnerability, because
+    third-party software implements FINS clients and FINS commands are also carried over serial Host Link.
+    Exact product support is documented per controller family, unit version and configuration.
+  reference: https://files.omron.eu/downloads/latest/manual/en/w506_nj_nx-series_cpu_unit_built-in_ethernet_ip_port_users_manual_en.pdf
+  source_ids:
+  - OMRON-NJNX-BUILT-IN-ETHERNET-IP-PORT-USER-MANUAL
+  - OMRON-SYSMAC-COMMUNICATIONS-COMMANDS-REFERENCE
+  - CISA-ICSA-23-108-01
+  - INDUCTIVE-AUTOMATION-OMRON-FINS-DRIVER

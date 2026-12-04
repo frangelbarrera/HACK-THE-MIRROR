@@ -1,0 +1,13 @@
+id: PB-SAFETY-REACHABLE
+name: Safety Instrumented System reachable from lower trust zones
+severity: critical
+trigger:
+  - all_asset:
+      - type: [SIS]
+        reachable_from_zone_kind: [IT, DMZ, OT]
+recommend:
+  techniques: [T0837, T0880]
+rationale: >
+  A safety controller reachable across zones is the single highest-consequence
+  posture in OT (TRITON-class Loss of Safety). Any reachability finding here
+  must be treated as critical regardless of compensating controls.

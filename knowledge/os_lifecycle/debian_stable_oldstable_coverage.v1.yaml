@@ -1,0 +1,37 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-08'
+exhaustive_claim: false
+record_file: debian_stable_oldstable.v1.yaml
+coverage_statement: >-
+  The release table and product-specific Debian pages establish the release and EOL/LTS
+  end boundaries. For Bookworm, the Debian LTS wiki and the dated Debian handover
+  announcement publish conflicting candidate LTS start dates (2026-06-11 and
+  2026-07-12); both are retained as sourced evidence and the start boundary remains
+  NEEDS_REVIEW. ELTS provider attribution for these two releases is not established, so
+  ELTS dates remain program conditions. This is not universal Debian or OT operating
+  system coverage. Missing releases, suite roles, and ports must not be inferred from
+  the "Debian Stable" family name or a host label.
+covered_records:
+- record_id: DEBIAN-13-TRIXIE-STABLE
+  product: Debian 13 (Trixie) (stable suite role at review)
+  status: documented_with_dates
+- record_id: DEBIAN-12-BOOKWORM-OLDSTABLE
+  product: Debian 12 (Bookworm) (oldstable suite role; LTS active, start date disputed)
+  status: documented_with_date_review
+not_yet_represented:
+- Debian 11 (bullseye), listed by the same page as "Current oldoldstable release, under
+  LTS support", and Debian 10 (buster), listed as "Archived release, under third-party
+  paid extended LTS support"; no lifecycle record exists for them in this batch.
+- Debian 9 (stretch) and older archived releases, and the testing (forky) and unstable
+  (sid) suites.
+- Debian LTS and ELTS as separately modeled vendor or third-party programs beyond the
+  column values quoted in this batch's records.
+- Debian ports architectures, installer/cloud/live image variants, and per-image
+  support windows.
+- macOS generations beyond the macos.v1.yaml batch (macOS 15 Sequoia, 14 Sonoma,
+  13 Ventura, and 12 Monterey), plus Apple security-release timelines for older
+  generations.
+- Other Linux distributions and vendor RTOS/embedded operating systems, hypervisors,
+  and engineering-platform host qualification.
+- This repository's tested platform support, including its CI runners, for any covered
+  or uncovered release.

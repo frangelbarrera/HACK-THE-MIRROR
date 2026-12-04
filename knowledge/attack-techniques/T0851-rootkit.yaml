@@ -1,0 +1,38 @@
+id: T0851
+name: Rootkit
+tactic: Evasion, Inhibit Response Function
+description: >-
+  Adversary installs concealment logic on a controller (rootkit pattern)
+      that hides its presence from operators and integrity checks. Modeled on
+      controllers with EOL firmware, no integrity verification and remote
+      logic acceptance.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    attributes:
+      firmware_eol: true
+      no_integrity_verification: true
+      accepts_remote_logic_download: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: alter_logic
+  params:
+    version: concealed-{tid}
+detection_sensors: ['program_change_audit', 'process_anomaly']
+simulated_effects:
+- Controller logic modified with concealment semantics inside the model.
+- Integrity state no longer trustworthy in the simulation.
+impact_categories: ['Loss of Control']
+chain_role: movement
+detection:
+- Baseline logic checksums and verify at runtime where supported.
+- Watch for logic changes on devices with no change ticket.
+mitigations:
+- 'IEC 62443-3-3 SR 3.4: software/information integrity verification.'
+- 'IEC 62443-3-3 SR 7.4: maintain current, supported firmware.'
+references:
+- https://attack.mitre.org/techniques/T0851/

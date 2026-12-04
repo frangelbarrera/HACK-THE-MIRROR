@@ -1,0 +1,176 @@
+# Example digital twin: oil & gas pipeline SCADA (SIMULATION ONLY)
+#
+# Fictional natural-gas pipeline digital twin for testing HACK-THE-MIRROR.
+# Models a pipeline control center speaking DNP3 to remote terminal units
+# (RTUs) along a simulated transmission pipeline, with a Modbus/TCP local HMI
+# and a safety instrumented system (SIS) for overpressure protection. The
+# control-room context follows API Std 1164 (Pipeline Control Systems
+# Cybersecurity) and API RP 1167 (Pipeline SCADA Alarm Management) at the
+# *posture* level only; this twin is simulation-only and contains deliberate
+# insecure postures so the engine can demonstrate findings, attack paths and
+# detection gaps. None of these assets exist on any real network.
+meta:
+  id: oil-gas-pipeline-twin
+  name: Oil & Gas Pipeline SCADA Digital Twin (Example Lab)
+  industry: oil_gas
+  version: 0.1.0
+  simulation: true
+  description: >
+    Simulated natural-gas pipeline: control center speaks DNP3 to RTU gateways
+    along the line, with a Modbus/TCP local HMI and a SIS overpressure trip.
+    Intentionally insecure postures (no DNP3 Secure Authentication, RTU TFTP
+    and TCP-replay exposure) for demonstration purposes only.
+
+zones:
+  - id: Z-ENT
+    name: Corporate / Control-Room IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Corporate IT and the simulated pipeline control room.
+  - id: Z-DMZ
+    name: OT DMZ
+    kind: DMZ
+    trust: 3
+    monitoring:
+      network_ids: false
+      protocol_logging: true
+    description: Broker zone (historian replica) between corporate and pipeline network.
+  - id: Z-OT
+    name: Pipeline Control Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: SCADA master, local HMI and field RTUs along the simulated pipeline.
+  - id: Z-SAFETY
+    name: Safety Instrumented System
+    kind: SAFETY
+    trust: 5
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Simulated SIS for line overpressure protection (ISA-84 / IEC 61511 context).
+
+assets:
+  - id: SCADA-CC
+    name: Pipeline SCADA Master
+    type: SERVER
+    zone: Z-OT
+    vendor: SimVendor
+    model: PipeMaster
+    firmware: "7.2"
+    ip: 10.20.10.10
+    protocols: [dnp3, opc-ua]
+    services:
+      - { protocol: dnp3, port: 20000, auth: none, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: listens }
+    attributes: {}
+    description: Simulated pipeline SCADA master; issues DNP3 commands to RTUs and serves OPC UA to the DMZ historian replica.
+
+  - id: HMI-LOCAL
+    name: Station HMI
+    type: HMI
+    zone: Z-OT
+    vendor: SimVendor
+    model: StationView
+    firmware: "4.1"
+    ip: 10.20.10.11
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+    description: Local operator HMI polling RTU registers over Modbus/TCP.
+
+  - id: RTU-MP01
+    name: Mainline Block Valve RTU 1
+    type: RTU
+    zone: Z-OT
+    vendor: SimVendor
+    model: PipeRTU R1
+    firmware: "3.50"
+    ip: 10.20.20.21
+    protocols: [dnp3, modbus-tcp]
+    services:
+      - { protocol: dnp3, port: 20000, auth: none, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: >
+      Simulated mainline block-valve RTU. Insecure postures mirror the class of
+      pipeline-RTU weaknesses documented in public CISA/NVD advisories (TFTP
+      arbitrary file access, CVE-2013-0689, and TCP replay command execution,
+      CVE-2013-2810) - simulated, not a real device.
+
+  - id: RTU-MP02
+    name: Mainline Block Valve RTU 2
+    type: RTU
+    zone: Z-OT
+    vendor: SimVendor
+    model: PipeRTU R1
+    firmware: "3.50"
+    ip: 10.20.20.22
+    protocols: [dnp3]
+    services:
+      - { protocol: dnp3, port: 20000, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: Second simulated mainline block-valve RTU (DNP3 outstation, no SA).
+
+  - id: HIST-REPLICA
+    name: Historian Replica
+    type: SERVER
+    zone: Z-DMZ
+    vendor: SimVendor
+    model: TrendStore
+    firmware: "6.0"
+    ip: 10.20.30.10
+    protocols: [opc-ua]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+    attributes:
+      preauth_session: true
+    description: DMZ historian replica pulling from the SCADA master over OPC UA (security policy None).
+
+  - id: SIS-PRESSURE
+    name: Overpressure SIS Logic Solver
+    type: SIS
+    zone: Z-SAFETY
+    vendor: SimVendor
+    model: SafeLogic S1
+    firmware: "2.0"
+    ip: 10.20.40.10
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      safety_instrumented: true
+      unauthenticated_write: true
+    description: >
+      Simulated SIS logic solver for line overpressure trip (SIL 3 target).
+      Logically separated from control (ISA-84 / IEC 61511); modeled with a
+      Modbus interface that, if reached, would still expose registers.
+
+connections:
+  - src: SCADA-CC
+    dst: RTU-MP01
+    protocol: dnp3
+    port: 20000
+    allowed: true
+  - src: SCADA-CC
+    dst: RTU-MP02
+    protocol: dnp3
+    port: 20000
+    allowed: true
+  - src: HMI-LOCAL
+    dst: RTU-MP01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+  - src: HIST-REPLICA
+    dst: SCADA-CC
+    protocol: opc-ua
+    port: 4840
+    allowed: true

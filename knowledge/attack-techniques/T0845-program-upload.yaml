@@ -1,0 +1,52 @@
+id: T0845
+name: Program Upload
+tactic: Collection
+description: >-
+  Adversary reads (uploads) the controller program/logic to study control
+      behavior offline. Modeled as program-data collection from controllers
+      with open engineering or unauthenticated read channels.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - codesys
+      - s7comm
+      - modbus-tcp
+      attributes:
+        engineering_access_open: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+  - all_asset:
+    - type:
+      - PLC
+      - RTU
+      protocol:
+      - codesys
+      - s7comm
+      - modbus-tcp
+      attributes:
+        preauth_session: true
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: controller_program
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Controller program/logic read inside the simulation model.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on program upload/read events on engineering channels.
+- Restrict engineering read access to named engineering stations.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate engineering access.'
+- 'IEC 62443-3-3 SR 5.1: keep engineering channels off user networks.'
+references:
+- https://attack.mitre.org/techniques/T0845/

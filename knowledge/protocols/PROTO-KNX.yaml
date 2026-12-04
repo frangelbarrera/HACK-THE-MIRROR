@@ -1,0 +1,11 @@
+id: PROTO-KNX
+protocol: knx
+name: KNX
+default_port: null
+authentication: KNX spans multiple media and security options. Record the exact medium,
+  product, security mode and specification edition.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.knx.org/knx-en/for-professionals/what-is-knx/
+- https://attack.mitre.org/matrices/ics/

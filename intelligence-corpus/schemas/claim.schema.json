@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hack-the-mirror.local/intelligence-corpus/schemas/claim.schema.json",
+  "title": "Centaurus Intelligence Claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "subject",
+    "predicate",
+    "object",
+    "semantic_type",
+    "source_id",
+    "dataset_id",
+    "snapshot_id",
+    "evidence_refs",
+    "domain_scopes",
+    "review_state"
+  ],
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "pattern": "^CL-[A-Z0-9][A-Z0-9._-]{1,140}$"
+    },
+    "native_record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject": {
+      "$ref": "#/$defs/entity_ref"
+    },
+    "predicate": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,80}$"
+    },
+    "object": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "semantic_type": {
+      "enum": [
+        "OBSERVED",
+        "MATCHED",
+        "DERIVED",
+        "INFERRED",
+        "MODELED",
+        "UNKNOWN",
+        "HUMAN_CONFIRMED"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9._-]{1,80}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Z0-9._-]{1,100}$"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^SS-[A-Z0-9][A-Z0-9._-]{1,120}$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "domain_scopes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_state": {
+      "enum": [
+        "DISCOVERED",
+        "SOURCE_VERIFIED",
+        "NORMALIZED",
+        "MEASURED",
+        "CORROBORATED",
+        "ACCEPTED_FOR_QUERY",
+        "REVIEW_REQUIRED",
+        "QUARANTINED",
+        "REJECTED"
+      ]
+    },
+    "qualifiers": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "entity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+schema_version: 1
+reviewed_at: "2026-10-30"
+policy:
+  automatic_applicability_requires: [verified_product_identity, verified_version_matrix, primary_vendor_or_cisa_source]
+  unknown_versions_are_not_affected_findings: true
+  advisory_digest_is_not_a_substitute_for_individual_product_version_matrix: true
+advisories:
+  - id: ICSA-26-244-01
+    title: Rockwell Automation RSLinx Classic
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-RSLINX-CLASSIC
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA release digest confirms an advisory entry; affected software versions and CVE mapping have not yet been curated from the individual advisory."
+  - id: ICSA-26-244-02
+    title: Rockwell Automation Redundancy Module Configuration Tool
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-REDUNDANCY-CONFIGURATION
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "Product advisory identified in CISA's release digest; exact affected versions remain unreviewed."
+  - id: ICSA-26-244-03
+    title: Rockwell Automation Logix Platform
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-LOGIX-PLATFORM-2026
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "Platform-level advisory pointer only; exact catalog numbers, firmware and affected components must be resolved."
+  - id: ICSA-26-244-04
+    title: Rockwell Automation FactoryTalk Activation Manager
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-FACTORYTALK-ACTIVATION
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA digest confirms product coverage; exact software versions remain pending."
+  - id: ICSA-26-244-05
+    title: Rockwell Automation ControlLogix, CompactLogix and GuardLogix
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-LOGIX-PLATFORM-2026
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "Controller families are named in the digest; exact product series and firmware applicability require the full advisory matrix."
+  - id: ICSA-26-244-06
+    title: Rockwell Automation Historian ME
+    published_at: "2026-09-01"
+    product_family_id: ROCKWELL-HISTORIAN-ME
+    source_ids: [CISA-ICS-2026-09-01]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/427ed05
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "Product advisory pointer only; exact catalog, firmware and affected components remain pending."
+  - id: ICSA-26-260-02
+    title: Mitsubishi Electric GX Works3
+    published_at: "2026-09-17"
+    product_family_id: MITSUBISHI-GX-WORKS3
+    source_ids: [CISA-ICS-2026-09-17]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA digest confirms the product advisory; software version matrix not yet curated."
+  - id: ICSA-26-260-03
+    title: Hitachi Energy FACTS Control Platform
+    published_at: "2026-09-17"
+    product_family_id: HITACHI-ENERGY-FACTS
+    source_ids: [CISA-ICS-2026-09-17]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA digest confirms the product advisory; exact software and hardware applicability is pending."
+  - id: ICSA-26-260-04
+    title: Schneider Electric Modicon M340 Controller and Communication Modules
+    published_at: "2026-09-17"
+    product_family_id: SCHNEIDER-MODICON-M340
+    source_ids: [CISA-ICS-2026-09-17]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA digest confirms controller and communication-module coverage; exact references and firmware matrix are pending."
+  - id: ICSA-26-260-06
+    title: ABB Ability Edgenius
+    published_at: "2026-09-17"
+    product_family_id: ABB-EDGENIUS
+    source_ids: [CISA-ICS-2026-09-17]
+    source_url: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b3c27
+    cve_ids: []
+    applicability_status: UNKNOWN
+    version_matrix_status: PENDING_VENDOR_VALIDATION
+    automatic_applicability: false
+    notes: "CISA digest confirms the product advisory; exact software version applicability remains pending."
+
+  - id: ICSA-26-295-09
+    title: Siemens Industrial Edge Device Kit
+    published_at: "2026-10-22"
+    product_family_id: SIEMENS-INDUSTRIAL-EDGE-DEVICE-KIT
+    source_ids: [SIEMENS-SSA-377139, CISA-ICS]
+    source_url: https://cert-portal.siemens.com/productcert/html/ssa-377139.html
+    cve_ids: [CVE-2026-44414, CVE-2026-44415]
+    applicability_status: POTENTIALLY_AFFECTED
+    version_matrix_status: VERIFIED
+    automatic_applicability: false
+    notes: "Siemens SSA-377139 V1.0 provides product-line and fixed-version boundaries. Asset-level matching still requires exact architecture, product line and installed software version; older V1.5-V1.25 lines have no planned fix."
+
+  - id: ICSA-26-295-13
+    title: Siemens SIMATIC WinCC
+    published_at: "2026-10-22"
+    product_family_id: SIEMENS-SIMATIC-WINCC
+    source_ids: [SIEMENS-SSA-550198, CISA-ICS]
+    source_url: https://cert-portal.siemens.com/productcert/html/ssa-550198.html
+    cve_ids: [CVE-2026-59241]
+    applicability_status: POTENTIALLY_AFFECTED
+    version_matrix_status: VERIFIED
+    automatic_applicability: false
+    notes: "Siemens SSA-550198 V1.0 confirms affected WinCC product lines and fixed update levels. Asset-level matching still requires exact WinCC product line and update number."

@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.asset-inventory:2",
+  "title": "HACK-THE-MIRROR Asset Inventory v2",
+  "description": "Versioned operator-supplied inventory. Structured field assertions require field-level provenance and are not direct device observations unless the cited source supports that interpretation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "assets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "htm.asset-inventory/2"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "not": {"pattern": "^[0-9]{4}-(?:02-(?:30|31)|(?:04|06|09|11)-31)T"}
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "not": {"pattern": "^[0-9]{4}-(?:02-(?:30|31)|(?:04|06|09|11)-31)T"}
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "communication_paths": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/communicationPath"
+      }
+    }
+  },
+  "$comment": "JSON Schema validates structure. The ingestion implementation must additionally require exact per-field provenance coverage, unique asset/path identifiers, valid relationship references, role/type compatibility checks, feedback-dependency subset semantics, and bounded claim construction.",
+  "$defs": {
+    "fieldProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "source_ref"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "operator_declared",
+            "source_documented",
+            "passive_capture",
+            "read_only_export"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$",
+      "not": {"pattern": "^[0-9]{4}-(?:02-(?:30|31)|(?:04|06|09|11)-31)T"}
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    },
+    "fieldProvenanceMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "hostname": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "vendor": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "product": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "model": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "hardware_revision": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "catalog_number": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "firmware": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "software_version": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "zone": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "ip": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "protocols": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "description": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "type": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "role": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "process_function": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "criticality": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "depends_on": {
+          "$ref": "#/$defs/fieldProvenance"
+        },
+        "feedback_dependencies": {
+          "$ref": "#/$defs/fieldProvenance"
+        }
+      }
+    },
+    "processFunction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process_area",
+        "function",
+        "description",
+        "basis"
+      ],
+      "properties": {
+        "process_area": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "inputs": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "basis": {
+          "enum": [
+            "modeled",
+            "inferred",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "criticality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "basis"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "modeled",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "consequence_of_loss": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "impact_dimensions": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "safety",
+              "availability",
+              "integrity",
+              "environment",
+              "production",
+              "quality"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "const": "unknown"
+              },
+              "consequence_of_loss": {
+                "maxLength": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "low",
+                  "moderate",
+                  "high",
+                  "critical"
+                ]
+              }
+            },
+            "required": [
+              "level"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "modeled",
+                  "inferred"
+                ]
+              }
+            },
+            "required": [
+              "rationale",
+              "consequence_of_loss"
+            ]
+          }
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "asset_id",
+        "field_provenance"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hostname": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "vendor": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "product": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "hardware_revision": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "catalog_number": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "firmware": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "software_version": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "zone": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "ip": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "protocols": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Twin asset type vocabulary. Unsupported strings are preserved as declared values and surfaced as UNKNOWN; never coerced."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Twin asset role vocabulary. Unsupported strings are preserved as declared values and surfaced as UNKNOWN; never coerced."
+        },
+        "process_function": {
+          "$ref": "#/$defs/processFunction"
+        },
+        "criticality": {
+          "$ref": "#/$defs/criticality"
+        },
+        "depends_on": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "feedback_dependencies": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "field_provenance": {
+          "$ref": "#/$defs/fieldProvenanceMap"
+        }
+      }
+    },
+    "communicationPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_id",
+        "source_asset_id",
+        "destination_asset_id",
+        "direction",
+        "field_provenance"
+      ],
+      "properties": {
+        "path_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "destination_asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "transport": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "direction": {
+          "enum": [
+            "source_to_destination",
+            "destination_to_source",
+            "bidirectional"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "field_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path_id",
+            "source_asset_id",
+            "destination_asset_id",
+            "direction"
+          ],
+          "properties": {
+            "path_id": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "source_asset_id": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "destination_asset_id": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "protocol": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "transport": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "port": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "direction": {
+              "$ref": "#/$defs/fieldProvenance"
+            },
+            "description": {
+              "$ref": "#/$defs/fieldProvenance"
+            }
+          }
+        }
+      }
+    }
+  }
+}

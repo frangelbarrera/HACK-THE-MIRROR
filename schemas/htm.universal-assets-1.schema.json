@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.universal-assets:1",
+  "title": "HACK-THE-MIRROR universal asset interchange document v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "assets"],
+  "properties": {
+    "schema": {"const": "htm.universal-assets/1"},
+    "source_label": {"type": "string", "minLength": 1, "maxLength": 256},
+    "generated_at": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10000,
+      "items": {"$ref": "#/$defs/asset"}
+    },
+    "communication_paths": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 50000,
+      "items": {"$ref": "#/$defs/communicationPath"}
+    }
+  },
+  "$defs": {
+    "communicationPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_id", "source_asset_id", "destination_asset_id", "direction"],
+      "properties": {
+        "path_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "source_asset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "destination_asset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "direction": {"enum": ["source_to_destination", "destination_to_source", "bidirectional"]},
+        "protocol": {"type": "string", "minLength": 1, "maxLength": 128},
+        "transport": {"type": "string", "minLength": 1, "maxLength": 64},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "description": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "field_provenance": {
+          "type": "object",
+          "maxProperties": 8,
+          "propertyNames": {"enum": ["path_id", "source_asset_id", "destination_asset_id", "direction", "protocol", "transport", "port", "description"]},
+          "additionalProperties": {"$ref": "#/$defs/fieldProvenance"}
+        }
+      },
+      "$comment": "Multiple distinct paths between the same endpoint pair are valid network evidence. The parser (engine/assets/paths.py) additionally enforces provenance exact-match with declared fields, duplicate path-id rejection and endpoint resolution."
+    },
+    "fieldProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "source_ref"],
+      "properties": {
+        "basis": {"enum": ["operator_declared", "source_documented", "passive_capture", "read_only_export"]},
+        "source_ref": {"type": "string", "minLength": 1, "maxLength": 512},
+        "method": {"type": "string", "minLength": 1, "maxLength": 128},
+        "collected_at": {"type": "string"},
+        "confidence": {"enum": ["high", "medium", "low"]}
+      }
+    },
+    "fieldValue": {
+      "oneOf": [
+        {"type": "string"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {"type": "string", "maxLength": 1024},
+            "status": {"enum": ["declared", "unknown", "conflicting"]},
+            "alternatives": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 1024}},
+            "provenance": {"$ref": "#/$defs/fieldProvenance"}
+          }
+        }
+      ]
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": {"enum": ["cpe23", "purl", "swid", "sku", "catalog_number", "mlfb", "part_number", "model_number", "serial", "mac", "vendor_product_id", "cloud_resource_id", "android_patch_level", "apple_platform_version", "other"]},
+        "value": {"type": "string", "minLength": 1, "maxLength": 512},
+        "exactness": {"enum": ["exact", "family", "pattern", "descriptive", "unknown"]},
+        "namespace": {"type": "string", "minLength": 1, "maxLength": 128},
+        "source_ref": {"type": "string", "minLength": 1, "maxLength": 512}
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ip": {"type": "string", "minLength": 1, "maxLength": 45},
+        "mac": {"type": "string", "anyOf": [
+          {"pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"},
+          {"pattern": "^([0-9A-Fa-f]{2}-){5}[0-9A-Fa-f]{2}$"}
+        ]},
+        "zone": {"type": "string", "minLength": 1, "maxLength": 128},
+        "network": {"type": "string", "minLength": 1, "maxLength": 128}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_asset_id", "type"],
+      "properties": {
+        "target_asset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "type": {"enum": ["contains", "component_of", "runs_on", "hosts", "depends_on", "connected_to", "manages", "feedback_dependency"]},
+        "note": {"type": "string", "minLength": 1, "maxLength": 256}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "payload"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 64},
+        "version": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "status": {"enum": ["validated", "unknown_profile"]},
+        "payload": {"type": "object"}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id"],
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "uid": {"type": "string", "pattern": "^u1-[0-9a-f]{64}$"},
+        "kind": {
+          "enum": ["endpoint", "server", "network_device", "firewall", "wireless_access_point", "plc", "rtu", "hmi", "camera", "sensor", "actuator", "iot_device", "embedded_device", "hardware_appliance", "specialized_equipment", "operating_system", "application", "service", "api", "database", "virtual_machine", "container", "cloud_workload", "cloud_resource", "software_package", "library", "module", "agent", "dependency", "cpu", "chipset", "motherboard", "memory", "storage", "network_interface", "firmware", "bios_uefi", "bmc", "tpm", "driver", "package", "runtime", "other"]
+        },
+        "kind_source": {"enum": ["declared", "fallback_unspecified"]},
+        "name": {"type": "string", "minLength": 1, "maxLength": 128},
+        "description": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vendor": {"$ref": "#/$defs/fieldValue"},
+            "product": {"$ref": "#/$defs/fieldValue"},
+            "model": {"$ref": "#/$defs/fieldValue"},
+            "catalog_number": {"$ref": "#/$defs/fieldValue"},
+            "hardware_revision": {"$ref": "#/$defs/fieldValue"},
+            "software_version": {"$ref": "#/$defs/fieldValue"},
+            "firmware": {"$ref": "#/$defs/fieldValue"},
+            "hostname": {"$ref": "#/$defs/fieldValue"}
+          }
+        },
+        "identifiers": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/identifier"}},
+        "profiles": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/profile"}},
+        "interfaces": {"type": "array", "maxItems": 64, "items": {"$ref": "#/$defs/interface"}},
+        "relationships": {"type": "array", "maxItems": 1024, "items": {"$ref": "#/$defs/relationship"}},
+        "extra": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {"type": "string", "minLength": 1, "maxLength": 64},
+          "additionalProperties": {
+            "anyOf": [
+              {"type": "string", "maxLength": 256},
+              {"type": "boolean"},
+              {"type": "integer"},
+              {"type": "array", "maxItems": 8, "items": {"anyOf": [{"type": "string", "maxLength": 64}, {"type": "integer"}]}}
+            ]
+          }
+        }
+      },
+      "$comment": "Schema validates structure; the parser (engine/assets/core.py) additionally enforces uid consistency, kind_source agreement, placeholder semantics, identifier structural formats (CPE/purl/MAC), duplicate-record rejection, relationship endpoint resolution and DAG-cycle rejection, exactly like the V2 inventory schema/parser split documented in htm.asset-inventory-2.schema.json."
+    }
+  }
+}

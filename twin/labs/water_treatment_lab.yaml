@@ -1,0 +1,215 @@
+# Example digital twin: water treatment plant (SIMULATION ONLY)
+#
+# This file models a *fictional* water treatment facility as a digital twin
+# for testing HACK-THE-MIRROR. It deliberately contains insecure postures
+# so that the engine can demonstrate findings, attack paths, chains and
+# detection gaps. None of these assets exist on any real network.
+meta:
+  id: water-treatment-twin
+  name: Water Treatment Digital Twin (Example Lab)
+  industry: water
+  version: 0.2.0
+  simulation: true
+  description: >
+    Simulated water treatment facility with enterprise, DMZ, OT and safety
+    zones. Intentionally insecure postures for demonstration purposes.
+
+zones:
+  - id: Z-ENT
+    name: Enterprise / Corporate IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Corporate IT, engineering workstations.
+  - id: Z-DMZ
+    name: OT DMZ
+    kind: DMZ
+    trust: 3
+    monitoring:
+      network_ids: false
+      protocol_logging: true
+    description: Broker zone between corporate and process network (historian replica).
+  - id: Z-OT
+    name: Process Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: PLCs and HMI running the simulated treatment process.
+  - id: Z-SAFETY
+    name: Safety Instrumented System
+    kind: SAFETY
+    trust: 5
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Simulated SIS for chlorination overpressure protection.
+
+assets:
+  - id: EWS-01
+    name: Engineering Workstation
+    type: ENGINEERING_STATION
+    zone: Z-ENT
+    vendor: SimVendor
+    model: EngStation X
+    firmware: "10.4"
+    ip: 10.1.10.21
+    protocols: [codesys, rdp, sql]
+    services:
+      - { protocol: codesys, port: 1200, auth: password, direction: connects }
+      - { protocol: rdp, port: 3389, auth: password, direction: listens }
+      - { protocol: sql, port: 1433, auth: password, direction: connects }
+    attributes:
+      hardcoded_credentials: true
+      legacy_os: true
+      os: windows-7-embedded
+    description: Used to program the simulated PLCs via CODESYS.
+
+  - id: HIST-01
+    name: Process Historian (DMZ replica)
+    type: HISTORIAN
+    zone: Z-DMZ
+    vendor: SimVendor
+    model: Historian 5000
+    firmware: "7.2"
+    ip: 10.2.20.30
+    protocols: [opc-da, sql]
+    services:
+      - { protocol: sql, port: 1433, auth: password, direction: listens }
+      - { protocol: opc-da, port: 135, auth: none, direction: connects }
+    attributes:
+      default_credentials: true
+    description: Stores simulated process data; replicates from OT.
+
+  - id: GW-01
+    name: OT Protocol Gateway
+    type: GATEWAY
+    zone: Z-DMZ
+    vendor: SimVendor
+    model: GateWay 300
+    firmware: "3.8"
+    ip: 10.2.20.40
+    protocols: [modbus-tcp, s7comm, opc-da]
+    services:
+      - { protocol: s7comm, port: 102, auth: none, direction: listens }
+      - { protocol: opc-da, port: 135, auth: none, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+    attributes:
+      preauth_session: true
+    description: Translates corporate requests into field protocol traffic.
+
+  - id: HMI-01
+    name: Operator HMI
+    type: HMI
+    zone: Z-OT
+    vendor: SimVendor
+    model: ViewPanel 15
+    firmware: "5.1"
+    ip: 10.3.30.50
+    protocols: [opc-da, modbus-tcp]
+    services:
+      - { protocol: opc-da, port: 135, auth: none, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+    attributes:
+      spoofable_display_values: true
+      legacy_os: true
+    description: Operator console for the simulated process.
+
+  - id: PLC-01
+    name: Chlorination PLC (OpenPLC)
+    type: PLC
+    zone: Z-OT
+    vendor: OpenPLC
+    model: OpenPLC Runtime v3
+    firmware: "2.1"
+    ip: 10.3.30.61
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+    attributes:
+      unauthenticated_write: true
+    description: Controls simulated chlorine dosing pumps.
+
+  - id: PLC-02
+    name: Filtration PLC (OpenPLC)
+    type: PLC
+    zone: Z-OT
+    vendor: OpenPLC
+    model: OpenPLC Runtime v2
+    firmware: "1.9"
+    ip: 10.3.30.62
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+      firmware_eol: true
+      accepts_remote_logic_download: true
+    description: Controls simulated filtration valves; end-of-life firmware.
+
+  - id: SIS-01
+    name: Safety PLC (overpressure trip)
+    type: SIS
+    zone: Z-SAFETY
+    vendor: SimVendor
+    model: SafeLogic S1
+    firmware: "4.0"
+    ip: 10.4.40.70
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      safety_instrumented: true
+      engineering_access_open: true
+    description: Simulated safety instrumented system for the chlorination stage.
+
+connections:
+  - src: Z-ENT
+    dst: Z-DMZ
+    protocol: tcp
+    port: 1433
+    allowed: true
+    description: Corporate access to historian replica (SQL).
+  - src: EWS-01
+    dst: HIST-01
+    protocol: sql
+    port: 1433
+    allowed: true
+  - src: HIST-01
+    dst: GW-01
+    protocol: opc-da
+    port: 135
+    allowed: true
+    description: Historian collects simulated process values via gateway.
+  - src: GW-01
+    dst: PLC-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+  - src: GW-01
+    dst: PLC-02
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+  - src: HMI-01
+    dst: PLC-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    bidirectional: false
+  - src: HMI-01
+    dst: PLC-02
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    bidirectional: false
+  - src: PLC-01
+    dst: SIS-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    description: Integrator access to safety PLC - should not exist in a real design.

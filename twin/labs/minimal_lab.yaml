@@ -1,0 +1,51 @@
+# Minimal example digital twin (SIMULATION ONLY)
+# Smallest possible twin used for smoke tests and onboarding.
+meta:
+  id: minimal-lab
+  name: Minimal Lab Twin
+  industry: generic
+  version: 0.1.0
+  simulation: true
+  description: One workstation, one simulated PLC, one flat connection.
+
+zones:
+  - id: Z-IT
+    name: Office IT
+    kind: IT
+    trust: 1
+  - id: Z-OT
+    name: Test Cell
+    kind: OT
+    trust: 3
+    monitoring:
+      protocol_logging: true
+
+assets:
+  - id: WS-01
+    name: Operator Laptop
+    type: WORKSTATION
+    zone: Z-IT
+    ip: 192.168.1.10
+    protocols: []
+    services:
+      - { protocol: modbus-tcp, port: 502, direction: connects }
+  - id: PLC-99
+    name: Bench PLC (OpenPLC)
+    type: PLC
+    zone: Z-OT
+    vendor: OpenPLC
+    model: OpenPLC Runtime v3
+    firmware: "2.1"
+    ip: 192.168.2.99
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+
+connections:
+  - src: WS-01
+    dst: PLC-99
+    protocol: modbus-tcp
+    port: 502
+    allowed: true

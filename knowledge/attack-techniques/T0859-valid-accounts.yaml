@@ -1,0 +1,30 @@
+id: T0859
+name: Valid Accounts
+tactic: Persistence, Lateral Movement
+description: >-
+  Adversary uses existing (default, reused or stolen) credentials to blend
+      into normal operations. In OT this frequently means vendor-default or
+      shared engineering credentials that were never rotated.
+preconditions:
+- any_of:
+  - all_asset:
+    - attributes:
+        default_credentials: true
+  - all_asset:
+    - attributes:
+        hardcoded_credentials: true
+state_effects:
+- op: establish_session
+detection_sensors: ['network_ids', 'protocol_logging']
+simulated_effects:
+- Adversary session indistinguishable from a legitimate user in the simulation.
+impact_categories: ['Loss of View', 'Loss of Control']
+chain_role: entry
+detection:
+- Detect logins with vendor defaults; enforce first-use rotation.
+- Alert on account usage outside expected hosts/hours.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: unique, managed credentials; no defaults.'
+- Central credential lifecycle management for OT accounts.
+references:
+- https://attack.mitre.org/techniques/T0859/

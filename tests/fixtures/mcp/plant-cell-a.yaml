@@ -1,0 +1,102 @@
+# Fictional plant-cell assessment fixture (SIMULATION ONLY).
+#
+# The Windows/WinCC, Modbus service, IT-to-OT isolation expectation and the
+# boundary-violating edge are declared model data.
+# They are not observations of any real host, PLC, configuration or network.
+meta:
+  id: plant-cell-a-claim-report
+  name: Plant Cell A Claim-Report Fixture
+  industry: manufacturing
+  version: "1.0"
+  simulation: true
+  description: >-
+    Small fictional plant cell used to demonstrate typed evidence claims.
+    It includes a legacy Windows engineering station, a declared Modbus
+    service without authentication, a declared IT-to-OT isolation
+    expectation, and an allowed modeled IT-to-OT edge that violates it.
+
+zones:
+  - id: Z-IT
+    name: Engineering / IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Fictional engineering workstation zone.
+  - id: Z-OT
+    name: Process / OT
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Fictional process-control cell.
+
+assets:
+  - id: EWS-01
+    name: Windows Engineering Workstation
+    type: ENGINEERING_STATION
+    role: engineering_station
+    zone: Z-IT
+    vendor: Siemens
+    product: SIMATIC WinCC V7.5
+    model: UNKNOWN
+    catalog_number: UNKNOWN
+    firmware: UNKNOWN
+    software_version: V7.5
+    ip: 10.10.1.10
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: connects }
+    attributes:
+      os: windows-7-embedded
+      legacy_os: true
+    description: >-
+      Fictional engineering station with a modeled legacy Windows operating
+      system and SIMATIC WinCC V7.5 installed. Hardware identity is UNKNOWN.
+
+  - id: PLC-01
+    name: Plant Cell PLC
+    type: PLC
+    role: process_controller
+    zone: Z-OT
+    vendor: OpenPLC
+    product: OpenPLC Runtime
+    model: OpenPLC Runtime v3
+    firmware: "3.0"
+    software_version: UNKNOWN
+    catalog_number: UNKNOWN
+    ip: 10.20.1.20
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes: {}
+    description: Fictional process controller with an explicitly declared Modbus service.
+
+connections:
+  # Declared isolation expectation: an expected-deny rule for the IT/OT
+  # zone pair at Modbus/TCP granularity. This row is the segmentation
+  # policy under test, not a measured or observed network flow.
+  - src: Z-IT
+    dst: Z-OT
+    protocol: modbus-tcp
+    allowed: false
+    bidirectional: false
+    description: >-
+      Declared isolation expectation: direct Modbus/TCP connectivity from
+      the IT engineering zone into the OT process cell is prohibited.
+  # Declared topology row that violates the expectation above: an allowed
+  # one-way engineering-to-process path across the same zone pair and
+  # protocol. The contradiction of the two rows is the modeled isolation
+  # break. Neither row is an observed network flow.
+  - src: EWS-01
+    dst: PLC-01
+    protocol: modbus-tcp
+    port: 502
+    allowed: true
+    bidirectional: false
+    description: >-
+      Allowed one-way engineering-to-process connection crossing the IT/OT
+      zone boundary in violation of the declared Z-IT to Z-OT deny rule
+      above. This is not an observed network flow.

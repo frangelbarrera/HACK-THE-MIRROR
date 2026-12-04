@@ -1,0 +1,39 @@
+id: modbus_observation
+version: 1
+title: Conditional Modbus service observation
+description: >-
+  Read-only decision graph for an isolated training lab. It observes the adapter's
+  inventory facts and selects a protocol-specific check only when Modbus/TCP is
+  explicitly reported. It does not write registers or change device state.
+start: inventory
+max_steps: 5
+nodes:
+  - id: inventory
+    action: observe
+    description: Collect passive inventory facts from the configured adapter.
+    params:
+      mode: passive
+    branches:
+      - when:
+          path: facts.protocol
+          op: eq
+          value: modbus-tcp
+        next: modbus_check
+      - when:
+          path: facts.protocols
+          op: contains
+          value: modbus-tcp
+        next: modbus_check
+    default_next: unsupported_protocol
+  - id: modbus_check
+    action: check
+    description: Run the adapter's explicitly configured read-only Modbus posture check.
+    params:
+      check: modbus_read_only_posture
+    terminal: true
+  - id: unsupported_protocol
+    action: observe
+    description: Record that no Modbus-specific check was selected from available evidence.
+    params:
+      mode: passive
+    terminal: true

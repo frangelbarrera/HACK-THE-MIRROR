@@ -1,0 +1,35 @@
+id: PROTO-MODBUS-RTU
+protocol: modbus-rtu
+name: Modbus RTU
+default_port: null
+authentication: >-
+  The base serial Modbus profile provides no cryptographic peer authentication,
+  authorization, confidentiality or tamper-resistant message integrity. RTU
+  frame CRC and configured parity are transmission-error detection mechanisms,
+  not security controls. Modbus Organization identifies Serial Line Guide
+  V1.02 as the guide for new implementations and marks its separate 1996
+  serial specification obsolete/legacy-only. Record serial interface and
+  gateway separately. A serial-to-TCP gateway does not secure the downstream
+  RTU segment, and RTU has no IP default port.
+source_metadata:
+  publisher: Modbus Organization
+  reviewed_at: "2026-11-09"
+  scope: Modbus Serial Line Protocol and Implementation Guide V1.02, RTU framing and error-detection/security boundary.
+  sources:
+    - title: "Modbus Serial Line Protocol and Implementation Guide V1.02"
+      url: "https://www.modbus.org/file/secure/modbusoverserial.pdf"
+      retrieved_at: "2026-11-09"
+      supports: >-
+        Current serial-line guide for new implementations. CRC and parity
+        detect transmission errors; they do not provide cryptographic
+        authentication, confidentiality or tamper-resistant integrity.
+    - title: "Modbus Specifications and Implementation Guides"
+      url: "https://www.modbus.org/modbus-specifications"
+      retrieved_at: "2026-11-09"
+      supports: Official index identifies V1.02 for new serial implementations and the 1996 document as legacy-only.
+posture_warnings: []
+lab_event_map: []
+references:
+- https://www.modbus.org/file/secure/modbusoverserial.pdf
+- https://www.modbus.org/modbus-specifications
+- https://attack.mitre.org/matrices/ics/

@@ -1,0 +1,37 @@
+id: T0837
+name: Loss of Protection
+tactic: Impact
+description: >-
+  Adversary degrades or disables a Safety Instrumented Function (SIS) -
+      trips safety PLCs, inhibits protective actions - so the process loses its
+      last line of defense. The highest-consequence OT impact category.
+preconditions:
+- any_of:
+  - all_asset:
+    - type:
+      - SIS
+      reachable_from_zone_kind:
+      - IT
+      - DMZ
+      - OT
+  - all_asset:
+    - type:
+      - SIS
+      attributes:
+        engineering_access_open: true
+state_effects:
+- op: inhibit_safety
+detection_sensors: ['sis_monitoring', 'process_anomaly']
+simulated_effects:
+- Simulated safety function enters inhibited/unavailable state.
+- Process continues without its protective layer in the simulation model.
+impact_categories: ['Loss of Safety', 'Damage to Property and Environment']
+chain_role: impact
+detection:
+- Alert on any command channel activity toward safety controllers.
+- Independently monitor safety function availability out-of-band.
+mitigations:
+- 'IEC 62443-3-3 SR 5.1/SR 5.2: strict zone separation for SAFETY (no reachability).'
+- 'IEC 62443-3-3 SR 1.1: authenticated, authorized engineering only.'
+references:
+- https://attack.mitre.org/techniques/T0837/

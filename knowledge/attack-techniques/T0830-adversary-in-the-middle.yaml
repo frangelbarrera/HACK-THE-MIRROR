@@ -1,0 +1,33 @@
+id: T0830
+name: Adversary-in-the-Middle
+tactic: Collection
+description: >-
+  Adversary positions itself between operators and controllers (or between
+      sensors and controllers) so traffic is mediated and can be recorded or
+      altered. In the twin this is modeled as data collection on a mediated
+      operator channel; the operator-visible manipulation is T0832.
+preconditions:
+- any_asset:
+    type:
+    - HMI
+    zone_kind:
+    - OT
+    - SAFETY
+state_effects:
+- op: collect_data
+  params:
+    data: mediated_operator_traffic
+detection_sensors: ['network_ids']
+simulated_effects:
+- Adversary mediates operator-to-controller flows inside the model.
+- Sets up the precondition for display manipulation (see T0832).
+impact_categories: ['Loss of View']
+chain_role: movement
+detection:
+- Detect ARP/DNS anomalies and unexpected mediation on operator-to-server flows.
+- Cross-check HMI displayed values against independent process instrumentation.
+mitigations:
+- 'IEC 62443-3-3 SR 3.1: communication integrity for operator channels.'
+- Network monitoring inside OT zones (network_ids) to spot mediation.
+references:
+- https://attack.mitre.org/techniques/T0830/

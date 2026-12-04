@@ -1,0 +1,33 @@
+id: T0880
+name: Loss of Safety
+tactic: Impact
+description: >-
+  Terminal impact state: the Safety Instrumented Function itself no longer
+      protects the process - the safety PLC is inhibited, tripped or
+      reprogrammed. The end state adversaries aim for when safety is the target.
+preconditions:
+- all_asset:
+  - type:
+    - SIS
+    attributes:
+      engineering_access_open: true
+      safety_instrumented: true
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+    - OT
+state_effects:
+- op: inhibit_safety
+detection_sensors: ['sis_monitoring', 'program_change_audit']
+simulated_effects:
+- 'Simulated SIS enters inhibited state: no protective action available.'
+impact_categories: ['Loss of Safety', 'Damage to Property and Environment']
+chain_role: impact
+detection:
+- Out-of-band SIS availability monitoring (never on the SIS channel itself).
+- 'Zero-trust: no engineering sessions to SIS except from the safety zone.'
+mitigations:
+- 'IEC 62443-3-3 SR 5.1/SR 5.2: SAFETY zone separation and boundary protection.'
+- 'IEC 62443-3-3 SR 1.1: authenticated, authorized engineering only.'
+references:
+- https://attack.mitre.org/techniques/T0880/

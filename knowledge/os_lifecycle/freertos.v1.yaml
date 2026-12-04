@@ -1,0 +1,192 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-18'
+records:
+- id: FREERTOS-202604-LTS
+  product:
+    vendor: FreeRTOS
+    name: FreeRTOS 202604.00-LTS
+    version: '202604.00'
+    edition: LTS (Long Term Support release, date-based versioning YYYYMM)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: mainstream_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2028-04-30'
+    reported_end_dates:
+    - date: '2028-04-30'
+      statement: FreeRTOS LTS README (github.com/FreeRTOS/FreeRTOS-LTS, tag 202604.00-LTS) states the "LTS Until" date for all libraries in this release is 04/30/2028. The README policy states "FreeRTOS LTS libraries come with security updates and critical bug fixes ... for two years."
+      source_url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202604.00-LTS/README.md
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The FreeRTOS LTS model provides security updates and critical bug fixes for two years (the "LTS Until" date); there is no separate End of Sale (EOS) milestone and no extended-support (EOS->EOL) phase. standard_support.end_date is set to the LTS Until date and extended_support.status is not_offered.
+    - The LTS release (GA) date for 202604.00 is not published at day level in the README; the version string encodes the year-month (April 2026) but the GA day is not stated, so standard_support.start_date remains UNKNOWN.
+    - AWS offers a paid FreeRTOS Extended Maintenance Plan (EMP) for up to 10 additional years; this is a commercial add-on, not the public-LTS EOL, and is not modeled here.
+    - At review (2026-11-18) the release is within its LTS window (before LTS Until 2028-04-30) — mainstream_support.
+  source_evidence:
+  - publisher: FreeRTOS
+    url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202604.00-LTS/README.md
+    role: lts_readme_with_lts_until_date_for_202604_lts
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact FreeRTOS LTS release only; they do not prove that any host or embedded device has this FreeRTOS version installed.
+  - FreeRTOS 202604.00-LTS is a currently-supported LTS release; at review (2026-11-18) it is within its 2-year LTS window (LTS Until 2028-04-30) — mainstream_support.
+  - The FreeRTOS LTS model has no separate EOS; standard_support spans GA to LTS Until and extended_support.status is not_offered (the paid EMP add-on is not modeled).
+  - The GA day is not stated in the README (version encodes year-month only); standard_support.start_date remains UNKNOWN.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: FREERTOS-202406-LTS
+  product:
+    vendor: FreeRTOS
+    name: FreeRTOS 202406.00-LTS
+    version: '202406.00'
+    edition: LTS (Long Term Support release, date-based versioning YYYYMM)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2026-06-30'
+    reported_end_dates:
+    - date: '2026-06-30'
+      statement: FreeRTOS LTS README (github.com/FreeRTOS/FreeRTOS-LTS, tag 202406.00-LTS) states the "LTS Until" date for all libraries in this release is 06/30/2026.
+      source_url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202406.00-LTS/README.md
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The FreeRTOS LTS model provides security updates for two years (the "LTS Until" date); no separate EOS milestone, no extended-support phase. standard_support.end_date is set to the LTS Until date and extended_support.status is not_offered.
+    - The LTS release (GA) date is not published at day level; standard_support.start_date remains UNKNOWN.
+    - At review (2026-11-18) the release is past its LTS Until date (2026-06-30) — end_of_support. The paid EMP add-on may still provide updates but is not the public-LTS EOL.
+  source_evidence:
+  - publisher: FreeRTOS
+    url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202406.00-LTS/README.md
+    role: lts_readme_with_lts_until_date_for_202406_lts
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact FreeRTOS LTS release only; they do not prove that any host or embedded device has this FreeRTOS version installed.
+  - FreeRTOS 202406.00-LTS reached its LTS Until date on 2026-06-30; at review (2026-11-18) it is past LTS Until — end_of_support (the paid EMP add-on is not modeled).
+  - The GA day is not stated in the README; standard_support.start_date remains UNKNOWN, and the derivation relies on the LTS Until boundary.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: FREERTOS-202210-LTS
+  product:
+    vendor: FreeRTOS
+    name: FreeRTOS 202210.00-LTS
+    version: '202210.00'
+    edition: LTS (Long Term Support release, date-based versioning YYYYMM)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2024-10-31'
+    reported_end_dates:
+    - date: '2024-10-31'
+      statement: FreeRTOS LTS README (github.com/FreeRTOS/FreeRTOS-LTS, tag 202210.00-LTS) states the "LTS Until" date for all libraries in this release is 10/31/2024.
+      source_url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202210.00-LTS/README.md
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The FreeRTOS LTS model provides security updates for two years (the "LTS Until" date); no separate EOS milestone, no extended-support phase. standard_support.end_date is set to the LTS Until date and extended_support.status is not_offered.
+    - The LTS release (GA) date is not published at day level; standard_support.start_date remains UNKNOWN.
+    - At review (2026-11-18) the release is past its LTS Until date (2024-10-31) — end_of_support.
+  source_evidence:
+  - publisher: FreeRTOS
+    url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202210.00-LTS/README.md
+    role: lts_readme_with_lts_until_date_for_202210_lts
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact FreeRTOS LTS release only; they do not prove that any host or embedded device has this FreeRTOS version installed.
+  - FreeRTOS 202210.00-LTS reached its LTS Until date on 2024-10-31; at review (2026-11-18) it is past LTS Until — end_of_support.
+  - The GA day is not stated in the README; standard_support.start_date remains UNKNOWN, and the derivation relies on the LTS Until boundary.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.
+
+- id: FREERTOS-202012-LTS
+  product:
+    vendor: FreeRTOS
+    name: FreeRTOS 202012.00-LTS
+    version: '202012.00'
+    edition: LTS (Long Term Support release, date-based versioning YYYYMM)
+    channel: stable
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-18'
+  standard_support:
+    start_date: UNKNOWN
+    end_date: '2022-12-31'
+    reported_end_dates:
+    - date: '2022-12-31'
+      statement: FreeRTOS LTS README (github.com/FreeRTOS/FreeRTOS-LTS, tag 202012.00-LTS) states the "LTS Until" date for all libraries in this release is 12/31/2022.
+      source_url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202012.00-LTS/README.md
+  extended_support:
+    status: not_offered
+    start_date: UNKNOWN
+    end_date: UNKNOWN
+    reported_end_dates: []
+    conditions:
+    - The FreeRTOS LTS model provides security updates for two years (the "LTS Until" date); no separate EOS milestone, no extended-support phase. standard_support.end_date is set to the LTS Until date and extended_support.status is not_offered.
+    - The LTS release (GA) date is not published at day level; standard_support.start_date remains UNKNOWN.
+    - At review (2026-11-18) the release is past its LTS Until date (2022-12-31) — end_of_support.
+  source_evidence:
+  - publisher: FreeRTOS
+    url: https://github.com/FreeRTOS/FreeRTOS-LTS/blob/202012.00-LTS/README.md
+    role: lts_readme_with_lts_until_date_for_202012_lts
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-18'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact FreeRTOS LTS release only; they do not prove that any host or embedded device has this FreeRTOS version installed.
+  - FreeRTOS 202012.00-LTS reached its LTS Until date on 2022-12-31; at review (2026-11-18) it is past LTS Until — end_of_support.
+  - The GA day is not stated in the README; standard_support.start_date remains UNKNOWN, and the derivation relies on the LTS Until boundary.
+  - End of support is a vendor/project maintenance fact, not evidence of vulnerability, exposure, exploitation, or failed security controls.
+  - Architecture, board-support-package qualification, installed-host identity, and this repository's tested platform support are not established by these lifecycle sources.

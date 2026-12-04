@@ -1,0 +1,430 @@
+schema_version: htm.os-lifecycle/1
+reviewed_at: '2026-11-07'
+records:
+- id: MS-WINDOWS-SERVER-2012-R2-STANDARD
+  product:
+    vendor: Microsoft
+    name: Windows Server 2012 R2
+    version: '2012 R2'
+    edition: Standard
+    channel: Fixed Lifecycle
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2013-11-25'
+    end_date: '2018-10-09'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page for Windows Server 2012 R2 lists the Fixed
+      Lifecycle Policy with a Release Date of "Nov 25, 2013" and a Mainstream End Date
+      of "Oct 9, 2018". The recorded boundaries are those page values verbatim; the
+      mainstream end date is single-sourced on the checked pages.
+    - The product page notes that "Support dates are shown in the Pacific Time Zone
+      (PT) - Redmond, WA, USA"; the recorded date is the page's displayed value and no
+      timezone conversion is applied.
+    - The channel value records the lifecycle policy designation shown on the product
+      page. Microsoft's channel pages checked 2026-11-07 name no servicing channel for
+      this release, so no LTSC or Annual Channel assignment is asserted here.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: '2023-10-10'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page lists an Extended End Date of "Oct 10, 2023".
+    - The Microsoft ESU FAQ lists "End of Extended Support/ESU Start Date" as
+      "October 10, 2023" for Windows Server 2012/R2.
+    - The Microsoft lifecycle announcement states "Windows Server 2012 and Windows
+      Server 2012 R2 will end on October 10, 2023". All three checked sources agree on
+      this boundary, so it is normalized here.
+    - Extended support is modeled as one tier; Microsoft does not publish a separate
+      extended-support start date, so the start boundary remains UNKNOWN and the shared
+      derivation treats the transition as unaffirmed until the published end boundary
+      has passed.
+    - Extended Security Updates are a separate paid add-on program recorded in the
+      conditions below; the ESU FAQ states the ESU program "does not extend the
+      product's lifecycle and does not provide technical support beyond the original
+      support timeline", so the base extended-support end boundary above is unchanged
+      by ESU.
+    - ESU terms per the product page. "Extended Security Update Year 1" runs "Oct 11,
+      2023 to Oct 8, 2024"; Year 2 runs "Oct 9, 2024 to Oct 14, 2025"; Year 3 runs
+      "Oct 15, 2025 to Oct 13, 2026". Per the ESU FAQ, the "ESU Start Date" is
+      "October 10, 2023" and the ESU end dates are "October 8, 2024" (Year 1),
+      "October 14, 2025" (Year 2), and "October 13, 2026" (Year 3). The Year 1 start
+      framing differs by one day between the two pages; both statements are preserved
+      and not reconciled. The ESU end dates are recorded here as program conditions and
+      deliberately not normalized into the lifecycle boundary fields.
+    - ESU availability is program-dependent. The announcement states ESUs "are
+      available for free in Azure or need to be purchased for on-premises
+      deployments"; the ESU FAQ states on-premises and hybrid availability runs
+      "through specific volume licensing programs or through Azure Arc-enabled
+      servers". Whether any specific deployment held or holds ESU entitlement is not
+      established by any checked source.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2
+    role: product_specific_lifecycle_dates_editions_and_policy
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates
+    role: esu_terms_end_dates_and_availability_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support
+    role: end_of_support_and_esu_availability_announcement
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server
+    role: semi_annual_channel_listing_checked_only_to_record_the_channel_scope_limitation
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not
+    prove that any host has this OS installed.
+  - The Standard and Datacenter edition records of this release carry the same
+    published dates because the product page lists one set of lifecycle dates for the
+    product; no checked source establishes edition-specific divergence.
+  - The mainstream end date is single-sourced on the checked pages; the extended end
+    date is corroborated by three sources that agree exactly.
+  - This record's edition scope is the exact Standard edition. Essentials, Foundation,
+    and "for Embedded Systems" editions listed on the product page are outside this
+    record's edition scope.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this
+    repository's tested platform support are not established by these lifecycle
+    sources.
+
+- id: MS-WINDOWS-SERVER-2012-R2-DATACENTER
+  product:
+    vendor: Microsoft
+    name: Windows Server 2012 R2
+    version: '2012 R2'
+    edition: Datacenter
+    channel: Fixed Lifecycle
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: end_of_support
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2013-11-25'
+    end_date: '2018-10-09'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page for Windows Server 2012 R2 lists the Fixed
+      Lifecycle Policy with a Release Date of "Nov 25, 2013" and a Mainstream End Date
+      of "Oct 9, 2018". The recorded boundaries are those page values verbatim; the
+      mainstream end date is single-sourced on the checked pages.
+    - The product page notes that "Support dates are shown in the Pacific Time Zone
+      (PT) - Redmond, WA, USA"; the recorded date is the page's displayed value and no
+      timezone conversion is applied.
+    - The channel value records the lifecycle policy designation shown on the product
+      page. Microsoft's channel pages checked 2026-11-07 name no servicing channel for
+      this release, so no LTSC or Annual Channel assignment is asserted here.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: '2023-10-10'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page lists an Extended End Date of "Oct 10, 2023".
+    - The Microsoft ESU FAQ lists "End of Extended Support/ESU Start Date" as
+      "October 10, 2023" for Windows Server 2012/R2.
+    - The Microsoft lifecycle announcement states "Windows Server 2012 and Windows
+      Server 2012 R2 will end on October 10, 2023". All three checked sources agree on
+      this boundary, so it is normalized here.
+    - Extended support is modeled as one tier; Microsoft does not publish a separate
+      extended-support start date, so the start boundary remains UNKNOWN and the shared
+      derivation treats the transition as unaffirmed until the published end boundary
+      has passed.
+    - Extended Security Updates are a separate paid add-on program recorded in the
+      conditions below; the ESU FAQ states the ESU program "does not extend the
+      product's lifecycle and does not provide technical support beyond the original
+      support timeline", so the base extended-support end boundary above is unchanged
+      by ESU.
+    - ESU terms per the product page. "Extended Security Update Year 1" runs "Oct 11,
+      2023 to Oct 8, 2024"; Year 2 runs "Oct 9, 2024 to Oct 14, 2025"; Year 3 runs
+      "Oct 15, 2025 to Oct 13, 2026". Per the ESU FAQ, the "ESU Start Date" is
+      "October 10, 2023" and the ESU end dates are "October 8, 2024" (Year 1),
+      "October 14, 2025" (Year 2), and "October 13, 2026" (Year 3). The Year 1 start
+      framing differs by one day between the two pages; both statements are preserved
+      and not reconciled. The ESU end dates are recorded here as program conditions and
+      deliberately not normalized into the lifecycle boundary fields.
+    - ESU availability is program-dependent. The announcement states ESUs "are
+      available for free in Azure or need to be purchased for on-premises
+      deployments"; the ESU FAQ states on-premises and hybrid availability runs
+      "through specific volume licensing programs or through Azure Arc-enabled
+      servers". Whether any specific deployment held or holds ESU entitlement is not
+      established by any checked source.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2
+    role: product_specific_lifecycle_dates_editions_and_policy
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates
+    role: esu_terms_end_dates_and_availability_conditions
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support
+    role: end_of_support_and_esu_availability_announcement
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server
+    role: semi_annual_channel_listing_checked_only_to_record_the_channel_scope_limitation
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not
+    prove that any host has this OS installed.
+  - The Standard and Datacenter edition records of this release carry the same
+    published dates because the product page lists one set of lifecycle dates for the
+    product; no checked source establishes edition-specific divergence.
+  - The mainstream end date is single-sourced on the checked pages; the extended end
+    date is corroborated by three sources that agree exactly.
+  - This record's edition scope is the exact Datacenter edition. Essentials,
+    Foundation, and "for Embedded Systems" editions listed on the product page are
+    outside this record's edition scope.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this
+    repository's tested platform support are not established by these lifecycle
+    sources.
+
+- id: MS-WINDOWS-SERVER-2016-STANDARD
+  product:
+    vendor: Microsoft
+    name: Windows Server 2016
+    version: '2016'
+    edition: Standard
+    channel: LTSC
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2016-10-15'
+    end_date: '2022-01-11'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page for Windows Server 2016 lists the Fixed
+      Lifecycle Policy with a Release Date of "Oct 15, 2016" and a Mainstream End Date
+      of "Jan 11, 2022". The recorded boundaries are those page values verbatim; the
+      mainstream end date is single-sourced on the checked pages.
+    - The product page notes that "Support dates are shown in the Pacific Time Zone
+      (PT) - Redmond, WA, USA"; the recorded dates are the page's displayed values and
+      no timezone conversion is applied.
+    - The Microsoft Windows Server release information page states that "Windows Server
+      has two primary release channels" and names "the Long-Term Servicing Channel
+      (LTSC)" and "the Annual Channel (AC)"; its release table lists Windows Server
+      2016. The Semi-Annual Channel listing checked separately names only versions 1709
+      through 20H2 and does not include Windows Server 2016. On those statements the
+      record's channel identity is LTSC.
+    - The release table on that same release information page labels the Windows Server
+      2016 servicing option "Long-Term Servicing Branch (LTSB)" while the page's channel
+      statement names "the Long-Term Servicing Channel (LTSC)" and "the Annual Channel
+      (AC)". Both primary labels are preserved; they are not reconciled, and the
+      record's channel value follows the page's channel statement with no equivalence
+      asserted between the two labels.
+    - The same release table lists an "Availability date" of "2016-08-02" for Windows
+      Server 2016 (version 1607), which differs from the lifecycle product page's
+      Release Date of "Oct 15, 2016" recorded as the start boundary above. The recorded
+      start boundary remains the product-specific lifecycle page value; both primary
+      statements are preserved and not reconciled, and no separate availability event
+      is normalized into any boundary field.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: '2027-01-12'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page lists an Extended End Date of "Jan 12, 2027".
+    - The Microsoft Windows Server release information page lists "2027-01-12" for
+      Windows Server 2016 in ISO 8601 format ("All dates are listed in ISO 8601
+      format"). Both checked sources agree on this boundary, so it is normalized here.
+    - Extended support is modeled as one tier; Microsoft does not publish a separate
+      extended-support start date, so the start boundary remains UNKNOWN. Under the
+      shared derivation rule the record's lifecycle stage between the published
+      mainstream end and the published extended end therefore remains needs_review
+      rather than an affirmative extended-support stage.
+    - No Extended Security Update rows are listed on the checked product lifecycle page
+      as of retrieval on 2026-11-07, and no post-2027 program is asserted here;
+      whether Microsoft offers or will offer any extended security update program for
+      this release remains UNKNOWN.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016
+    role: product_specific_lifecycle_dates_editions_and_policy
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info
+    role: long_term_servicing_channel_and_extended_end_date_cross_check
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server
+    role: semi_annual_channel_listing_checked_only_to_record_the_channel_scope_limitation
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not
+    prove that any host has this OS installed.
+  - The Standard and Datacenter edition records of this release carry the same
+    published dates because the product page lists one set of lifecycle dates for the
+    product; no checked source establishes edition-specific divergence.
+  - The mainstream end date is single-sourced on the checked pages; the extended end
+    date is corroborated by two sources that agree exactly.
+  - The cited Windows Server release information page diverges in two labelings for
+    this release; its table calls the servicing option "Long-Term Servicing Branch
+    (LTSB)" and lists an "Availability date" of "2016-08-02", while the page's channel
+    statement and the lifecycle product page remain the recorded bases for the channel
+    and the start boundary. Both divergent statements are preserved and not reconciled.
+  - This record's edition scope is the exact Standard edition. Essentials and
+    MultiPoint Premium editions listed on the product page are outside this record's
+    edition scope.
+  - The published extended end date is about two months after the 2026-11-07 review
+    date; the record does not predict what support Microsoft will publish after that
+    boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this
+    repository's tested platform support are not established by these lifecycle
+    sources.
+
+- id: MS-WINDOWS-SERVER-2016-DATACENTER
+  product:
+    vendor: Microsoft
+    name: Windows Server 2016
+    version: '2016'
+    edition: Datacenter
+    channel: LTSC
+    build: UNKNOWN
+    architecture: UNKNOWN
+  lifecycle_policy: fixed_lifecycle
+  lifecycle_status_at_review: needs_review
+  reviewed_at: '2026-11-07'
+  standard_support:
+    start_date: '2016-10-15'
+    end_date: '2022-01-11'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page for Windows Server 2016 lists the Fixed
+      Lifecycle Policy with a Release Date of "Oct 15, 2016" and a Mainstream End Date
+      of "Jan 11, 2022". The recorded boundaries are those page values verbatim; the
+      mainstream end date is single-sourced on the checked pages.
+    - The product page notes that "Support dates are shown in the Pacific Time Zone
+      (PT) - Redmond, WA, USA"; the recorded dates are the page's displayed values and
+      no timezone conversion is applied.
+    - The Microsoft Windows Server release information page states that "Windows Server
+      has two primary release channels" and names "the Long-Term Servicing Channel
+      (LTSC)" and "the Annual Channel (AC)"; its release table lists Windows Server
+      2016. The Semi-Annual Channel listing checked separately names only versions 1709
+      through 20H2 and does not include Windows Server 2016. On those statements the
+      record's channel identity is LTSC.
+    - The release table on that same release information page labels the Windows Server
+      2016 servicing option "Long-Term Servicing Branch (LTSB)" while the page's channel
+      statement names "the Long-Term Servicing Channel (LTSC)" and "the Annual Channel
+      (AC)". Both primary labels are preserved; they are not reconciled, and the
+      record's channel value follows the page's channel statement with no equivalence
+      asserted between the two labels.
+    - The same release table lists an "Availability date" of "2016-08-02" for Windows
+      Server 2016 (version 1607), which differs from the lifecycle product page's
+      Release Date of "Oct 15, 2016" recorded as the start boundary above. The recorded
+      start boundary remains the product-specific lifecycle page value; both primary
+      statements are preserved and not reconciled, and no separate availability event
+      is normalized into any boundary field.
+  extended_support:
+    status: scheduled
+    start_date: UNKNOWN
+    end_date: '2027-01-12'
+    reported_end_dates: []
+    conditions:
+    - The Microsoft Lifecycle product page lists an Extended End Date of "Jan 12, 2027".
+    - The Microsoft Windows Server release information page lists "2027-01-12" for
+      Windows Server 2016 in ISO 8601 format ("All dates are listed in ISO 8601
+      format"). Both checked sources agree on this boundary, so it is normalized here.
+    - Extended support is modeled as one tier; Microsoft does not publish a separate
+      extended-support start date, so the start boundary remains UNKNOWN. Under the
+      shared derivation rule the record's lifecycle stage between the published
+      mainstream end and the published extended end therefore remains needs_review
+      rather than an affirmative extended-support stage.
+    - No Extended Security Update rows are listed on the checked product lifecycle page
+      as of retrieval on 2026-11-07, and no post-2027 program is asserted here;
+      whether Microsoft offers or will offer any extended security update program for
+      this release remains UNKNOWN.
+  source_evidence:
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016
+    role: product_specific_lifecycle_dates_editions_and_policy
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info
+    role: long_term_servicing_channel_and_extended_end_date_cross_check
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  - publisher: Microsoft
+    url: https://learn.microsoft.com/en-us/lifecycle/products/windows-server
+    role: semi_annual_channel_listing_checked_only_to_record_the_channel_scope_limitation
+    source_revision_date: UNKNOWN
+    retrieved_at: '2026-11-07'
+  independent_assessments:
+    installed_host_fact: UNKNOWN
+    vulnerability_applicability: UNKNOWN
+    exploitation_status: UNKNOWN
+    repository_tested_platform_support: UNKNOWN
+    package_set: UNKNOWN
+  caveats:
+  - Lifecycle facts describe the exact Microsoft product release only; they do not
+    prove that any host has this OS installed.
+  - The Standard and Datacenter edition records of this release carry the same
+    published dates because the product page lists one set of lifecycle dates for the
+    product; no checked source establishes edition-specific divergence.
+  - The mainstream end date is single-sourced on the checked pages; the extended end
+    date is corroborated by two sources that agree exactly.
+  - The cited Windows Server release information page diverges in two labelings for
+    this release; its table calls the servicing option "Long-Term Servicing Branch
+    (LTSB)" and lists an "Availability date" of "2016-08-02", while the page's channel
+    statement and the lifecycle product page remain the recorded bases for the channel
+    and the start boundary. Both divergent statements are preserved and not reconciled.
+  - This record's edition scope is the exact Datacenter edition. Essentials and
+    MultiPoint Premium editions listed on the product page are outside this record's
+    edition scope.
+  - The published extended end date is about two months after the 2026-11-07 review
+    date; the record does not predict what support Microsoft will publish after that
+    boundary.
+  - End of support is a vendor maintenance fact, not evidence of vulnerability,
+    exposure, exploitation, or failed security controls.
+  - Architecture, package set, OEM qualification, installed-host identity, and this
+    repository's tested platform support are not established by these lifecycle
+    sources.

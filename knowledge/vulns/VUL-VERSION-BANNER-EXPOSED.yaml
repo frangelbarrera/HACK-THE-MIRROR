@@ -1,0 +1,23 @@
+id: VUL-VERSION-BANNER-EXPOSED
+name: Product and version disclosed by a banner or response header
+severity: low
+kind: configuration
+applicability: []
+summary: >-
+  A web, API, database, or identity product discloses its product name and/or
+  exact version through a service banner, HTTP response header, or similar
+  self-identification. Per the repository identity policy this is an exposure
+  and hygiene condition only (CWE-200 documents the information-exposure
+  weakness class): a banner, port, or product name is never a confirmed
+  vulnerability and must not be used to infer CVE applicability. The record is
+  documentation-only at runtime: the closed twin risk-attribute vocabulary has
+  no banner-disclosure attribute, so applicability stays empty instead of
+  overloading an unrelated flag, and the finding does not fire on modeled
+  assets until a dedicated attribute is reviewed. Version applicability of any
+  vendor advisory remains UNKNOWN without the exact software version.
+techniques: []
+mitigations:
+  - "Suppress or genericize version-revealing banners and response headers where the product supports it."
+  - "Treat banner hardening as inventory hygiene only; do not rely on banner removal as a security control."
+references:
+  - "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor: https://cwe.mitre.org/data/definitions/200.html"

@@ -1,0 +1,46 @@
+schema_version: htm.os-lifecycle-coverage/1
+reviewed_at: '2026-11-29'
+exhaustive_claim: false
+record_file: ios.v1.yaml
+coverage_statement: >-
+  Seventh bounded lifecycle batch: only the three iOS generations listed
+  below have product-specific lifecycle records in this repository, scoped to
+  the iPhone edition. Apple publishes security-release advisories per release
+  but does not announce a fixed end-of-support date for any iOS generation;
+  the standard-support end boundary is UNKNOWN for every record by design,
+  and lifecycle_status_at_review is needs_review for all three because no
+  announced end date exists. The observed newest-release dates are recorded
+  in each record's conditions as supplementary context, not as boundary
+  fields. This is not universal iOS coverage. Missing generations, point
+  releases, and per-device model support windows must not be inferred from
+  the "iOS" family name or a device label.
+covered_records:
+- record_id: APPLE-IOS-27
+  product: iOS 27
+  status: documented_with_date_review
+- record_id: APPLE-IOS-26
+  product: iOS 26
+  status: documented_with_date_review
+- record_id: APPLE-IOS-18
+  product: iOS 18
+  status: documented_with_date_review
+not_yet_represented:
+- iOS generations older than iOS 18, including iOS 17 (whose original 17.0
+  release date is not on the current Apple security releases page and was not
+  verified from the archive documents in this pass), iOS 16, and earlier
+  releases.
+- iOS point-release and security-update advisory histories beyond the newest
+  visible entry per generation; the Apple security-releases page lists
+  advisories chronologically but does not summarize a per-generation end
+  date.
+- iPadOS as a separate product family (the Apple page combines iOS and
+  iPadOS entries; the CPE identifier cpe:2.3:o:apple:ipad_os is verified in
+  the mobile-os research catalogue, but no iPadOS lifecycle record exists).
+- visionOS, tvOS, watchOS, and Safari, which appear on the Apple
+  security-releases page but have no lifecycle records here.
+- Per-device-model support eligibility; Apple's security updates may not
+  apply to every iPhone model that can run a given iOS generation.
+- Android and other non-Apple mobile platforms, which are covered by their
+  own batches or remain unrepresented.
+- Enterprise mobility management (MDM/UEM) posture and per-deployment update
+  policies.

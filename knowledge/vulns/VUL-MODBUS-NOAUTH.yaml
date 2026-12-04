@@ -1,0 +1,21 @@
+id: VUL-MODBUS-NOAUTH
+name: Modbus/TCP has no native authentication
+severity: high
+kind: protocol
+applicability:
+  - any_asset:
+      service_protocol: [modbus-tcp]
+merge_with: P-CONF-001
+summary: >
+  Modbus/TCP provides no origin authentication, integrity or encryption:
+  any host that can reach port 502 can read and write registers/coils.
+  Treat every reachable unauthenticated write channel as attacker-writable.
+  Where the configuration probe (P-CONF-001) already flags the same assets,
+  this entry is merged into that finding instead of duplicating it.
+techniques: [T0835, T1692, T0816]
+mitigations:
+  - "IEC 62443-3-3 SR 5.1: keep 502 unreachable from IT/DMZ; broker via gateway."
+  - "Per-command master allowlisting at the controller/network level."
+references:
+  - "Modbus Organization, 'MODBUS Application Protocol Specification V1.1b3'"
+  - "CISA, 'Improving Industrial Control System Cybersecurity with Defense-in-Depth Strategies'"

@@ -1,0 +1,38 @@
+id: T1692
+name: Unauthorized Message
+tactic: Evasion, Impair Process Control
+description: >-
+  Adversary sends protocol messages outside the legitimate master/station
+      flow to probe device behavior or to carry impairment commands. Modeled
+      as unauthenticated command-channel reachability (probing/impairment
+      posture), not as specific packet content.
+preconditions:
+- all_asset:
+  - type:
+    - PLC
+    - RTU
+    - GATEWAY
+    service_auth:
+    - none
+    service_direction:
+    - listens
+    reachable_from_zone_kind:
+    - IT
+    - DMZ
+state_effects:
+- op: collect_data
+  params:
+    data: device_response
+detection_sensors: ['protocol_logging']
+simulated_effects:
+- Device responses to unauthorized probes recorded in the model.
+impact_categories: []
+chain_role: movement
+detection:
+- Alert on any command from a non-allowlisted source identity.
+- Log full protocol metadata at OT boundaries for triage.
+mitigations:
+- 'IEC 62443-3-3 SR 1.1: authenticate command origins.'
+- 'IEC 62443-3-3 SR 5.1: field protocols reachable from OT zones only.'
+references:
+- https://attack.mitre.org/techniques/T1692/

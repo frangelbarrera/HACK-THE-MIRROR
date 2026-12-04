@@ -1,0 +1,172 @@
+# Example digital twin: wind farm SCADA (SIMULATION ONLY)
+#
+# Fictional onshore wind-farm digital twin for testing HACK-THE-MIRROR.
+# Models an operations center speaking IEC 61400-25 (IEC 61850-8-1 MMS mapping)
+# to turbine controllers via a farm SCADA gateway, with OPC UA aggregation and
+# a turbine safety chain (pitch/brake). IEC 61400-25 defines five mapping
+# profiles; this twin models the MMS profile (TCP/102) most commonly exposed by
+# turbine controllers. None of these assets exist on any real network.
+meta:
+  id: wind-farm-twin
+  name: Wind Farm SCADA Digital Twin (Example Lab)
+  industry: renewables
+  version: 0.1.0
+  simulation: true
+  description: >
+    Simulated onshore wind farm: operations center speaks IEC 61400-25 (MMS
+    profile) to turbine controllers through a farm SCADA gateway, with OPC UA
+    aggregation upstream. Intentionally insecure postures (MMS without IEC
+    62351, web server on turbine controller) for demonstration purposes only.
+
+zones:
+  - id: Z-ENT
+    name: Operations Center IT
+    kind: IT
+    trust: 1
+    monitoring:
+      network_ids: true
+      protocol_logging: false
+    description: Operations center / corporate IT.
+  - id: Z-DMZ
+    name: OT DMZ
+    kind: DMZ
+    trust: 3
+    monitoring:
+      network_ids: false
+      protocol_logging: true
+    description: Broker zone (condition-monitoring historian replica).
+  - id: Z-OT
+    name: Wind Farm Network
+    kind: OT
+    trust: 4
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Farm SCADA gateway, OPC UA aggregator and turbine controllers.
+  - id: Z-SAFETY
+    name: Turbine Safety Chain
+    kind: SAFETY
+    trust: 5
+    monitoring:
+      network_ids: false
+      protocol_logging: false
+    description: Simulated turbine safety chain (pitch/brake), logically separate.
+
+assets:
+  - id: OPS-SCADA
+    name: Operations Center SCADA
+    type: SERVER
+    zone: Z-OT
+    vendor: SimVendor
+    model: WindOps
+    firmware: "5.3"
+    ip: 10.30.10.10
+    protocols: [iec-61400-25, opc-ua]
+    services:
+      - { protocol: iec-61400-25, port: 102, auth: none, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+    attributes: {}
+    description: Simulated wind-farm SCADA; polls turbine controllers over IEC 61400-25 (MMS).
+
+  - id: FARM-GW
+    name: Farm SCADA Gateway
+    type: GATEWAY
+    zone: Z-OT
+    vendor: SimVendor
+    model: FarmGate 25
+    firmware: "2.4"
+    ip: 10.30.20.20
+    protocols: [iec-61400-25, opc-ua]
+    services:
+      - { protocol: iec-61400-25, port: 102, auth: none, direction: listens }
+      - { protocol: iec-61400-25, port: 102, auth: none, direction: connects }
+      - { protocol: opc-ua, port: 4840, auth: none, direction: connects }
+    attributes:
+      preauth_session: true
+    description: Terminates IEC 61400-25 MMS from operations, aggregates OPC UA upstream.
+
+  - id: TURBINE-01
+    name: Wind Turbine Controller 1
+    type: RTU
+    zone: Z-OT
+    vendor: SimVendor
+    model: TurbCtrl T1
+    firmware: "4.0"
+    ip: 10.30.20.31
+    protocols: [iec-61400-25, http]
+    services:
+      - { protocol: iec-61400-25, port: 102, auth: none, direction: listens }
+      - { protocol: http, port: 80, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: >
+      Simulated turbine controller exposing the IEC 61400-25 MMS profile
+      without IEC 62351-4/-3 and a local web server (port 80) - mirrors the
+      class of turbine web-server weaknesses in public advisories (e.g.
+      CVE-2018-25333, CVE-2015-3950 - simulated, not real).
+
+  - id: TURBINE-02
+    name: Wind Turbine Controller 2
+    type: RTU
+    zone: Z-OT
+    vendor: SimVendor
+    model: TurbCtrl T1
+    firmware: "4.0"
+    ip: 10.30.20.32
+    protocols: [iec-61400-25]
+    services:
+      - { protocol: iec-61400-25, port: 102, auth: none, direction: listens }
+    attributes:
+      unauthenticated_write: true
+    description: Second simulated turbine controller (MMS profile, no IEC 62351).
+
+  - id: CM-HIST
+    name: Condition Monitoring Historian
+    type: SERVER
+    zone: Z-DMZ
+    vendor: SimVendor
+    model: VibStore
+    firmware: "3.1"
+    ip: 10.30.30.10
+    protocols: [opc-ua]
+    services:
+      - { protocol: opc-ua, port: 4840, auth: none, direction: listens }
+    description: DMZ condition-monitoring historian (OPC UA, security policy None).
+
+  - id: SAFETY-PITCH
+    name: Turbine Pitch/Brake Safety Controller
+    type: SIS
+    zone: Z-SAFETY
+    vendor: SimVendor
+    model: SafePitch S1
+    firmware: "1.8"
+    ip: 10.30.40.10
+    protocols: [modbus-tcp]
+    services:
+      - { protocol: modbus-tcp, port: 502, auth: none, direction: listens }
+    attributes:
+      safety_instrumented: true
+      unauthenticated_write: true
+    description: Simulated turbine safety chain (pitch/brake, SIL 3 target), logically separate from control.
+
+connections:
+  - src: OPS-SCADA
+    dst: FARM-GW
+    protocol: iec-61400-25
+    port: 102
+    allowed: true
+  - src: FARM-GW
+    dst: TURBINE-01
+    protocol: iec-61400-25
+    port: 102
+    allowed: true
+  - src: FARM-GW
+    dst: TURBINE-02
+    protocol: iec-61400-25
+    port: 102
+    allowed: true
+  - src: FARM-GW
+    dst: CM-HIST
+    protocol: opc-ua
+    port: 4840
+    allowed: true
