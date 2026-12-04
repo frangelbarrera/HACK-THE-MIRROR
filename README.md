@@ -4,6 +4,45 @@
 
 > **Technical summary:** HACK THE MIRROR is a defensive, operator-controlled assessment platform for declarative digital-twin analysis and operator-supplied offline evidence. It provides bounded, read-only assessment workflows and explicitly authorized live reads; it does not exploit, write to, install on, or autonomously act on systems, and the LLM/MCP never grants authorization. Current implementation limits and supported platform scope are documented in [SECURITY.md](SECURITY.md), with measured coverage in [docs/coverage-matrix.md](docs/coverage-matrix.md).
 
+## Installation
+
+HACK THE MIRROR is available through two package registries: PyPI (Python) and npm (Node.js). Choose the installation method that matches your environment.
+
+### Python — PyPI
+
+Requires Python 3.10 or newer.
+
+Install HACK THE MIRROR:
+
+```bash
+python -m pip install hack-the-mirror
+```
+
+To install the optional MCP server integration:
+
+```bash
+python -m pip install "hack-the-mirror[mcp]"
+```
+
+Start the MCP server:
+
+```bash
+hack-the-mirror-mcp --workspace .
+```
+
+### Node.js — npm
+
+Install the HACK THE MIRROR server package:
+
+```bash
+npm install @the-mirror/server
+```
+
+### Package registries
+
+- **PyPI:** https://pypi.org/project/hack-the-mirror/
+- **npm:** https://www.npmjs.com/package/@the-mirror/server
+
 ## Product vision and target capabilities
 
 **HACK THE MIRROR is intended to become a technology-agnostic, defensive cyber-security assessment platform.** Its central objective is to build and continuously enrich a broad understanding of technologies, identify vulnerabilities, weaknesses, exposure and anomalous conditions, and help operators assess their environments without exploiting systems or intentionally changing their state. The project is blue-team oriented: it is not an autonomous penetration-testing or exploitation framework.
