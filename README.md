@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="assets/images/logo.webp" alt="Logo" width="600" />
-</p>
 
 > **Technical summary:** HACK THE MIRROR is a defensive, operator-controlled assessment platform for declarative digital-twin analysis and operator-supplied offline evidence. It provides bounded, read-only assessment workflows and explicitly authorized live reads; it does not exploit, write to, install on, or autonomously act on systems, and the LLM/MCP never grants authorization. Current implementation limits and supported platform scope are documented in [SECURITY.md](SECURITY.md), with measured coverage in [docs/coverage-matrix.md](docs/coverage-matrix.md).
 
