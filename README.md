@@ -198,7 +198,7 @@ python -m pip install -e ".[mcp]"
 hack-the-mirror-ot-mcp --workspace .
 ```
 
-Both `hack-the-mirror-ot-mcp` and `hack-the-mirror-mcp` start the full read-only workspace server, which registers the simulation-twin, knowledge, offline-evidence and scope-declared operator tools together with the CVE metadata tools. The CVE-metadata-only server remains separately available as `python -m intel.nvd_index.mcp`. Use this local configuration (no hosted MCP URL is provided):
+Both `hack-the-mirror-ot-mcp` and `hack-the-mirror-mcp` start the full workspace server, which registers the simulation-twin, knowledge, offline-evidence, scope-declared operator, CVE metadata, and local MCP inventory/snapshot/diff tools. Inventory analysis is offline: it does not connect to declared MCP endpoints or invoke discovered tools. The CVE-metadata-only server remains separately available as `python -m intel.nvd_index.mcp`. Use this local configuration (no hosted MCP URL is provided):
 
 ```json
 {
@@ -218,6 +218,7 @@ CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS withou
 - [Offline PCAP analysis schema](schemas/htm.pcap-analysis-1.schema.json)
 - [Evidence ingestion and capability registry](docs/evidence-ingestion.md)
 - [Getting started and MCP capability discovery](docs/getting-started.md)
+- [Offline MCP inventory, snapshots and drift comparison](docs/mcp-inventory.md)
 - [Product scope and evidence semantics](docs/product-charter.md)
 - [Threat model](docs/threat-model.md)
 - [CVE metadata index and source handling](docs/intel/NVD_INDEX.md)

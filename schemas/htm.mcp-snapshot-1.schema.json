@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hack-the-mirror:schema:htm.mcp-snapshot:1",
+  "title": "HACK-THE-MIRROR MCP Snapshot v1",
+  "description": "Canonical offline MCP metadata snapshot. The digest is not source authentication.",
+  "type": "object",
+  "required": ["schema", "snapshot_id", "inventory_ref", "canonicalization_version", "source_label", "generated_at", "servers", "tools", "prompts", "resources", "dependencies", "permissions", "limitations", "integrity_statement", "fingerprint"],
+  "properties": {
+    "schema": {"const": "htm.mcp-snapshot/1"},
+    "snapshot_id": {"type": "string", "pattern": "^mcp-snapshot:[0-9a-f]{24}$"},
+    "inventory_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "canonicalization_version": {"const": "json-utf8-sorted-keys-compact-v1"},
+    "source_label": {"type": "string", "minLength": 1, "maxLength": 256},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "servers": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"type": "object"}},
+    "tools": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "prompts": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "resources": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "dependencies": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "permissions": {"type": "array", "maxItems": 10000, "items": {"type": "object"}},
+    "limitations": {"type": "array", "maxItems": 128, "items": {"type": "string", "minLength": 1, "maxLength": 512}},
+    "integrity_statement": {"const": "SHA-256 supports comparison integrity; it does not authenticate the source."},
+    "fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}
