@@ -3583,6 +3583,10 @@ def create_server(workspace: Workspace):
 
     register_cve_tools(server)
 
+    from integrations.mcp_inventory import register_mcp_inventory_tools
+
+    register_mcp_inventory_tools(server, workspace)
+
     @server.tool()
     def list_simulation_twins() -> dict[str, Any]:
         """List valid simulation-twin manifests under workspace/twin/labs."""

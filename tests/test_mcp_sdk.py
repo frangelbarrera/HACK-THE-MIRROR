@@ -78,6 +78,10 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "intel_sync_status",
         "set_cve_source",
         "cve_source_status",
+        "list_mcp_inventory",
+        "create_mcp_snapshot",
+        "get_mcp_snapshot",
+        "diff_mcp_snapshots",
     }
 
 

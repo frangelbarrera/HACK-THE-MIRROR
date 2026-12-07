@@ -31,6 +31,9 @@
 # pip install ".[dev,mcp]"` resolution on 3.10.22, 3.11.18 and 3.12.16:
 # mypy, mypy_extensions, pytest-cov and types-PyYAML resolve identically;
 # coverage differs (7.16.2 on 3.10 vs 7.17.3 on 3.11/3.12, see marker below).
+# 2026-12-06: update filelock on Python >=3.11 to 4.3.0 after OSV reported
+# advisories against 4.2.9. Python 3.10 remains pinned to 4.1.0 as documented
+# in .github/workflows/dependency-audit.yml.
 annotated-types==0.8.0
 anyio==4.16.0
 attrs==26.1.0
@@ -46,7 +49,7 @@ cryptography==50.0.2
 cyclonedx-python-lib==11.14.0
 defusedxml==0.7.1
 exceptiongroup==1.3.2; python_version < "3.11"
-filelock==4.2.9; python_version >= "3.11"
+filelock==4.3.0; python_version >= "3.11"
 filelock==4.1.0; python_version < "3.11"
 h11==0.16.0
 httpcore==1.0.9

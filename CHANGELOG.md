@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added offline MCP inventory listing, canonical snapshot validation, and conservative metadata-drift comparison with versioned JSON Schemas.
+- Added workspace-confined read-only MCP tools for inventory, snapshot, and diff artifacts; declared endpoints are never contacted and discovered tools are never invoked.
+- Documented the MCP inventory contracts, evidence semantics, and limitations.
+- Updated the pinned CI filelock dependency to address OSV advisories.
 - Clarified that bounded active discovery is supported only after explicit operator approval through the local policy and per-call structured scope.
 - Separated non-destructive TCP discovery from prohibited exploitation, payload injection, credential guessing, fuzzing and target writes.
 - Removed internal audit reports, agent/process traces, research snapshots and historical development material from the public tree.
