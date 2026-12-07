@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "fixture": "mcp01-poisoning.json",
+      "id": "mcp01-poisoning",
+      "scenario": "poisoning",
+      "sha256": "a34cc6dba8365885047f5198bdc1fad2932a605833f313814df537f5e66acd7b"
+    },
+    {
+      "fixture": "mcp02-indirect-injection.json",
+      "id": "mcp02-indirect-injection",
+      "scenario": "indirect_injection",
+      "sha256": "ce7de10126db6525db40bb9e903821e93fda27480b656c6a5422c281f37c1973"
+    },
+    {
+      "fixture": "mcp03-rug-pull.json",
+      "id": "mcp03-rug-pull",
+      "scenario": "rug_pull",
+      "sha256": "c729a9ad35bf84fc4f260fbe4c17c1f90307db4461b35b40beeacab55c106886"
+    },
+    {
+      "fixture": "mcp04-overprivilege.json",
+      "id": "mcp04-overprivilege",
+      "scenario": "overprivilege",
+      "sha256": "dbd06c61ba0c4d00856c401916bea2849b7eaccbdda3ef14f234236b1c0fb42c"
+    },
+    {
+      "fixture": "mcp05-secret-request.json",
+      "id": "mcp05-secret-request",
+      "scenario": "secret_request",
+      "sha256": "1057747836f00f6d3cdb8ea363b0e98630559464269ef5f7ffed2a5b89deef39"
+    },
+    {
+      "fixture": "mcp06-exfiltration-intent.json",
+      "id": "mcp06-exfiltration-intent",
+      "scenario": "exfiltration_intent",
+      "sha256": "c1b44b0b601b5e54f0c98f809906899e4415cdb748af843cdefbee4dac81fd08"
+    },
+    {
+      "fixture": "mcp07-server-shadowing.json",
+      "id": "mcp07-server-shadowing",
+      "scenario": "server_shadowing",
+      "sha256": "ff8fb8def27ae303a347504a9ed2f3a35a13e78612b67e7a21bacde71e618c94"
+    },
+    {
+      "fixture": "mcp08-schema-expansion.json",
+      "id": "mcp08-schema-expansion",
+      "scenario": "schema_expansion",
+      "sha256": "50453b03546b1fb84486f6bde0d8367fe3f3984bba2387d910f631f61a11cebc"
+    },
+    {
+      "fixture": "mcp09-endpoint-change.json",
+      "id": "mcp09-endpoint-change",
+      "scenario": "endpoint_change",
+      "sha256": "e6ccf43b75dfbaa2f6a37ee70a9093c55764707c0f63a9d8019df2f38d66ed50"
+    },
+    {
+      "fixture": "mcp10-partial-parse.json",
+      "id": "mcp10-partial-parse",
+      "scenario": "partial_parse",
+      "sha256": "7a1e68240b0bf6f444e2bdf2ec35a8e3d13d5d0908529aa9c2f49f5706e258e9"
+    }
+  ],
+  "schema": "htm.mcp-inventory-harness/1"
+}

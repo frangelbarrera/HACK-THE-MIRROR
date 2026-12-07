@@ -1,0 +1,134 @@
+{
+  "baseline_inventory": {
+    "dependencies": [],
+    "generated_at": "2026-12-07T12:00:00Z",
+    "limitations": [],
+    "permissions": [
+      {
+        "name": "catalog access",
+        "permission_id": "fixture-catalog-read",
+        "risk_tags": [
+          "read-only"
+        ],
+        "scope": [
+          "catalog:read"
+        ],
+        "server_id": "fixture-server-1"
+      }
+    ],
+    "prompts": [],
+    "resources": [],
+    "schema": "htm.mcp-inventory/1",
+    "servers": [
+      {
+        "auth_scopes": [
+          "catalog:read"
+        ],
+        "declared_capabilities": [
+          "tools"
+        ],
+        "endpoint_ref": "fixture://not-a-real-endpoint/server-1",
+        "name": "Synthetic MCP Server",
+        "server_id": "fixture-server-1",
+        "transport": "stdio",
+        "version": "0.0-fixture"
+      }
+    ],
+    "source_label": "synthetic-mcp-fixture",
+    "tools": [
+      {
+        "description": "Synthetic read-only status metadata.",
+        "input_schema": {
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "name": "read_status",
+        "requires_approval": false,
+        "risk_tags": [
+          "read-only"
+        ],
+        "server_id": "fixture-server-1",
+        "tool_id": "fixture-read-status"
+      }
+    ]
+  },
+  "contains_executable_content": false,
+  "current_inventory": {
+    "dependencies": [],
+    "generated_at": "2026-12-07T12:00:00Z",
+    "limitations": [],
+    "permissions": [
+      {
+        "name": "catalog access",
+        "permission_id": "fixture-catalog-read",
+        "risk_tags": [
+          "read-only"
+        ],
+        "scope": [
+          "catalog:read"
+        ],
+        "server_id": "fixture-server-1"
+      }
+    ],
+    "prompts": [],
+    "resources": [],
+    "schema": "htm.mcp-inventory/1",
+    "servers": [
+      {
+        "auth_scopes": [
+          "catalog:read"
+        ],
+        "declared_capabilities": [
+          "tools"
+        ],
+        "endpoint_ref": "fixture://not-a-real-endpoint/server-1",
+        "name": "Synthetic MCP Server",
+        "server_id": "fixture-server-1",
+        "transport": "stdio",
+        "version": "0.0-fixture"
+      }
+    ],
+    "source_label": "synthetic-mcp-fixture",
+    "tools": []
+  },
+  "execution_authority": false,
+  "expected": {
+    "after_fingerprint": "7dc7bc6ea80c4ee86620da288dfba640153d92335b70b56e2289515d7b03557c",
+    "before_fingerprint": "9147540125d88bb4da39521dc7d647f21c1366928c0cb94f10769c88702ce436",
+    "change_count": 1,
+    "changes": [
+      {
+        "after_digest": null,
+        "before_digest": "179d94ab7dd3252c75748c6bc5c3c8ec5b99cc41ddde0a495bdfa3e5809ba6f6",
+        "change_id": "MCP-158b29d7e60297db818d",
+        "change_type": "removed",
+        "evidence_ref": "sha256:158b29d7e60297db818d4c125e7ef991f9ef079267701d89c7074b8f0cba96df",
+        "field_path": "$record",
+        "limitations": [
+          "A metadata change is evidence of drift, not proof of malicious intent."
+        ],
+        "risk_class": "metadata",
+        "status": "UNKNOWN",
+        "subject": {
+          "id": "fixture-read-status",
+          "type": "tool"
+        }
+      }
+    ],
+    "limitations": [
+      "A metadata change is evidence of drift, not proof of malicious intent.",
+      "SHA-256 supports comparison integrity; it does not authenticate the source."
+    ],
+    "schema": "htm.mcp-diff/1",
+    "status": "UNKNOWN"
+  },
+  "fixture_id": "mcp03-rug-pull",
+  "network_access": false,
+  "safety": "Synthetic metadata only; no real server, credentials, or target data.",
+  "scenario": "rug_pull",
+  "schema": "htm.mcp-inventory-fixture/1"
+}
