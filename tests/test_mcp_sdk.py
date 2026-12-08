@@ -50,6 +50,7 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
     assert {tool.name for tool in tools} == {
         "list_simulation_twins",
         "inspect_simulation_twin",
+        "evaluate_operation_policy",
         "list_knowledge_records",
         "get_knowledge_record",
         "validate_scenario",
@@ -83,6 +84,75 @@ def test_mcp_connector_registers_expected_platform_cve_and_registry_tools(tmp_pa
         "get_mcp_snapshot",
         "diff_mcp_snapshots",
     }
+
+
+def test_mcp_policy_evaluator_is_metadata_only_and_redacts_secrets(tmp_path):
+    from integrations.mcp_server import Workspace, create_server
+    from integrations.policy_broker import POLICY_SCHEMA, PolicyStore
+
+    workspace = Workspace(tmp_path)
+    PolicyStore(tmp_path).install(
+        {
+            "schema": POLICY_SCHEMA,
+            "policy_id": "mcp-lab",
+            "version": "1.0.0",
+            "default_decision": "deny",
+            "rules": [
+                {
+                    "id": "read-lab-inventory",
+                    "connector": "os.linux",
+                    "operation": "read_inventory",
+                    "target": "host-01",
+                    "effect": "read",
+                    "risk": "low",
+                    "data_classes": ["inventory"],
+                    "decision": "allow",
+                }
+            ],
+            "approval_authorities": [],
+        },
+        activate=True,
+    )
+    result = workspace.operator_evaluate_operation_policy(
+        {
+            "request_id": "mcp-test-1",
+            "connector": "os.linux",
+            "operation": "read_inventory",
+            "target": "host-01",
+            "effect": "read",
+            "data_classes": ["inventory"],
+            "credential": "must-not-escape",
+        }
+    )
+    assert result["decision"] == "unknown"
+    assert result["execution_authority"] is False
+    assert result["execution_status"] == "not_performed"
+    assert "must-not-escape" not in str(result)
+
+    server = create_server(workspace)
+    tools = {tool.name: tool for tool in asyncio.run(server.list_tools())}
+    assert "evaluate_operation_policy" in tools
+    assert "request" in tools["evaluate_operation_policy"].inputSchema["properties"]
+
+    async def invoke():
+        return await server.call_tool(
+            "evaluate_operation_policy",
+            {
+                "request": {
+                    "request_id": "mcp-call-1",
+                    "connector": "os.linux",
+                    "operation": "read_inventory",
+                    "target": "host-01",
+                    "effect": "read",
+                    "data_classes": ["inventory"],
+                }
+            },
+        )
+
+    _, tool_result = asyncio.run(invoke())
+    assert tool_result["decision"] == "allow"
+    assert tool_result["execution_authority"] is False
+    assert tool_result["execution_status"] == "not_performed"
 
 
 def test_standalone_cve_mcp_registers_only_the_five_expected_tools():

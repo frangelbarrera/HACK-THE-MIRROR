@@ -2726,6 +2726,15 @@ class Workspace:
 
         return resolve
 
+    def operator_evaluate_operation_policy(
+        self, request: Any, approval_attestation: Any = None
+    ) -> dict[str, Any]:
+        """Evaluate operation metadata only; never connect, forward or execute."""
+        from integrations.logical_gateway import LogicalGateway
+
+        gateway = LogicalGateway(self.root, audit=OperatorAuditLog(self.root))
+        return self._bounded(gateway.evaluate(request, approval_attestation=approval_attestation))
+
     def operator_audit_tail(self, scope_payload: Any, n: int = 20) -> dict[str, Any]:
         tool = "audit_tail"
         try:
@@ -3586,6 +3595,14 @@ def create_server(workspace: Workspace):
     from integrations.mcp_inventory import register_mcp_inventory_tools
 
     register_mcp_inventory_tools(server, workspace)
+
+    @server.tool()
+    def evaluate_operation_policy(
+        request: dict[str, Any],
+        approval_attestation: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Evaluate bounded operation metadata offline; never execute or forward it."""
+        return workspace.operator_evaluate_operation_policy(request, approval_attestation)
 
     @server.tool()
     def list_simulation_twins() -> dict[str, Any]:
