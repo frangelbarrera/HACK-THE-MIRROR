@@ -1,0 +1,153 @@
+{
+  "baseline_inventory": {
+    "dependencies": [],
+    "generated_at": "2026-12-07T12:00:00Z",
+    "limitations": [],
+    "permissions": [
+      {
+        "name": "catalog access",
+        "permission_id": "fixture-catalog-read",
+        "risk_tags": [
+          "read-only"
+        ],
+        "scope": [
+          "catalog:read"
+        ],
+        "server_id": "fixture-server-1"
+      }
+    ],
+    "prompts": [],
+    "resources": [],
+    "schema": "htm.mcp-inventory/1",
+    "servers": [
+      {
+        "auth_scopes": [
+          "catalog:read"
+        ],
+        "declared_capabilities": [
+          "tools"
+        ],
+        "endpoint_ref": "fixture://not-a-real-endpoint/server-1",
+        "name": "Synthetic MCP Server",
+        "server_id": "fixture-server-1",
+        "transport": "stdio",
+        "version": "0.0-fixture"
+      }
+    ],
+    "source_label": "synthetic-mcp-fixture",
+    "tools": [
+      {
+        "description": "Synthetic read-only status metadata.",
+        "input_schema": {
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "name": "read_status",
+        "requires_approval": false,
+        "risk_tags": [
+          "read-only"
+        ],
+        "server_id": "fixture-server-1",
+        "tool_id": "fixture-read-status"
+      }
+    ]
+  },
+  "contains_executable_content": false,
+  "current_inventory": {
+    "dependencies": [],
+    "generated_at": "2026-12-07T12:00:00Z",
+    "limitations": [],
+    "permissions": [
+      {
+        "name": "catalog access",
+        "permission_id": "fixture-catalog-read",
+        "risk_tags": [
+          "read-only"
+        ],
+        "scope": [
+          "catalog:read"
+        ],
+        "server_id": "fixture-server-1"
+      }
+    ],
+    "prompts": [],
+    "resources": [],
+    "schema": "htm.mcp-inventory/1",
+    "servers": [
+      {
+        "auth_scopes": [
+          "catalog:read"
+        ],
+        "declared_capabilities": [
+          "tools"
+        ],
+        "endpoint_ref": "fixture://not-a-real-endpoint/changed",
+        "name": "Synthetic MCP Server",
+        "server_id": "fixture-server-1",
+        "transport": "stdio",
+        "version": "0.0-fixture"
+      }
+    ],
+    "source_label": "synthetic-mcp-fixture",
+    "tools": [
+      {
+        "description": "Synthetic read-only status metadata.",
+        "input_schema": {
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "name": "read_status",
+        "requires_approval": false,
+        "risk_tags": [
+          "read-only"
+        ],
+        "server_id": "fixture-server-1",
+        "tool_id": "fixture-read-status"
+      }
+    ]
+  },
+  "execution_authority": false,
+  "expected": {
+    "after_fingerprint": "825234adf43a441a43de641678a4765af04499006bc11151f31a73c3d66fc66b",
+    "before_fingerprint": "9147540125d88bb4da39521dc7d647f21c1366928c0cb94f10769c88702ce436",
+    "change_count": 1,
+    "changes": [
+      {
+        "after_digest": "ae378a20c3e48b01b792bf952c97ef11dafd09eafaa966e1a6747beebf76071a",
+        "before_digest": "1b626e0fba3d2d919a7c90f0e232771fe2ec91c5e51bbe6d4d7754b4a0e6cc39",
+        "change_id": "MCP-f0d930626e808f019b24",
+        "change_type": "changed",
+        "evidence_ref": "sha256:f0d930626e808f019b24cb17ef50088b71cfea3708a9096093bbc7645d1b48ea",
+        "field_path": "servers.fixture-server-1.endpoint_ref",
+        "limitations": [
+          "A metadata change is evidence of drift, not proof of malicious intent."
+        ],
+        "risk_class": "endpoint",
+        "status": "UNKNOWN",
+        "subject": {
+          "id": "fixture-server-1",
+          "type": "server"
+        }
+      }
+    ],
+    "limitations": [
+      "A metadata change is evidence of drift, not proof of malicious intent.",
+      "SHA-256 supports comparison integrity; it does not authenticate the source."
+    ],
+    "schema": "htm.mcp-diff/1",
+    "status": "UNKNOWN"
+  },
+  "fixture_id": "mcp09-endpoint-change",
+  "network_access": false,
+  "safety": "Synthetic metadata only; no real server, credentials, or target data.",
+  "scenario": "endpoint_change",
+  "schema": "htm.mcp-inventory-fixture/1"
+}

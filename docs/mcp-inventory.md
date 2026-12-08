@@ -49,6 +49,17 @@ The diff contract is [`htm.mcp-diff/1`](../schemas/htm.mcp-diff-1.schema.json). 
 
 A diff calls out changes to tool descriptions and schemas, declared permissions/scopes, endpoint references, transports, dependencies and other normalized metadata. Records are compared by stable IDs, and output order is deterministic.
 
+## Synthetic regression harness
+
+Run the deterministic, offline fixture harness from a checkout with the project test dependencies installed:
+
+```bash
+python -m scripts.mcp_inventory_harness
+pytest -q tests/test_mcp_inventory.py tests/test_mcp_inventory_harness.py
+```
+
+The versioned fixture catalog under `tests/fixtures/mcp_inventory/` includes exact golden diffs for poisoning, indirect injection, rug pull, privilege expansion, secret-request metadata, exfiltration intent, server shadowing, schema expansion, endpoint change, and a truncated partial-parse case. Each fixture declares that network access, execution authority, and executable content are absent; fixture file hashes are pinned in the catalog. The harness compares complete normalized diff documents and emits deterministic JSON. It does not resolve endpoint references, open a connection, invoke an MCP tool, or execute fixture data. These synthetic metadata cases exercise parser and comparison behavior only; they are not a live-server security assessment.
+
 ## Limitations
 
-The inventory is supplied by the operator and is not cryptographically authenticated. This first vertical does not discover a live server, verify an endpoint, evaluate an MCP policy, inspect runtime behavior, or execute a security fixture benchmark. An inventory may be incomplete or stale; declared metadata is not proof of effective runtime permissions or behavior. Retain provenance and review source integrity separately.
+The inventory is supplied by the operator and is not cryptographically authenticated. The inventory tools do not discover a live server, verify an endpoint, evaluate an MCP policy, or inspect runtime behavior. The regression harness uses synthetic fixtures and does not test live-server behavior. An inventory may be incomplete or stale; declared metadata is not proof of effective runtime permissions or behavior. Retain provenance and review source integrity separately.
