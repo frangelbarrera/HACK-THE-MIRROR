@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added an offline, versioned policy broker and metadata-only logical gateway with deny-by-default decisions, external approval verification, sensitive-data redaction, and a local kill switch; it does not execute or forward operations.
 - Added offline MCP inventory listing, canonical snapshot validation, and conservative metadata-drift comparison with versioned JSON Schemas.
 - Added workspace-confined read-only MCP tools for inventory, snapshot, and diff artifacts; declared endpoints are never contacted and discovered tools are never invoked.
 - Documented the MCP inventory contracts, evidence semantics, and limitations.

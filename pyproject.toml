@@ -42,6 +42,7 @@ mysql = ["mysql-connector-python==9.1.0"]
 hack-the-mirror = "ui.cli:main"
 htm = "ui.cli:main"
 hack-the-mirror-authorize = "integrations.operator_authorization:main"
+hack-the-mirror-policy = "integrations.policy_broker:main"
 hack-the-mirror-assess = "scripts.run_read_only_assessment:main"
 hack-the-mirror-import-csaf = "scripts.import_csaf:main"
 hack-the-mirror-inspect-csaf-store = "scripts.inspect_csaf_store:main"
