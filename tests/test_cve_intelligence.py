@@ -117,10 +117,8 @@ def test_knowledge_base_loads_cve_intelligence_separately(knowledge):
     assert knowledge.source_registry_sha256 == hashlib.sha256(
         registry_path.read_bytes()
     ).hexdigest()
-    # Registry re-reviewed 2026-11-24 together with the schema v2 source
-    # contract round; the pinned date guards the reviewed
-    # registry the tests actually exercise.
-    assert knowledge.source_registry_reviewed_at == "2026-11-24"
+    # The pinned date identifies the source registry version exercised by this test.
+    assert knowledge.source_registry_reviewed_at == "2026-12-09"
     source_path = (
         Path(__file__).resolve().parents[1]
         / "knowledge"
@@ -151,7 +149,7 @@ def test_wincc_matrix_creates_traceable_affected_candidate_but_not_finding(
     assert len(item.source_sha256) == 64
     assert item.source_registry_sha256 == knowledge.source_registry_sha256
     assert item.source_registry_path == "intelligence/sources.yaml"
-    assert item.source_registry_reviewed_at == "2026-11-24"
+    assert item.source_registry_reviewed_at == "2026-12-09"
     assert {
         (source["source_id"], source["scope"], source["product_row"])
         for source in item.source_evidence

@@ -1,5 +1,5 @@
 schema_version: 1
-reviewed_at: '2026-11-14'
+reviewed_at: '2026-12-09'
 identity_policy:
   required_for_vulnerability_match:
   - vendor
@@ -3124,3 +3124,187 @@ families:
     under knowledge/protocols/ is a separate protocol record, not robotics
     coverage. No lab testing is claimed; catalog identity only, not a
     runtime lookup table.
+
+- id: VMWARE-VSPHERE-ESXI
+  vendor: VMware by Broadcom
+  products:
+  - VMware ESX
+  - VMware ESXi
+  identity_fields:
+  - exact_product_name
+  - product_version
+  - build_number
+  - installed_components
+  advisories:
+  - CVE-2026-123910
+  - CVE-2026-123911
+  sources:
+  - https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0.html
+  - https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626
+  source_ids:
+  - BROADCOM-VSPHERE-8-DOCUMENTATION
+  - BROADCOM-VMSA-2026-0011
+  status: documented
+  automatic_testing: false
+  notes: >-
+    VMware ESX and ESXi hypervisor family. The Broadcom advisory references above
+    link only the two listed CVEs to ESX-specific components; applicability depends
+    on the exact product, build and component scope in VMSA-2026-0011. A vCenter
+    Server installation is not represented by this record.
+
+- id: CISCO-CATALYST-IOS-XE
+  vendor: Cisco Systems
+  products:
+  - Cisco Catalyst 9200 Series
+  - Cisco Catalyst 9300 Series
+  - Cisco Catalyst 9400 Series
+  - Cisco Catalyst 9500 Series
+  - Cisco Catalyst 9600 Series
+  identity_fields:
+  - exact_product_name
+  - hardware_model
+  - exact_software_version
+  - build_or_release
+  advisories:
+  - CVE-2025-20311
+  sources:
+  - https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html
+  - https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cat9k-PtmD7bgy
+  source_ids:
+  - CISCO-IOS-XE-PRODUCT-GUIDES
+  - CISCO-PSIRT-CVE-2025-20311
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Cisco Catalyst enterprise switching family running IOS XE. CVE-2025-20311
+    applies only to affected releases and the port configuration conditions stated
+    by Cisco; exact model, release and configuration are required for assessment.
+
+- id: OKTA-WORKFORCE-IDENTITY
+  vendor: Okta
+  products:
+  - Okta Workforce Identity Cloud
+  - Okta Identity Engine
+  identity_fields:
+  - product_name
+  - deployment_model
+  - tenant_region
+  - enabled_services
+  advisories: []
+  sources:
+  - https://www.okta.com/products/workforce-identity/
+  source_ids:
+  - OKTA-WORKFORCE-IDENTITY
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Workforce identity and access management service for employee, contractor and
+    partner identities. Service capabilities and release details are tenant-specific;
+    this record provides product identity only.
+
+- id: CROWDSTRIKE-FALCON-ENDPOINT
+  vendor: CrowdStrike
+  products:
+  - CrowdStrike Falcon Insight XDR
+  - CrowdStrike Falcon Sensor
+  identity_fields:
+  - product_name
+  - sensor_version
+  - operating_system
+  - cloud_region
+  advisories: []
+  sources:
+  - https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/
+  source_ids:
+  - CROWDSTRIKE-FALCON-INSIGHT-XDR
+  status: documented
+  automatic_testing: false
+  notes: >-
+    CrowdStrike Falcon endpoint security family. Identify the cloud service separately
+    from the installed Falcon Sensor and record its exact version and operating system.
+    This record provides product identity only.
+
+- id: GITLAB-SELF-MANAGED
+  vendor: GitLab Inc.
+  products:
+  - GitLab Self-Managed Community Edition
+  - GitLab Self-Managed Enterprise Edition
+  identity_fields:
+  - deployment_model
+  - edition
+  - exact_software_version
+  - patch_release
+  advisories:
+  - CVE-2026-109113
+  - CVE-2026-137111
+  - CVE-2026-137112
+  - CVE-2026-1006
+  - CVE-2026-13349
+  - CVE-2026-100167
+  - CVE-2026-144707
+  - CVE-2026-92884
+  - CVE-2026-137740
+  - CVE-2026-141365
+  sources:
+  - https://docs.gitlab.com/subscriptions/choosing_subscription/
+  - https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/
+  source_ids:
+  - GITLAB-SELF-MANAGED-DOCUMENTATION
+  - GITLAB-19-6-3-PATCH-RELEASE
+  status: documented
+  automatic_testing: false
+  notes: >-
+    Customer-managed GitLab CE/EE deployments. CVE references come from the cited
+    GitLab patch release; applicability requires the exact edition and the affected
+    version range in the linked GitLab security records. GitLab.com and GitLab
+    Dedicated are outside this family.
+
+- id: NETAPP-ONTAP
+  vendor: NetApp
+  products:
+  - NetApp ONTAP 9
+  identity_fields:
+  - product_name
+  - exact_software_version
+  - platform_model
+  - installed_components
+  advisories:
+  - CVE-2026-109618
+  sources:
+  - https://docs.netapp.com/us-en/ontap/
+  - https://security.netapp.com/advisory/ntap-20261021-0021
+  source_ids:
+  - NETAPP-ONTAP-9-DOCUMENTATION
+  - NETAPP-NTAP-20261021-0021
+  status: documented
+  automatic_testing: false
+  notes: >-
+    NetApp ONTAP 9 storage operating system family. NetApp attributes
+    CVE-2026-109618 to ONTAP 9 in the cited advisory; the separate
+    CVE-2026-109619 identifier is explicitly not included for ONTAP 9.
+
+- id: DJI-ENTERPRISE-UAS
+  vendor: DJI Enterprise
+  products:
+  - DJI Matrice 4T
+  - DJI Matrice 4E
+  - DJI Matrice 350 RTK
+  identity_fields:
+  - aircraft_model
+  - remote_controller_model
+  - firmware_version
+  - payload_model
+  advisories: []
+  sources:
+  - https://enterprise.dji.com/matrice-4-series
+  - https://enterprise.dji.com/matrice-350-rtk
+  source_ids:
+  - DJI-MATRICE-4-SERIES
+  - DJI-MATRICE-350-RTK
+  status: documented
+  automatic_testing: false
+  notes: >-
+    DJI enterprise unmanned aircraft family covering the Matrice 4T, Matrice 4E
+    and Matrice 350 RTK. Record aircraft, controller, payload and firmware identities
+    independently. This record provides product identity only; it does not model
+    flight operations or authorize interaction with aircraft.
