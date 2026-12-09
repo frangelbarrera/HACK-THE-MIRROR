@@ -149,6 +149,7 @@ Reports should list findings across severity levels and provide traceable eviden
 - Provides ``inspect_connector_export`` for bounded, operator-supplied JSON exports from Android, iOS, Wi-Fi/LAN, SCADA/ICS, drones and endpoints. Android additionally has one reviewed ADB read-only adapter with exactly ``device-identity``, ``app-manifest``, ``security-settings`` and ``diagnostic-logs``; it requires an already paired/authorized device, fixed bounded arguments, local policy/scope and an external signed approval. It never accepts shell, scripts or arbitrary commands and never writes, installs, unlocks or extracts backups.
 - Includes a local signed-authorization foundation for future high-risk adapters. ``hack-the-mirror-authorize`` creates short-lived, single-use approvals outside the MCP conversation; it proves integrity and possession of the local authorization key, not legal identity or ownership. No write-capable remediation operation is enabled by this feature.
 - Includes a versioned, deny-by-default Policy Broker and metadata-only Logical Gateway. ``hack-the-mirror-policy`` evaluates exact operation metadata, verifies configured external Ed25519 approval attestations and honors a local deny-all kill switch; it never invokes or forwards tools. See [Policy Broker and Logical Gateway](docs/policy-broker-gateway.md).
+- Includes a separate local enforcement simulation that atomically records verified approval use and rejects replay; it remains disconnected from MCP handlers and never executes operations. See [Replay-Resistant Enforcement Simulation](docs/replay-resistant-enforcement-simulation.md).
 
 ## Coverage snapshot
 
@@ -218,6 +219,7 @@ CVE lookups use **remote mode by default**: query NVD, CISA KEV, and EPSS withou
 - [Getting started and MCP capability discovery](docs/getting-started.md)
 - [Offline MCP inventory, snapshots and drift comparison](docs/mcp-inventory.md)
 - [Versioned policy evaluation and the metadata-only logical gateway](docs/policy-broker-gateway.md)
+- [Replay-resistant enforcement simulation](docs/replay-resistant-enforcement-simulation.md)
 - [Product scope and evidence semantics](docs/product-charter.md)
 - [Threat model](docs/threat-model.md)
 - [CVE metadata index and source handling](docs/intel/NVD_INDEX.md)
