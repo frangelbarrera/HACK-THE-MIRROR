@@ -560,7 +560,7 @@ def _lock_policy_state_descriptor(descriptor: int, size: int) -> None:
         if size == 0:
             os.write(descriptor, b"\0")
         os.lseek(descriptor, 0, os.SEEK_SET)
-        getattr(msvcrt, "locking")(descriptor, getattr(msvcrt, "LK_LOCK"), 1)
+        msvcrt.locking(descriptor, msvcrt.LK_LOCK, 1)
         return
     import fcntl
 
@@ -573,7 +573,7 @@ def _unlock_policy_state_descriptor(descriptor: int) -> None:
             import msvcrt
 
             os.lseek(descriptor, 0, os.SEEK_SET)
-            getattr(msvcrt, "locking")(descriptor, getattr(msvcrt, "LK_UNLCK"), 1)
+            msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
         else:
             import fcntl
 
