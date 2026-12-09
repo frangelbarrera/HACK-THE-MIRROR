@@ -17,8 +17,9 @@ import stat
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 POLICY_SCHEMA = "htm.policy-broker/1"
 ACTIVE_SCHEMA = "htm.policy-broker-active/1"
@@ -535,12 +536,85 @@ def evaluate_policy(
     return _decision("deny", "POLICY_DEFAULT_DENY", request_hash=req_digest, policy=policy, digest=digest, matched_rules=rule_ids)
 
 
+def _validate_policy_state_lock(path: Path, descriptor: int) -> int:
+    opened = os.fstat(descriptor)
+    current = path.lstat()
+    if (
+        not stat.S_ISREG(opened.st_mode)
+        or stat.S_ISLNK(current.st_mode)
+        or not stat.S_ISREG(current.st_mode)
+        or (opened.st_dev, opened.st_ino) != (current.st_dev, current.st_ino)
+        or opened.st_nlink != 1
+        or current.st_nlink != 1
+    ):
+        raise PolicyBrokerError("POLICY_STORAGE_UNAVAILABLE", "policy state lock is unsafe")
+    if os.name != "nt":
+        os.fchmod(descriptor, 0o600)
+    return opened.st_size
+
+
+def _lock_policy_state_descriptor(descriptor: int, size: int) -> None:
+    if os.name == "nt":
+        import msvcrt
+
+        if size == 0:
+            os.write(descriptor, b"\0")
+        os.lseek(descriptor, 0, os.SEEK_SET)
+        getattr(msvcrt, "locking")(descriptor, getattr(msvcrt, "LK_LOCK"), 1)
+        return
+    import fcntl
+
+    fcntl.flock(descriptor, fcntl.LOCK_EX)
+
+
+def _unlock_policy_state_descriptor(descriptor: int) -> None:
+    try:
+        if os.name == "nt":
+            import msvcrt
+
+            os.lseek(descriptor, 0, os.SEEK_SET)
+            getattr(msvcrt, "locking")(descriptor, getattr(msvcrt, "LK_UNLCK"), 1)
+        else:
+            import fcntl
+
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+    except OSError:
+        pass
+
+
 class PolicyStore:
     """Local immutable policy versions and an operator-controlled kill switch."""
 
     def __init__(self, workspace: str | Path) -> None:
         self.workspace = Path(workspace).resolve()
         self.root = self.workspace / POLICY_ROOT
+
+    @contextmanager
+    def enforcement_lock(self) -> Iterator[None]:
+        """Serialize final policy checks with activation and kill-switch changes."""
+        self._ensure_directory(self.root, create=True)
+        lock_path = self.root / "state.lock"
+        flags = os.O_RDWR | os.O_CREAT | getattr(os, "O_CLOEXEC", 0)
+        flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
+        descriptor: int | None = None
+        locked = False
+        try:
+            descriptor = os.open(lock_path, flags, 0o600)
+            size = _validate_policy_state_lock(lock_path, descriptor)
+            _lock_policy_state_descriptor(descriptor, size)
+            locked = True
+            yield
+        except PolicyBrokerError:
+            raise
+        except OSError as exc:
+            raise PolicyBrokerError(
+                "POLICY_STORAGE_UNAVAILABLE", "policy state lock is unavailable"
+            ) from exc
+        finally:
+            if descriptor is not None:
+                if locked:
+                    _unlock_policy_state_descriptor(descriptor)
+                os.close(descriptor)
 
     def _ensure_directory(self, path: Path, *, create: bool) -> None:
         relative = path.relative_to(self.workspace)
@@ -632,19 +706,19 @@ class PolicyStore:
         return {"policy_id": policy["policy_id"], "version": policy["version"], "digest": digest}
 
     def activate(self, policy_id: str, version: str) -> dict[str, str]:
-        self._ensure_directory(self.root, create=True)
-        path = self._version_path(policy_id, version)
-        self._ensure_directory(path.parent, create=False)
-        policy = validate_policy(_read_json(path, MAX_POLICY_BYTES))
-        digest = policy_digest(policy)
-        pointer = {
-            "schema": ACTIVE_SCHEMA,
-            "policy_id": policy["policy_id"],
-            "version": policy["version"],
-            "digest": digest,
-        }
-        self._atomic_write(self.root / "active.json", _canonical(pointer) + b"\n")
-        return {"policy_id": policy["policy_id"], "version": policy["version"], "digest": digest}
+        with self.enforcement_lock():
+            path = self._version_path(policy_id, version)
+            self._ensure_directory(path.parent, create=False)
+            policy = validate_policy(_read_json(path, MAX_POLICY_BYTES))
+            digest = policy_digest(policy)
+            pointer = {
+                "schema": ACTIVE_SCHEMA,
+                "policy_id": policy["policy_id"],
+                "version": policy["version"],
+                "digest": digest,
+            }
+            self._atomic_write(self.root / "active.json", _canonical(pointer) + b"\n")
+            return {"policy_id": policy["policy_id"], "version": policy["version"], "digest": digest}
 
     def load_active(self) -> tuple[dict[str, Any], str]:
         self._ensure_directory(self.root, create=False)
@@ -690,27 +764,27 @@ class PolicyStore:
     def set_kill_switch(self, enabled: bool) -> str:
         if not isinstance(enabled, bool):
             raise PolicyBrokerError("KILL_SWITCH_INVALID", "kill switch state must be boolean")
-        self._ensure_directory(self.root, create=True)
-        path = self.root / "KILL_SWITCH"
-        if enabled:
+        with self.enforcement_lock():
+            path = self.root / "KILL_SWITCH"
+            if enabled:
+                try:
+                    self._write_exclusive(path, b"ACTIVE\n")
+                except FileExistsError:
+                    pass
+                return "on"
             try:
-                self._write_exclusive(path, b"ACTIVE\n")
-            except FileExistsError:
-                pass
-            return "on"
-        try:
-            info = path.lstat()
-        except FileNotFoundError:
+                info = path.lstat()
+            except FileNotFoundError:
+                return "off"
+            except OSError as exc:
+                raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "kill switch state cannot be updated") from exc
+            if not stat.S_ISREG(info.st_mode):
+                raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "non-regular kill switch entry cannot be removed")
+            try:
+                path.unlink()
+            except OSError as exc:
+                raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "kill switch state cannot be updated") from exc
             return "off"
-        except OSError as exc:
-            raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "kill switch state cannot be updated") from exc
-        if not stat.S_ISREG(info.st_mode):
-            raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "non-regular kill switch entry cannot be removed")
-        try:
-            path.unlink()
-        except OSError as exc:
-            raise PolicyBrokerError("KILL_SWITCH_UNAVAILABLE", "kill switch state cannot be updated") from exc
-        return "off"
 
     def evaluate(
         self, request: Any, *, approval_attestation: Any = None, now: int | None = None

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Serialized final policy and kill-switch revalidation with replay-ledger consumption; added process-crash recovery and concurrent state-change tests for the local simulation.
+- Added a separate local enforcement simulation with an atomic, bounded replay ledger for verified external approvals; it never executes or forwards operations and is not wired into MCP handlers.
 - Added an offline, versioned policy broker and metadata-only logical gateway with deny-by-default decisions, external approval verification, sensitive-data redaction, and a local kill switch; it does not execute or forward operations.
 - Added offline MCP inventory listing, canonical snapshot validation, and conservative metadata-drift comparison with versioned JSON Schemas.
 - Added workspace-confined read-only MCP tools for inventory, snapshot, and diff artifacts; declared endpoints are never contacted and discovered tools are never invoked.
