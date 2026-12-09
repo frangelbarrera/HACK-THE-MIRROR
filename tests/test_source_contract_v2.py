@@ -71,24 +71,12 @@ def test_real_registry_validates_and_keeps_every_record() -> None:
     registry = load_source_registry(REGISTRY_PATH)
     assert registry.findings == []
     assert registry.schema_version == 2
-    assert registry.reviewed_at == "2026-11-24"
-    # 256 v1 records + FIRST-EPSS + the 9 web/API/identity vendor sources
-    # (2026-11-30 expansion: NGINX, Apache httpd, OpenSSL, PostgreSQL x2,
-    # MariaDB, Redis, Keycloak, Kubernetes) + the 5 enterprise network
-    # vendor sources (2026-11-30: Fortinet PSIRT, Palo Alto Networks,
-    # ISC BIND product page and vulnerability matrix, Ubiquiti security
-    # program page) + the 4 public cloud vendor sources (2026-11-30:
-    # AWS security bulletins, MSRC update guide, Google Cloud support
-    # bulletins, Docker Engine security docs) + the 3 medical device
-    # vendor sources (2026-11-30: Philips product security, Medtronic
-    # product security, Siemens Healthineers cybersecurity) + the 3
-    # automotive vendor sources (2026-11-30: Bosch PSIRT pages, Kia
-    # vulnerability reporting program) + the 3 telecom vendor sources
-    # (2026-11-30: Mitel security advisories, Ericsson PSIRT and
-    # security bulletins) + the 1 robotics vendor source (2026-11-30:
-    # FANUC vulnerability information page).
-    assert len(registry.sources) == 286
-    assert len(set(registry.ids)) == 286
+    assert registry.reviewed_at == "2026-12-09"
+    # 256 original records, FIRST-EPSS and the previously reviewed vendor
+    # references, plus 12 official product/security sources added on 2026-12-09
+    # for Broadcom, Cisco, CrowdStrike, DJI, GitLab, NetApp and Okta.
+    assert len(registry.sources) == 298
+    assert len(set(registry.ids)) == 298
     for source_id in REVIEWED_RUNTIME_IDS:
         assert source_id in registry.ids
     assert "FIRST-EPSS" in registry.ids
@@ -104,9 +92,9 @@ def test_real_registry_operational_set_matches_the_reconciliation() -> None:
 
 def test_engine_kb_still_loads_the_v2_registry() -> None:
     kb = KnowledgeBase.load(ROOT / "knowledge")
-    assert len(kb.source_registry) == 286
+    assert len(kb.source_registry) == 298
     assert "contract" in kb.source_registry["FIRST-EPSS"]
-    assert kb.source_registry_reviewed_at == "2026-11-24"
+    assert kb.source_registry_reviewed_at == "2026-12-09"
 
 
 def test_v1_registry_remains_valid_without_contracts(tmp_path: Path) -> None:

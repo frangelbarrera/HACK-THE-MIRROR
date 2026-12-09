@@ -157,7 +157,7 @@ Reports should list findings across severity levels and provide traceable eviden
 | --- | --- |
 | Techniques | **49 declarative technique records** |
 | Protocols | **29 source-attributed protocol entries**; **35 dedicated protocol YAML profiles** |
-| Product knowledge | **69 curated product-family records** across **44 known vendors/platform publishers** |
+| Product knowledge | **76 curated product-family records** across **51 known vendors/platform publishers** |
 | Digital-twin examples | **9 simulation manifests** |
 | Detection benchmark | **12 deterministic synthetic cases** |
 | Host / engineering platform intelligence | 64 bounded host/embedded-OS lifecycle records across 12 product families (Windows IoT/Server/Desktop, Ubuntu, Debian, macOS, iOS, Android, QNX, FreeRTOS, VxWorks, Zephyr) |

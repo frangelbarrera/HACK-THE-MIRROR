@@ -1,5 +1,5 @@
 schema_version: 2
-reviewed_at: '2026-11-24'
+reviewed_at: '2026-12-09'
 authority_policy:
   order:
   - vendor_security_advisory
@@ -3512,3 +3512,111 @@ sources:
       response_version_field: lookup_response
       cache_ttl_seconds: 86400
       stale_after_seconds: 172800
+
+- id: BROADCOM-VSPHERE-8-DOCUMENTATION
+  organization: Broadcom Inc.
+  type: vendor_product_documentation
+  url: https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0.html
+  notes: >-
+    Checked 2026-12-09. Broadcom documentation for VMware vSphere 8.0, including
+    ESXi platform documentation. Used for product identity and version context.
+
+- id: BROADCOM-VMSA-2026-0011
+  organization: Broadcom Inc.
+  type: vendor_security_advisory
+  url: https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626
+  notes: >-
+    Checked 2026-12-09. Broadcom VMSA-2026-0011 names ESX/ESXi among affected
+    products. CVE-2026-123910 and CVE-2026-123911 are listed against ESX-specific
+    components. Product and build applicability must follow the advisory's own
+    affected-version details.
+
+- id: CISCO-IOS-XE-PRODUCT-GUIDES
+  organization: Cisco Systems, Inc.
+  type: vendor_product_documentation
+  url: https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html
+  notes: >-
+    Checked 2026-12-09. Cisco IOS XE 17 installation and configuration guide index.
+    Product and release documentation for Cisco IOS XE platforms.
+
+- id: CISCO-PSIRT-CVE-2025-20311
+  organization: Cisco Systems, Inc.
+  type: vendor_security_advisory
+  url: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cat9k-PtmD7bgy
+  notes: >-
+    Checked 2026-12-09. Cisco advisory for CVE-2025-20311 names Catalyst 9200,
+    9300, 9400, 9500 and 9600 Series switches running affected IOS XE releases.
+    Applicability is conditional on the vulnerable release and a trunk,
+    TrustSec-enabled or MACSec-enabled port as specified by Cisco.
+
+- id: OKTA-WORKFORCE-IDENTITY
+  organization: Okta, Inc.
+  type: vendor_product_documentation
+  url: https://www.okta.com/products/workforce-identity/
+  notes: >-
+    Checked 2026-12-09. Official product page for Okta Workforce Identity, covering
+    employee, contractor and partner identity and access services. Catalog identity
+    source; no CVE attribution is made by this product page.
+
+- id: CROWDSTRIKE-FALCON-INSIGHT-XDR
+  organization: CrowdStrike, Inc.
+  type: vendor_product_documentation
+  url: https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/
+  notes: >-
+    Checked 2026-12-09. Official product page identifies Falcon Insight XDR as
+    CrowdStrike endpoint detection and response. Catalog identity source; installed
+    Falcon Sensor version must be collected separately for asset identification.
+
+- id: GITLAB-SELF-MANAGED-DOCUMENTATION
+  organization: GitLab Inc.
+  type: vendor_product_documentation
+  url: https://docs.gitlab.com/subscriptions/choosing_subscription/
+  notes: >-
+    Checked 2026-12-09. GitLab documentation distinguishes Self-Managed deployment
+    from GitLab.com and GitLab Dedicated. Used to scope this family to customer-managed
+    GitLab deployments.
+
+- id: GITLAB-19-6-3-PATCH-RELEASE
+  organization: GitLab Inc.
+  type: vendor_security_advisory
+  url: https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/
+  notes: >-
+    Checked 2026-12-09. GitLab's 19.6.3, 19.5.10 and 19.4.12 patch release page
+    identifies GitLab CE/EE security fixes and links the relevant CVE records. The
+    listed IDs are advisory references only; match edition, affected range and fixed
+    release in the linked GitLab records before assessing an instance.
+
+- id: NETAPP-ONTAP-9-DOCUMENTATION
+  organization: NetApp, Inc.
+  type: vendor_product_documentation
+  url: https://docs.netapp.com/us-en/ontap/
+  notes: >-
+    Checked 2026-12-09. Official ONTAP 9 documentation. Used to identify the product
+    family and its software release context.
+
+- id: NETAPP-NTAP-20261021-0021
+  organization: NetApp, Inc.
+  type: vendor_security_advisory
+  url: https://security.netapp.com/advisory/ntap-20261021-0021
+  notes: >-
+    Checked 2026-12-09. NetApp advisory NTAP-20261021-0021 states that ONTAP 9 is
+    affected by CVE-2026-109618 and distinguishes it from CVE-2026-109619, which is
+    not applicable to ONTAP 9.
+
+- id: DJI-MATRICE-4-SERIES
+  organization: SZ DJI Technology Co., Ltd.
+  type: vendor_product_documentation
+  url: https://enterprise.dji.com/matrice-4-series
+  notes: >-
+    Checked 2026-12-09. Official DJI Enterprise product page for Matrice 4T and
+    Matrice 4E aircraft. Used for product identity; this source does not attribute
+    CVEs to these models.
+
+- id: DJI-MATRICE-350-RTK
+  organization: SZ DJI Technology Co., Ltd.
+  type: vendor_product_documentation
+  url: https://enterprise.dji.com/matrice-350-rtk
+  notes: >-
+    Checked 2026-12-09. Official DJI Enterprise product page for the Matrice 350 RTK
+    aircraft. Used for product identity; this source does not attribute CVEs to this
+    model.
