@@ -655,6 +655,11 @@ sources:
   type: operating_system_security_release_listing
   url: https://support.apple.com/en-us/100100
   notes: Security release history; verify supported hardware and exact macOS version.
+- id: ANDROID-SECURITY-BULLETINS
+  organization: Google
+  type: operating_system_security_bulletin_listing
+  url: https://source.android.com/docs/security/bulletin
+  notes: Official Android security bulletin index; affected devices and update availability are release- and manufacturer-specific.
 - id: FREERTOS-OVERVIEW
   organization: FreeRTOS
   type: embedded_rtos_and_lts_overview

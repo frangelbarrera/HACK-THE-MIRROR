@@ -98,6 +98,21 @@ contains a digit, hyphen or DNS label separator; ordinary alphabetic words are
 left alone to avoid treating prose as a hostname. Unlabelled single-label
 hostnames may still be missed. Operators must review what they configure the
 application to send and use a trusted endpoint.
+### Declared technology-domain context
+
+Assessment prioritization may include up to 12 known taxonomy entries and
+their parent domains. The entries are selected only from explicit
+`technology_domain_ids` on the synthetic twin. Unknown labels block the LLM
+request and keep the deterministic plan.
+
+The request includes the catalog ID, name, scope, source IDs, and a fixed
+statement that the label is explicitly declared and applicability is unknown.
+It does not include asset IDs, addresses, vendor/model/version fields, or the
+catalog's product-family links. Domain text is fenced as untrusted data, and
+the shared redaction policy and 8 KiB user-content limit still apply. The LLM
+can only reorder the existing candidate set; taxonomy context cannot establish
+product identity, vulnerability or technique applicability, or authorization.
+
 ## Transfer audit
 
 An outbound call is blocked unless a local transfer-audit path is configured

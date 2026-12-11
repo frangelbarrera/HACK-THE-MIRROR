@@ -72,14 +72,14 @@ def test_real_registry_validates_and_keeps_every_record() -> None:
     assert registry.findings == []
     assert registry.schema_version == 2
     assert registry.reviewed_at == "2026-12-09"
-    # 256 original records, FIRST-EPSS and the previously reviewed vendor
-    # references, plus 12 official product/security sources added on 2026-12-09
-    # for Broadcom, Cisco, CrowdStrike, DJI, GitLab, NetApp and Okta.
-    assert len(registry.sources) == 298
-    assert len(set(registry.ids)) == 298
+    # The registry adds the Android security-bulletin source used by the
+    # technology-domain taxonomy to the previously reconciled source set.
+    assert len(registry.sources) == 299
+    assert len(set(registry.ids)) == 299
     for source_id in REVIEWED_RUNTIME_IDS:
         assert source_id in registry.ids
     assert "FIRST-EPSS" in registry.ids
+    assert "ANDROID-SECURITY-BULLETINS" in registry.ids
 
 
 def test_real_registry_operational_set_matches_the_reconciliation() -> None:
@@ -92,7 +92,7 @@ def test_real_registry_operational_set_matches_the_reconciliation() -> None:
 
 def test_engine_kb_still_loads_the_v2_registry() -> None:
     kb = KnowledgeBase.load(ROOT / "knowledge")
-    assert len(kb.source_registry) == 298
+    assert len(kb.source_registry) == 299
     assert "contract" in kb.source_registry["FIRST-EPSS"]
     assert kb.source_registry_reviewed_at == "2026-12-09"
 

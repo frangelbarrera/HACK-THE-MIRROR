@@ -1,0 +1,233 @@
+schema_version: 1
+reviewed_at: '2026-12-09'
+policy:
+  descriptive_only: true
+  automatic_product_matching: false
+  automatic_vulnerability_matching: false
+  automatic_technique_applicability: false
+  automatic_testing: false
+  assessment_authorization: false
+  asset_identity_evidence: false
+  rules:
+    - Domain labels describe a reviewed taxonomy and do not establish installed products or capabilities.
+    - Product-family links are catalog cross-references, not asset matches or vulnerability-match keys.
+    - Asset domain labels must be declared explicitly in a simulation twin and are not inferred.
+    - Domain context may inform LLM prioritization only; it cannot add or remove candidate techniques.
+domains:
+  - id: ENTERPRISE-TECHNOLOGY
+    parent_id: null
+    name: Enterprise technology
+    scope: Corporate and enterprise technology domains that may be represented in a synthetic twin.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: []
+    status: documented
+  - id: NETWORK-INFRASTRUCTURE
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Network infrastructure
+    scope: Enterprise network services and connectivity components.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: []
+    status: documented
+  - id: NETWORK-SWITCHING-ROUTING
+    parent_id: NETWORK-INFRASTRUCTURE
+    name: Network switching and routing
+    scope: Managed switches, routers, and related network operating systems.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [CISCO-CATALYST-IOS-XE, UBIQUITI-UNIFI]
+    status: documented
+  - id: NETWORK-SECURITY
+    parent_id: NETWORK-INFRASTRUCTURE
+    name: Network security appliances
+    scope: Network security gateways and firewall platforms.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [FORTINET-FORTIGATE, PALOALTO-PANOS]
+    status: documented
+  - id: ENDPOINT-PLATFORMS
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Endpoint operating systems
+    scope: Desktop, workstation, and server operating-system domains.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: []
+    status: documented
+  - id: WINDOWS-PLATFORMS
+    parent_id: ENDPOINT-PLATFORMS
+    name: Windows platforms
+    scope: Microsoft Windows endpoint and industrial-host operating-system domains.
+    source_ids: [MICROSOFT-WINDOWS-IOT-ENTERPRISE, NIST-SP800-82-R3]
+    product_family_ids: [MICROSOFT-WINDOWS-OT]
+    status: documented
+  - id: LINUX-PLATFORMS
+    parent_id: ENDPOINT-PLATFORMS
+    name: Linux platforms
+    scope: Linux distributions and Linux-based enterprise or industrial hosts.
+    source_ids: [CANONICAL-UBUNTU-LIFECYCLE, DEBIAN-RELEASES, NIST-SP800-82-R3]
+    product_family_ids: [UBUNTU-OT-HOST, DEBIAN-OT-HOST]
+    status: documented
+  - id: MACOS-PLATFORMS
+    parent_id: ENDPOINT-PLATFORMS
+    name: macOS platforms
+    scope: Apple desktop operating-system domain.
+    source_ids: [APPLE-SECURITY-RELEASES]
+    product_family_ids: []
+    status: documented
+  - id: MOBILE-PLATFORMS
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Mobile platforms
+    scope: Mobile operating-system domains represented by explicit simulation-twin labels.
+    source_ids: [APPLE-SECURITY-RELEASES, ANDROID-SECURITY-BULLETINS]
+    product_family_ids: []
+    status: documented
+  - id: ANDROID-PLATFORMS
+    parent_id: MOBILE-PLATFORMS
+    name: Android platforms
+    scope: Android mobile operating-system domain.
+    source_ids: [ANDROID-SECURITY-BULLETINS]
+    product_family_ids: []
+    status: documented
+  - id: APPLE-MOBILE-PLATFORMS
+    parent_id: MOBILE-PLATFORMS
+    name: Apple mobile platforms
+    scope: iOS and related Apple mobile operating-system domain.
+    source_ids: [APPLE-SECURITY-RELEASES]
+    product_family_ids: []
+    status: documented
+  - id: CLOUD-PLATFORMS
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Cloud platforms
+    scope: Public cloud platform domains, without asserting tenant configuration or service use.
+    source_ids: [AWS-SECURITY-BULLETINS, GOOGLE-CLOUD-SUPPORT-BULLETINS]
+    product_family_ids: [AMAZON-WEB-SERVICES, MICROSOFT-AZURE, GOOGLE-CLOUD]
+    status: documented
+  - id: VIRTUALIZATION-AND-CONTAINERS
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Virtualization and container platforms
+    scope: Hypervisors, container engines, and orchestration platforms.
+    source_ids: [DOCKER-ENGINE-SECURITY-DOCS, KUBERNETES-SECURITY-DOCUMENTATION, NIST-SP800-82-R3]
+    product_family_ids: [VMWARE-VSPHERE-ESXI, DOCKER-ENGINE, KUBERNETES-API]
+    status: documented
+  - id: IDENTITY-AND-ACCESS
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Identity and access management
+    scope: Workforce identity, authentication, and access-management platform domains.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [KEYCLOAK, OKTA-WORKFORCE-IDENTITY]
+    status: documented
+  - id: APPLICATION-AND-DATA-SERVICES
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Application and data services
+    scope: Application delivery, web services, databases, storage, and shared software components.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [F5-NGINX, APACHE-HTTPD, OPENSSL, POSTGRESQL, MARIADB, REDIS, ISC-BIND, GITLAB-SELF-MANAGED, NETAPP-ONTAP]
+    status: documented
+  - id: ENDPOINT-SECURITY
+    parent_id: ENTERPRISE-TECHNOLOGY
+    name: Endpoint security
+    scope: Endpoint security and detection product domain.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [CROWDSTRIKE-FALCON-ENDPOINT]
+    status: documented
+  - id: CONNECTED-AND-EMBEDDED
+    parent_id: null
+    name: Connected and embedded technology
+    scope: Connected devices and embedded platforms represented in a synthetic twin.
+    source_ids: [NIST-IR-8425, NIST-SP800-82-R3]
+    product_family_ids: []
+    status: documented
+  - id: CONSUMER-IOT
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Consumer Internet of Things
+    scope: Consumer connected-device domain; device identity and software are not implied.
+    source_ids: [NIST-IR-8425]
+    product_family_ids: [GENERIC-CONSUMER-SMART-TV]
+    status: documented
+  - id: EMBEDDED-RTOS
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Embedded real-time operating systems
+    scope: Real-time operating-system domain for embedded devices.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [FREERTOS-RTOS]
+    status: documented
+  - id: AUTOMOTIVE-ECOSYSTEMS
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Automotive technology
+    scope: Vehicle and automotive-system domain; no vehicle identity or safety status is implied.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [BOSCH-VEHICLE, KIA-VEHICLE]
+    status: documented
+  - id: MEDICAL-TECHNOLOGY
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Medical technology
+    scope: Medical-device and connected medical-technology domain.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [PHILIPS-MEDICAL, MEDTRONIC, SIEMENS-HEALTHINEERS]
+    status: documented
+  - id: UNMANNED-AERIAL-SYSTEMS
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Unmanned aerial systems
+    scope: Unmanned aircraft and associated control-system domain.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [DJI-ENTERPRISE-UAS]
+    status: documented
+  - id: TELECOMMUNICATIONS
+    parent_id: CONNECTED-AND-EMBEDDED
+    name: Telecommunications
+    scope: Telecommunications equipment and network-service domain.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [MITEL-TELECOM, ERICSSON-TELECOM]
+    status: documented
+  - id: INDUSTRIAL-AND-BUILDING-CONTROL
+    parent_id: null
+    name: Industrial and building control
+    scope: Operational technology, industrial automation, and building-control domains.
+    source_ids: [NIST-SP800-82-R3, CISA-OT-ASSET-INVENTORY-2025, NIST-BUILDING-SYSTEMS]
+    product_family_ids: []
+    status: documented
+  - id: PLC-AND-CONTROL-SYSTEMS
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: PLC and control systems
+    scope: Programmable controllers and control-platform families.
+    source_ids: [NIST-SP800-82-R3, CISA-OT-ASSET-INVENTORY-2025]
+    product_family_ids: [ROCKWELL-LOGIX, SIEMENS-SIMATIC, SIEMENS-SIMATIC-S7-1500, SCHNEIDER-MODICON-M340, SCHNEIDER-MODICON-M580, ABB-AC-800M, MITSUBISHI-MELSEC-PLC, OPENPLC-RUNTIME, SIEMENS-SIMATIC-S7-1200-G2, ROCKWELL-CONTROLLOGIX-5590, BR-AUTOMATION-X20-PLC, BOSCH-REXROTH-CTRLX-CORE, ABB-AC500-V3-PLC, WAGO-PFC, WAGO-PFC200-G2, ROCKWELL-LOGIX-PLATFORM-2026]
+    status: documented
+  - id: SCADA-DCS-AND-HMI
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: SCADA, DCS, and HMI
+    scope: Supervisory control, distributed control, operator interface, and grid-control product domains.
+    source_ids: [NIST-SP800-82-R3, CISA-OT-ASSET-INVENTORY-2025]
+    product_family_ids: [ROCKWELL-PANELVIEW, ROCKWELL-HISTORIAN-ME, SIEMENS-SIMATIC-WINCC, HONEYWELL-CONTROLEDGE-RTU, EMERSON-DELTAV, EMERSON-OVATION, YOKOGAWA-CENTUM, HITACHI-ENERGY-FACTS]
+    status: documented
+  - id: INDUSTRIAL-ENGINEERING-SOFTWARE
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: Industrial engineering software
+    scope: Engineering, configuration, and runtime-support software for industrial automation.
+    source_ids: [NIST-SP800-82-R3, CISA-OT-ASSET-INVENTORY-2025]
+    product_family_ids: [ROCKWELL-FACTORYTALK-LOGIXAI, ROCKWELL-RSLINX-CLASSIC, ROCKWELL-REDUNDANCY-CONFIGURATION, ROCKWELL-FACTORYTALK-ACTIVATION, MITSUBISHI-GX-WORKS3, ABB-EDGENIUS, BECKHOFF-TWINCAT, PHOENIX-PLCnext, OMRON-SYSMAC, OPENPLC-EDITOR]
+    status: documented
+  - id: INDUSTRIAL-NETWORKING-AND-EDGE
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: Industrial networking and edge
+    scope: Industrial network gateways, connectivity devices, and edge platforms.
+    source_ids: [NIST-SP800-82-R3, CISA-OT-ASSET-INVENTORY-2025]
+    product_family_ids: [MOXA-NPORT, MOXA-IA5000, MOXA-IA5000A-IAW5000A-IO, MOXA-MGATE-MB3170-MB3270, SIEMENS-INDUSTRIAL-EDGE-DEVICE-KIT]
+    status: documented
+  - id: INDUSTRIAL-OPERATING-SYSTEMS
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: Industrial operating systems
+    scope: Operating-system products explicitly cataloged for industrial hosts.
+    source_ids: [MICROSOFT-WINDOWS-IOT-ENTERPRISE, NIST-SP800-82-R3]
+    product_family_ids: [SIEMENS-SIMATIC-IPC-OS, MICROSOFT-WINDOWS-OT]
+    status: documented
+  - id: INDUSTRIAL-ROBOTICS
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: Industrial robotics
+    scope: Industrial robot and associated controller product domain.
+    source_ids: [NIST-SP800-82-R3]
+    product_family_ids: [FANUC-ROBOTICS]
+    status: documented
+  - id: BUILDING-AUTOMATION
+    parent_id: INDUSTRIAL-AND-BUILDING-CONTROL
+    name: Building automation
+    scope: Building management, automation, and control-system domain.
+    source_ids: [NIST-BUILDING-SYSTEMS, NIST-SP800-82-R3]
+    product_family_ids: []
+    status: documented
