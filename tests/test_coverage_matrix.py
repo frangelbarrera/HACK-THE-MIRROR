@@ -62,6 +62,23 @@ def test_document_product_family_count_matches_files():
     )
 
 
+def test_document_taxonomy_counts_match_catalog_and_runtime():
+    from engine.kb import KnowledgeBase
+
+    taxonomy = yaml.safe_load(
+        (REPO_ROOT / "knowledge/intelligence/technology-domains.yaml").read_text(
+            encoding="utf-8"
+        )
+    )
+    domains = taxonomy["domains"]
+    family_links = sum(len(item["product_family_ids"]) for item in domains)
+    assert _doc_number(r"\*\*(\d+) hierarchical domain records\*\*") == len(domains)
+    assert _doc_number(r"\*\*(\d+) product-family links\*\*") == family_links
+    kb = KnowledgeBase.load(REPO_ROOT / "knowledge")
+    assert len(kb.technology_domains) == len(domains)
+    assert len(kb.product_family_ids) == 76
+
+
 def test_document_twin_manifest_count_matches_files():
     assert _doc_number(r"\| Example digital twins \| (\d+) manifests") == _count(
         "twin/labs/*.yaml"

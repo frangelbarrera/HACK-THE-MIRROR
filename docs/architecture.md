@@ -8,7 +8,10 @@ observations and checks against a twin or offline JSONL lab export.
 ## Knowledge base
 
 `engine/kb.py` validates five YAML families: techniques, malware pathology,
-playbooks, vulnerabilities and protocols. `knowledge/scenarios/` is a
+playbooks, vulnerabilities and protocols. It also loads a versioned technology
+taxonomy, checks its source and product-family references, and validates its
+parent graph and non-authorizing policy. The product-family records remain a
+reference catalog, not an asset-matching engine. `knowledge/scenarios/` is a
 separate declarative graph catalog. The condition DSL rejects malformed or
 unknown operators before any action executes. The CLI only registers
 `observe` and `check`; scenario YAML never executes Python, shell or URLs.
@@ -19,6 +22,9 @@ unknown operators before any action executes. The CLI only registers
 executes it through `SafetyGate`. `simulate.py` applies typed effects to
 `twin/state.py`, records before/after deltas and reverts the model. Optional
 assessment LLM only reorders the already-allowlisted technique candidates.
+Optional taxonomy context is built from explicit, catalog-resolved twin labels;
+it contains no asset identifiers or product-family matches and cannot change
+candidate membership or technique applicability.
 
 ## Conditional runtime
 

@@ -45,6 +45,10 @@ from engine.orchestrator.chains import build_chains
 from engine.orchestrator.llm import LLMStatus, prioritize_plan
 from engine.orchestrator.paths import AttackPath, analyze_paths
 from engine.orchestrator.planner import Plan, PlanStep, build_plan
+from engine.orchestrator.technology_context import (
+    TechnologyContextError,
+    build_technology_context,
+)
 from engine.predicates import evaluate_predicates, matched_assets
 from engine.probes.base import SEVERITY_ORDER, Finding
 from engine.probes.config_probes import CONFIG_PROBES
@@ -142,8 +146,30 @@ class Orchestrator:
         plan = build_plan(self.twin, self.kb)
         if self.planner_mode == "llm":
             # LLM runs OUTSIDE the network guard (documented exception);
-            # it may only order the allowlisted candidate techniques.
-            plan, status = prioritize_plan(plan, audit_path=self.report_dir / "llm-transfer-audit.jsonl")
+            # it may only order the allowlisted candidate techniques. Optional
+            # domain context comes only from explicit, catalog-resolved twin tags.
+            if not any(step.phase == "techniques" for step in plan.steps):
+                plan, status = prioritize_plan(
+                    plan, audit_path=self.report_dir / "llm-transfer-audit.jsonl"
+                )
+            else:
+                try:
+                    technology_context = build_technology_context(self.twin, self.kb)
+                except TechnologyContextError:
+                    status = LLMStatus(
+                        mode="llm",
+                        status="context_invalid",
+                        model=os.environ.get("HTM_LLM_MODEL", ""),
+                        detail=("Declared technology context did not resolve against the "
+                                "local catalog; external request blocked and deterministic "
+                                "order kept."),
+                    )
+                else:
+                    plan, status = prioritize_plan(
+                        plan,
+                        audit_path=self.report_dir / "llm-transfer-audit.jsonl",
+                        technology_context=technology_context,
+                    )
             ctx.llm_status = status
             self._say("step", f"LLM planner status: {status.status}")
         else:

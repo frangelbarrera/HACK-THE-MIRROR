@@ -43,6 +43,24 @@ def test_valid_twin_loads():
     assert twin.meta.simulation is True
     assert len(twin.assets) == 2
     assert twin.zones["Z-OT"].kind == "OT"
+    assert twin.assets["PLC"].technology_domain_ids == ()
+
+
+def test_technology_domain_tags_require_explicit_unique_normalized_ids():
+    import copy
+
+    data = copy.deepcopy(VALID_TWIN)
+    data["assets"][1]["technology_domain_ids"] = ["PLC-AND-CONTROL-SYSTEMS"]
+    twin = DigitalTwin.from_dict(data)
+    assert twin.assets["PLC"].technology_domain_ids == ("PLC-AND-CONTROL-SYSTEMS",)
+
+    for value in ("PLC-AND-CONTROL-SYSTEMS", ["lowercase-domain"],
+                  ["PLC-AND-CONTROL-SYSTEMS", "PLC-AND-CONTROL-SYSTEMS"],
+                  ["A" * 65], ["VALID-DOMAIN"] * 33):
+        invalid = copy.deepcopy(VALID_TWIN)
+        invalid["assets"][1]["technology_domain_ids"] = value
+        with pytest.raises(TwinValidationError, match="technology_domain_ids|duplicate technology domain"):
+            DigitalTwin.from_dict(invalid)
 
 
 def test_simulation_flag_is_mandatory():

@@ -11,7 +11,15 @@ Declarative defensive knowledge: behavior descriptions, applicability conditions
 | `playbooks/` | Deterministic posture-to-recommendation rules |
 | `vulns/` | Vulnerability and lifecycle posture predicates |
 | `scenarios/` | Versioned conditional graphs for bounded read-only observations/checks |
-| `intelligence/` | Source registry, CVE/vendor advisory records, product/OS identity catalog, protocol/tool references and defensive threat summaries |
+| `intelligence/` | Source registry, CVE/vendor advisory records, product/OS identity catalog, versioned technology-domain taxonomy, protocol/tool references and defensive threat summaries |
+
+`intelligence/technology-domains.yaml` defines a source-linked hierarchy and
+cross-references the existing product-family IDs. Its policy is descriptive
+only. It does not match installed products, establish vulnerability or
+technique applicability, authorize testing, or provide asset identity evidence.
+Simulation twins may declare optional `technology_domain_ids` per asset. Those
+labels are used only as bounded LLM prioritization context when the IDs resolve
+against this catalog; they are not inferred from an asset's other fields.
 
 ## Scope terminology
 

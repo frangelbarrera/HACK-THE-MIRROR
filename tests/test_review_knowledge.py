@@ -18,6 +18,81 @@ def test_all_curated_knowledge_passes_deterministic_review():
     )
 
 
+@pytest.mark.parametrize(("mutation", "expected_code"), [
+    (lambda data: data["domains"][0].update(source_ids=["MISSING-SOURCE"]),
+     "TECH_DOMAIN_UNKNOWN_SOURCE"),
+    (lambda data: data["domains"][0].update(product_family_ids=["MISSING-FAMILY"]),
+     "TECH_DOMAIN_UNKNOWN_PRODUCT"),
+    (lambda data: data["domains"][0].update(parent_id="NETWORK-INFRASTRUCTURE"),
+     "TECH_DOMAIN_CYCLE"),
+    (lambda data: data["policy"].update(automatic_testing=True),
+     "TECH_DOMAIN_AUTHORITY_POLICY"),
+])
+def test_technology_taxonomy_reviewer_rejects_invalid_links_and_authority(
+    tmp_path, monkeypatch, mutation, expected_code
+):
+    import shutil
+    from pathlib import Path
+
+    import yaml
+
+    import scripts.review_knowledge as reviewer
+
+    source = Path(__file__).resolve().parents[1] / "knowledge/intelligence"
+    shutil.copyfile(source / "products.yaml", tmp_path / "products.yaml")
+    data = yaml.safe_load((source / "technology-domains.yaml").read_text())
+    mutation(data)
+    (tmp_path / "technology-domains.yaml").write_text(
+        yaml.safe_dump(data, sort_keys=False), encoding="utf-8"
+    )
+    registry_data = yaml.safe_load((source / "sources.yaml").read_text())
+    registry = {item["id"]: item for item in registry_data["sources"]}
+    monkeypatch.setattr(reviewer, "INTEL_DIR", tmp_path)
+    findings = []
+    reviewer._technology_taxonomy_reviewer(findings, registry)
+    assert expected_code in {item.code for item in findings}
+
+
+def test_product_reviewer_checks_advisories_for_every_family(tmp_path, monkeypatch):
+    import yaml
+
+    import scripts.review_knowledge as reviewer
+
+    data = {
+        "identity_policy": {
+            "required_for_vulnerability_match": [
+                "vendor", "product_family", "exact_model_or_catalog_number",
+                "firmware_or_software_version",
+            ],
+        },
+        "families": [
+            {
+                "vendor": "Example",
+                "products": ["Controller"],
+                "identity_fields": ["model"],
+                "advisories": ["CVE-2099-0001"],
+            },
+            {
+                "vendor": "Example",
+                "products": ["Gateway"],
+                "identity_fields": ["model"],
+                "advisories": [],
+            },
+        ],
+    }
+    (tmp_path / "products.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    monkeypatch.setattr(reviewer, "INTEL_DIR", tmp_path)
+    findings = []
+
+    reviewer._product_reviewer(findings, set())
+
+    assert any(
+        item.code == "PRODUCT_CVE_NOT_CURATED"
+        and "CVE-2099-0001" in item.message
+        for item in findings
+    )
+
+
 def test_cve_review_flags_are_supported_by_twin_schema():
     expected = {
         "cve_2021_22681_affected",

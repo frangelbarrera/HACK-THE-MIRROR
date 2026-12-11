@@ -43,6 +43,128 @@ def test_kb_loads_from_repo(knowledge):
     assert len(knowledge.protocols) >= 6
 
 
+def test_technology_taxonomy_loads_source_linked_domains_and_exact_family_ids(knowledge):
+    assert len(knowledge.technology_domains) == 31
+    assert len(knowledge.product_family_ids) == 76
+    assert knowledge.technology_domains["ANDROID-PLATFORMS"].parent_id == "MOBILE-PLATFORMS"
+    assert knowledge.technology_domains["LINUX-PLATFORMS"].parent_id == "ENDPOINT-PLATFORMS"
+    assert "PHOENIX-PLCnext" in knowledge.product_family_ids
+    assert "PHOENIX-PLCnext" in knowledge.technology_domains[
+        "INDUSTRIAL-ENGINEERING-SOFTWARE"
+    ].product_family_ids
+
+
+def test_technology_taxonomy_rejects_unknown_references_and_cycles(tmp_path):
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    source_file = root / "knowledge/intelligence/sources.yaml"
+    product_file = root / "knowledge/intelligence/products.yaml"
+    taxonomy = yaml.safe_load(
+        (root / "knowledge/intelligence/technology-domains.yaml").read_text()
+    )
+    cases = [
+        ("source", lambda data: data["domains"][0].update(source_ids=["MISSING-SOURCE"]),
+         "unknown source"),
+        ("family", lambda data: data["domains"][0].update(product_family_ids=["MISSING-FAMILY"]),
+         "unknown product family"),
+        ("parent", lambda data: data["domains"][0].update(parent_id="MISSING-DOMAIN"),
+         "unknown parent"),
+        ("cycle", lambda data: data["domains"][0].update(parent_id="NETWORK-INFRASTRUCTURE"),
+         "cycle"),
+    ]
+    for label, mutate, expected in cases:
+        data = yaml.safe_load(yaml.safe_dump(taxonomy))
+        mutate(data)
+        path = tmp_path / f"{label}.yaml"
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+        kb = KnowledgeBase()
+        kb._load_source_registry(source_file)
+        kb._load_technology_domains(path, product_file)
+        with pytest.raises(KBError, match=expected):
+            kb.cross_validate()
+
+
+def test_technology_taxonomy_rejects_authorizing_policy(tmp_path):
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    data = yaml.safe_load(
+        (root / "knowledge/intelligence/technology-domains.yaml").read_text()
+    )
+    data["policy"]["automatic_testing"] = True
+    path = tmp_path / "technology-domains.yaml"
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    kb = KnowledgeBase()
+    kb._load_source_registry(root / "knowledge/intelligence/sources.yaml")
+    with pytest.raises(KBError, match="automatic authority flags false"):
+        kb._load_technology_domains(path, root / "knowledge/intelligence/products.yaml")
+
+
+@pytest.mark.parametrize(("mutation", "expected"), [
+    (lambda data: data.pop("reviewed_at"), "reviewed_at must be YYYY-MM-DD"),
+    (lambda data: data.update(reviewed_at="2026-13-01"), "reviewed_at must be YYYY-MM-DD"),
+    (lambda data: data["policy"].pop("rules"), "policy.rules must be a non-empty list"),
+    (lambda data: data["policy"].update(rules=[" "]), "policy.rules must be a non-empty list"),
+])
+def test_technology_taxonomy_rejects_missing_review_metadata(tmp_path, mutation, expected):
+    from pathlib import Path
+
+    import yaml
+
+    root = Path(__file__).resolve().parents[1]
+    data = yaml.safe_load(
+        (root / "knowledge/intelligence/technology-domains.yaml").read_text()
+    )
+    mutation(data)
+    path = tmp_path / "technology-domains.yaml"
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    kb = KnowledgeBase()
+    kb._load_source_registry(root / "knowledge/intelligence/sources.yaml")
+    with pytest.raises(KBError, match=expected):
+        kb._load_technology_domains(path, root / "knowledge/intelligence/products.yaml")
+
+
+def test_technology_context_uses_only_declared_catalog_domains(knowledge):
+    from engine.orchestrator.technology_context import (
+        TechnologyContextError,
+        build_technology_context,
+    )
+    from twin.models import DigitalTwin
+
+    def make_twin(domain_id):
+        return DigitalTwin.from_dict({
+            "meta": {"name": "Synthetic taxonomy context", "simulation": True},
+            "zones": [{"id": "Z-OT", "kind": "OT"}],
+            "assets": [{
+                "id": "PLC-PRIVATE-01", "type": "PLC", "zone": "Z-OT",
+                "vendor": "Private Vendor", "ip": "192.0.2.25",
+                "technology_domain_ids": [domain_id],
+            }],
+        })
+
+    context = build_technology_context(
+        make_twin("PLC-AND-CONTROL-SYSTEMS"), knowledge
+    )
+    assert {item["id"] for item in context} == {
+        "INDUSTRIAL-AND-BUILDING-CONTROL",
+        "PLC-AND-CONTROL-SYSTEMS",
+    }
+    assert all(item["basis"] == "explicit_simulation_twin_declaration" for item in context)
+    assert all(item["applicability"] == "not_established" for item in context)
+    assert all("product_family_ids" not in item and "asset_id" not in item for item in context)
+    assert "PLC-PRIVATE-01" not in str(context)
+    assert "192.0.2.25" not in str(context)
+    assert "Private Vendor" not in str(context)
+
+    with pytest.raises(TechnologyContextError, match="not in the catalog"):
+        build_technology_context(make_twin("UNLISTED-DOMAIN"), knowledge)
+
+
 def test_impact_focus_orders_known_and_extended_categories_deterministically():
     from types import SimpleNamespace
 

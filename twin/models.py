@@ -678,6 +678,9 @@ class Asset:
     # Explicit subset of depends_on edges that participate in process feedback.
     # Kept separate so existing consumers still receive depends_on as asset ids.
     feedback_dependencies: tuple[str, ...] = ()
+    # Optional author-declared taxonomy labels. These are reference context,
+    # not observed identity, product matching, or applicability evidence.
+    technology_domain_ids: tuple[str, ...] = ()
 
     @classmethod
     def from_dict(cls, data: dict, index: int) -> Asset:
@@ -833,6 +836,31 @@ class Asset:
                 "basis 'modeled' or 'inferred' and a non-empty rationale"
             )
 
+        raw_domain_ids = data.get("technology_domain_ids", [])
+        if not isinstance(raw_domain_ids, list):
+            raise TwinValidationError(
+                f"{ctx} ({asset_id}): technology_domain_ids must be a list"
+            )
+        if len(raw_domain_ids) > 32:
+            raise TwinValidationError(
+                f"{ctx} ({asset_id}): technology_domain_ids exceeds the 32-label limit"
+            )
+        domain_ids: list[str] = []
+        seen_domain_ids: set[str] = set()
+        for domain_index, domain_id in enumerate(raw_domain_ids):
+            if (not isinstance(domain_id, str)
+                    or not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", domain_id)):
+                raise TwinValidationError(
+                    f"{ctx} ({asset_id}): technology_domain_ids[{domain_index}] "
+                    "must be an uppercase taxonomy id"
+                )
+            if domain_id in seen_domain_ids:
+                raise TwinValidationError(
+                    f"{ctx} ({asset_id}): duplicate technology domain id '{domain_id}'"
+                )
+            seen_domain_ids.add(domain_id)
+            domain_ids.append(domain_id)
+
         raw_services = data.get("services", None)
         if raw_services:
             services = tuple(
@@ -867,6 +895,7 @@ class Asset:
             deployment_generation_basis=generation_basis,
             deployment_generation_rationale=generation_rationale.strip(),
             feedback_dependencies=feedback_dependencies,
+            technology_domain_ids=tuple(domain_ids),
         )
 
     # ------------------------------------------------------------- services

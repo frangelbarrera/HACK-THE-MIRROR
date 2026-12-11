@@ -76,6 +76,34 @@ def test_product_catalog_requires_exact_identity_for_matching():
     assert len(catalog["families"]) >= 6
 
 
+def test_technology_domain_catalog_is_versioned_source_linked_and_non_authorizing():
+    taxonomy = read_yaml(INTEL / "technology-domains.yaml")
+    sources = {item["id"] for item in read_yaml(INTEL / "sources.yaml")["sources"]}
+    product_families = {
+        item["id"] for item in read_yaml(INTEL / "products.yaml")["families"]
+    }
+    domains = taxonomy["domains"]
+    domain_map = {item["id"]: item for item in domains}
+
+    assert taxonomy["schema_version"] == 1
+    assert taxonomy["policy"]["descriptive_only"] is True
+    for key in (
+        "automatic_product_matching", "automatic_vulnerability_matching",
+        "automatic_technique_applicability", "automatic_testing",
+        "assessment_authorization", "asset_identity_evidence",
+    ):
+        assert taxonomy["policy"][key] is False
+    assert len(domain_map) == len(domains) == 31
+    assert {family for item in domains for family in item["product_family_ids"]} == product_families
+    for item in domains:
+        assert item["source_ids"]
+        assert set(item["source_ids"]) <= sources
+        assert item["status"] in {"documented", "partial"}
+        if item["parent_id"] is not None:
+            assert item["parent_id"] in domain_map
+    assert "ANDROID-SECURITY-BULLETINS" in sources
+
+
 def test_protocol_registry_records_are_source_attributed_and_layer_accurate():
     registry = read_yaml(INTEL / "protocols.yaml")
     source_ids = {item["id"] for item in read_yaml(INTEL / "sources.yaml")["sources"]}
