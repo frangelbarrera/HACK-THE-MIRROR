@@ -980,6 +980,229 @@ def _product_reviewer(out: list[Finding], known_cves: set[str]) -> None:
                          f"{location} references {cve}, not yet represented as a curated CVE record.")
 
 
+def _review_technology_taxonomy_header(
+    out: list[Finding], path: Path, data: dict[str, Any]
+) -> None:
+    if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_SCHEMA_VERSION", path,
+                 "schema_version must be the integer 1.")
+    if not _date_ok(data.get("reviewed_at")):
+        _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_REVIEW_DATE", path,
+                 "reviewed_at must be YYYY-MM-DD.")
+    _review_technology_taxonomy_policy(out, path, data.get("policy"))
+
+
+def _review_technology_taxonomy_policy(
+    out: list[Finding], path: Path, policy: Any
+) -> None:
+    if not isinstance(policy, dict) or policy.get("descriptive_only") is not True:
+        _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_DESCRIPTIVE_POLICY", path,
+                 "policy.descriptive_only must be true.")
+        return
+    for field in (
+        "automatic_product_matching", "automatic_vulnerability_matching",
+        "automatic_technique_applicability", "automatic_testing",
+        "assessment_authorization", "asset_identity_evidence",
+    ):
+        if policy.get(field) is not False:
+            _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_AUTHORITY_POLICY", path,
+                     f"policy.{field} must be false.")
+    rules = policy.get("rules")
+    if not isinstance(rules, list) or not rules or any(
+        not isinstance(rule, str) or not rule.strip() for rule in rules
+    ):
+        _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_POLICY_RULES", path,
+                 "policy.rules must be a non-empty list of explanatory strings.")
+
+
+def _technology_family_ids(out: list[Finding]) -> set[str]:
+    product_path = INTEL_DIR / "products.yaml"
+    product_data = _read_yaml(product_path, out)
+    if product_data is None:
+        return set()
+    families = product_data.get("families")
+    if not isinstance(families, list):
+        _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_CATALOG", product_path,
+                 "families must be a list.")
+        return set()
+    return _collect_technology_family_ids(families, product_path, out)
+
+
+def _collect_technology_family_ids(
+    families: list[Any], path: Path, out: list[Finding]
+) -> set[str]:
+    family_ids: set[str] = set()
+    for index, family in enumerate(families):
+        family_id = family.get("id") if isinstance(family, dict) else None
+        if not isinstance(family_id, str) or not re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9-]{1,63}", family_id
+        ):
+            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_ID", path,
+                     f"families[{index}].id must be a normalized identifier.")
+        elif family_id in family_ids:
+            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_DUPLICATE_PRODUCT_ID", path,
+                     f"Duplicate product-family id {family_id}.")
+        else:
+            family_ids.add(family_id)
+    return family_ids
+
+
+def _review_technology_domain_record(
+    out: list[Finding], record: Any, index: int, path: Path,
+    source_registry: dict[str, Any], family_ids: set[str],
+    seen: dict[str, dict[str, Any]],
+) -> None:
+    label = f"domains[{index}]"
+    if not isinstance(record, dict):
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_RECORD", path,
+                 f"{label} must be a mapping.")
+        return
+    domain_id = _review_technology_domain_identity(out, record, label, path, seen)
+    display = domain_id or label
+    _review_technology_domain_text(out, record, domain_id, path)
+    _review_technology_domain_parent(out, record, display, path)
+    _review_technology_domain_sources(out, record, display, source_registry, path)
+    _review_technology_domain_products(out, record, display, family_ids, path)
+
+
+def _review_technology_domain_identity(
+    out: list[Finding], record: dict[str, Any], label: str, path: Path,
+    seen: dict[str, dict[str, Any]],
+) -> str | None:
+    domain_id = record.get("id")
+    if not isinstance(domain_id, str) or not re.fullmatch(
+        r"[A-Z][A-Z0-9-]{1,63}", domain_id
+    ):
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_ID", path,
+                 f"{label}.id must be a normalized uppercase identifier.")
+        return None
+    if domain_id in seen:
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_DUPLICATE_ID", path,
+                 f"Duplicate technology-domain id {domain_id}.")
+    else:
+        seen[domain_id] = record
+    return domain_id
+
+
+def _review_technology_domain_text(
+    out: list[Finding], record: dict[str, Any], domain_id: str | None, path: Path
+) -> None:
+    if domain_id is None:
+        return
+    for field, limit in (("name", 120), ("scope", 500)):
+        value = record.get(field)
+        if not isinstance(value, str) or not value.strip() or len(value) > limit:
+            _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_TEXT", path,
+                     f"{domain_id}: {field} must be non-empty and at most {limit} characters.")
+    if not isinstance(record.get("status"), str) or record["status"] not in {
+        "documented", "partial"
+    }:
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_STATUS", path,
+                 f"{domain_id}: status must be documented or partial.")
+
+
+def _review_technology_domain_parent(
+    out: list[Finding], record: dict[str, Any], display: str, path: Path
+) -> None:
+    parent_id = record.get("parent_id")
+    if parent_id is not None and (
+        not isinstance(parent_id, str)
+        or not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", parent_id)
+    ):
+        _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PARENT_ID", path,
+                 f"{display}: parent_id must be null or a normalized domain id.")
+
+
+def _review_technology_domain_sources(
+    out: list[Finding], record: dict[str, Any], display: str,
+    source_registry: dict[str, Any], path: Path,
+) -> None:
+    source_ids = record.get("source_ids")
+    if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 8:
+        _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_SOURCE_IDS", path,
+                 f"{display}: source_ids must contain 1 to 8 source ids.")
+        return
+    if any(not isinstance(source_id, str) for source_id in source_ids):
+        _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_SOURCE_ID_TYPE", path,
+                 f"{display}: source_ids must contain strings.")
+        return
+    if len(set(source_ids)) != len(source_ids):
+        _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_DUPLICATE_SOURCE", path,
+                 f"{display}: source_ids must be unique.")
+    for source_id in source_ids:
+        if source_id not in source_registry:
+            _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_UNKNOWN_SOURCE", path,
+                     f"{display}: unknown source id {source_id!r}.")
+
+
+def _review_technology_domain_products(
+    out: list[Finding], record: dict[str, Any], display: str,
+    family_ids: set[str], path: Path,
+) -> None:
+    links = record.get("product_family_ids")
+    if not isinstance(links, list) or len(links) > 64:
+        _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_LINKS", path,
+                 f"{display}: product_family_ids must be a list of at most 64 ids.")
+        return
+    if any(not isinstance(item, str) or not re.fullmatch(
+        r"[A-Za-z][A-Za-z0-9-]{1,63}", item
+    ) for item in links):
+        _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_LINK_ID", path,
+                 f"{display}: product_family_ids must contain normalized ids.")
+        return
+    if len(set(links)) != len(links):
+        _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_DUPLICATE_PRODUCT_LINK", path,
+                 f"{display}: product_family_ids must be unique.")
+    for family_id in links:
+        if family_id not in family_ids:
+            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_UNKNOWN_PRODUCT", path,
+                     f"{display}: unknown product-family id {family_id!r}.")
+
+
+def _review_technology_domain_hierarchy(
+    out: list[Finding], path: Path, seen: dict[str, dict[str, Any]]
+) -> None:
+    for domain_id, record in seen.items():
+        parent_id = record.get("parent_id")
+        if parent_id is not None and parent_id not in seen:
+            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_UNKNOWN_PARENT", path,
+                     f"{domain_id} references unknown parent {parent_id!r}.")
+            continue
+        _review_technology_domain_ancestors(out, path, domain_id, seen)
+
+
+def _review_technology_domain_ancestors(
+    out: list[Finding], path: Path, domain_id: str,
+    seen: dict[str, dict[str, Any]],
+) -> None:
+    visited: set[str] = set()
+    current: str | None = domain_id
+    while current is not None and current in seen:
+        if current in visited:
+            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_CYCLE", path,
+                     f"Technology-domain hierarchy contains a cycle at {current}.")
+            return
+        visited.add(current)
+        parent = seen[current].get("parent_id")
+        current = parent if isinstance(parent, str) else None
+
+
+def _review_technology_taxonomy_records(
+    out: list[Finding], path: Path, records: list[Any],
+    source_registry: dict[str, Any], family_ids: set[str],
+) -> None:
+    if not 1 <= len(records) <= 128:
+        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_RECORDS", path,
+                 "domains must contain between 1 and 128 records.")
+        return
+    seen: dict[str, dict[str, Any]] = {}
+    for index, record in enumerate(records):
+        _review_technology_domain_record(
+            out, record, index, path, source_registry, family_ids, seen
+        )
+    _review_technology_domain_hierarchy(out, path, seen)
+
+
 def _technology_taxonomy_reviewer(
     out: list[Finding], source_registry: dict[str, Any]
 ) -> None:
@@ -989,145 +1212,16 @@ def _technology_taxonomy_reviewer(
     data = _read_yaml(path, out)
     if data is None:
         return
-    if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
-        _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_SCHEMA_VERSION", path,
-                 "schema_version must be the integer 1.")
-    if not _date_ok(data.get("reviewed_at")):
-        _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_REVIEW_DATE", path,
-                 "reviewed_at must be YYYY-MM-DD.")
-    policy = data.get("policy")
-    if not isinstance(policy, dict) or policy.get("descriptive_only") is not True:
-        _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_DESCRIPTIVE_POLICY", path,
-                 "policy.descriptive_only must be true.")
-    else:
-        for field in (
-            "automatic_product_matching", "automatic_vulnerability_matching",
-            "automatic_technique_applicability", "automatic_testing",
-            "assessment_authorization", "asset_identity_evidence",
-        ):
-            if policy.get(field) is not False:
-                _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_AUTHORITY_POLICY", path,
-                         f"policy.{field} must be false.")
-        rules = policy.get("rules")
-        if not isinstance(rules, list) or not rules or any(
-            not isinstance(rule, str) or not rule.strip() for rule in rules
-        ):
-            _finding(out, "ot-safety", "ERROR", "TECH_DOMAIN_POLICY_RULES", path,
-                     "policy.rules must be a non-empty list of explanatory strings.")
-
-    product_path = INTEL_DIR / "products.yaml"
-    product_data = _read_yaml(product_path, out)
-    family_ids: set[str] = set()
-    if product_data is not None:
-        families = product_data.get("families")
-        if not isinstance(families, list):
-            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_CATALOG", product_path,
-                     "families must be a list.")
-        else:
-            for index, family in enumerate(families):
-                family_id = family.get("id") if isinstance(family, dict) else None
-                if not isinstance(family_id, str) or not re.fullmatch(
-                    r"[A-Za-z][A-Za-z0-9-]{1,63}", family_id
-                ):
-                    _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_ID", product_path,
-                             f"families[{index}].id must be a normalized identifier.")
-                elif family_id in family_ids:
-                    _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_DUPLICATE_PRODUCT_ID", product_path,
-                             f"Duplicate product-family id {family_id}.")
-                else:
-                    family_ids.add(family_id)
-
+    _review_technology_taxonomy_header(out, path, data)
+    family_ids = _technology_family_ids(out)
     records = data.get("domains")
-    if not isinstance(records, list) or not 1 <= len(records) <= 128:
+    if not isinstance(records, list):
         _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_RECORDS", path,
                  "domains must contain between 1 and 128 records.")
         return
-    seen: dict[str, dict[str, Any]] = {}
-    for index, record in enumerate(records):
-        label = f"domains[{index}]"
-        if not isinstance(record, dict):
-            _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_RECORD", path,
-                     f"{label} must be a mapping.")
-            continue
-        domain_id = record.get("id")
-        if not isinstance(domain_id, str) or not re.fullmatch(
-            r"[A-Z][A-Z0-9-]{1,63}", domain_id
-        ):
-            _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_ID", path,
-                     f"{label}.id must be a normalized uppercase identifier.")
-            domain_id = None
-        elif domain_id in seen:
-            _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_DUPLICATE_ID", path,
-                     f"Duplicate technology-domain id {domain_id}.")
-        else:
-            seen[domain_id] = record
-        if domain_id is not None:
-            for field, limit in (("name", 120), ("scope", 500)):
-                value = record.get(field)
-                if not isinstance(value, str) or not value.strip() or len(value) > limit:
-                    _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_TEXT", path,
-                             f"{domain_id}: {field} must be non-empty and at most {limit} characters.")
-            if not isinstance(record.get("status"), str) or record["status"] not in {
-                "documented", "partial"
-            }:
-                _finding(out, "technical-consistency", "ERROR", "TECH_DOMAIN_STATUS", path,
-                         f"{domain_id}: status must be documented or partial.")
-        parent_id = record.get("parent_id")
-        if parent_id is not None and (
-            not isinstance(parent_id, str)
-            or not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", parent_id)
-        ):
-            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PARENT_ID", path,
-                     f"{domain_id or label}: parent_id must be null or a normalized domain id.")
-        source_ids = record.get("source_ids")
-        if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 8:
-            _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_SOURCE_IDS", path,
-                     f"{domain_id or label}: source_ids must contain 1 to 8 source ids.")
-        elif any(not isinstance(source_id, str) for source_id in source_ids):
-            _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_SOURCE_ID_TYPE", path,
-                     f"{domain_id or label}: source_ids must contain strings.")
-        else:
-            if len(set(source_ids)) != len(source_ids):
-                _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_DUPLICATE_SOURCE", path,
-                         f"{domain_id or label}: source_ids must be unique.")
-            for source_id in source_ids:
-                if source_id not in source_registry:
-                    _finding(out, "source-verifier", "ERROR", "TECH_DOMAIN_UNKNOWN_SOURCE", path,
-                             f"{domain_id or label}: unknown source id {source_id!r}.")
-        links = record.get("product_family_ids")
-        if not isinstance(links, list) or len(links) > 64:
-            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_LINKS", path,
-                     f"{domain_id or label}: product_family_ids must be a list of at most 64 ids.")
-        elif any(not isinstance(item, str) or not re.fullmatch(
-            r"[A-Za-z][A-Za-z0-9-]{1,63}", item
-        ) for item in links):
-            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_PRODUCT_LINK_ID", path,
-                     f"{domain_id or label}: product_family_ids must contain normalized ids.")
-        else:
-            if len(set(links)) != len(links):
-                _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_DUPLICATE_PRODUCT_LINK", path,
-                         f"{domain_id or label}: product_family_ids must be unique.")
-            for family_id in links:
-                if family_id not in family_ids:
-                    _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_UNKNOWN_PRODUCT", path,
-                             f"{domain_id or label}: unknown product-family id {family_id!r}.")
-
-    for domain_id, record in seen.items():
-        parent_id = record.get("parent_id")
-        if parent_id is not None and parent_id not in seen:
-            _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_UNKNOWN_PARENT", path,
-                     f"{domain_id} references unknown parent {parent_id!r}.")
-            continue
-        visited: set[str] = set()
-        current: str | None = domain_id
-        while current is not None and current in seen:
-            if current in visited:
-                _finding(out, "cross-reference", "ERROR", "TECH_DOMAIN_CYCLE", path,
-                         f"Technology-domain hierarchy contains a cycle at {current}.")
-                break
-            visited.add(current)
-            parent = seen[current].get("parent_id")
-            current = parent if isinstance(parent, str) else None
+    _review_technology_taxonomy_records(
+        out, path, records, source_registry, family_ids
+    )
 
 
 

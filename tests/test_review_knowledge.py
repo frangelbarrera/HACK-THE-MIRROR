@@ -53,6 +53,46 @@ def test_technology_taxonomy_reviewer_rejects_invalid_links_and_authority(
     assert expected_code in {item.code for item in findings}
 
 
+def test_product_reviewer_checks_advisories_for_every_family(tmp_path, monkeypatch):
+    import yaml
+
+    import scripts.review_knowledge as reviewer
+
+    data = {
+        "identity_policy": {
+            "required_for_vulnerability_match": [
+                "vendor", "product_family", "exact_model_or_catalog_number",
+                "firmware_or_software_version",
+            ],
+        },
+        "families": [
+            {
+                "vendor": "Example",
+                "products": ["Controller"],
+                "identity_fields": ["model"],
+                "advisories": ["CVE-2099-0001"],
+            },
+            {
+                "vendor": "Example",
+                "products": ["Gateway"],
+                "identity_fields": ["model"],
+                "advisories": [],
+            },
+        ],
+    }
+    (tmp_path / "products.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+    monkeypatch.setattr(reviewer, "INTEL_DIR", tmp_path)
+    findings = []
+
+    reviewer._product_reviewer(findings, set())
+
+    assert any(
+        item.code == "PRODUCT_CVE_NOT_CURATED"
+        and "CVE-2099-0001" in item.message
+        for item in findings
+    )
+
+
 def test_cve_review_flags_are_supported_by_twin_schema():
     expected = {
         "cve_2021_22681_affected",

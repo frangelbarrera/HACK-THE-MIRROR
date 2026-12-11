@@ -59,6 +59,80 @@ class KBError(ValueError):
     """Raised for knowledge base schema or reference problems."""
 
 
+def _validate_technology_domain_identity(data: dict, ctx: str) -> tuple[str, str | None]:
+    domain_id = _require(data, "id", ctx)
+    if not isinstance(domain_id, str) or not re.fullmatch(
+        r"[A-Z][A-Z0-9-]{1,63}", domain_id
+    ):
+        raise KBError(f"{ctx}: id must be an uppercase taxonomy id")
+    parent_id = data.get("parent_id")
+    if parent_id is not None and (
+        not isinstance(parent_id, str)
+        or not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", parent_id)
+    ):
+        raise KBError(f"{ctx}: parent_id must be null or an uppercase taxonomy id")
+    return domain_id, parent_id
+
+
+def _technology_domain_references(data: dict, ctx: str) -> tuple[list[str], list[str]]:
+    source_ids = data.get("source_ids")
+    if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 8:
+        raise KBError(f"{ctx}: source_ids must contain 1 to 8 source ids")
+    if any(not isinstance(item, str) or not item.strip() for item in source_ids):
+        raise KBError(f"{ctx}: source_ids must contain non-empty strings")
+    if len(set(source_ids)) != len(source_ids):
+        raise KBError(f"{ctx}: source_ids must be unique")
+    family_ids = data.get("product_family_ids")
+    if not isinstance(family_ids, list) or len(family_ids) > 64:
+        raise KBError(f"{ctx}: product_family_ids must be a list of at most 64 ids")
+    if any(not isinstance(item, str) or not re.fullmatch(
+        r"[A-Za-z][A-Za-z0-9-]{1,63}", item
+    ) for item in family_ids):
+        raise KBError(f"{ctx}: product_family_ids must contain normalized family ids")
+    if len(set(family_ids)) != len(family_ids):
+        raise KBError(f"{ctx}: product_family_ids must be unique")
+    return source_ids, family_ids
+
+
+def _validate_technology_domain_file(data: dict, path: Path) -> list[dict]:
+    version = data.get("schema_version")
+    if isinstance(version, bool) or version != 1:
+        raise KBError(f"{path.name}: schema_version must be 1")
+    reviewed_at = data.get("reviewed_at")
+    try:
+        parsed_review_date = date.fromisoformat(reviewed_at) if isinstance(
+            reviewed_at, str
+        ) else None
+    except ValueError:
+        parsed_review_date = None
+    if parsed_review_date is None or parsed_review_date.isoformat() != reviewed_at:
+        raise KBError(f"{path.name}: reviewed_at must be YYYY-MM-DD")
+    policy = data.get("policy")
+    if not isinstance(policy, dict) or policy.get("descriptive_only") is not True:
+        raise KBError(f"{path.name}: policy.descriptive_only must be true")
+    rules = policy.get("rules")
+    if not isinstance(rules, list) or not rules or any(
+        not isinstance(rule, str) or not rule.strip() for rule in rules
+    ):
+        raise KBError(
+            f"{path.name}: policy.rules must be a non-empty list of explanatory strings"
+        )
+    non_authorizing = (
+        "automatic_product_matching",
+        "automatic_vulnerability_matching",
+        "automatic_technique_applicability",
+        "automatic_testing",
+        "assessment_authorization",
+        "asset_identity_evidence",
+    )
+    if any(policy.get(key) is not False for key in non_authorizing):
+        raise KBError(f"{path.name}: policy must keep all automatic authority flags false")
+    raw_domains = data.get("domains")
+    if not isinstance(raw_domains, list) or not 1 <= len(raw_domains) <= 128:
+        raise KBError(f"{path.name}: domains must contain 1 to 128 entries")
+    return raw_domains
+
+
 @dataclass(frozen=True)
 class TechnologyDomain:
     """A source-attributed, non-authorizing technology taxonomy entry."""
@@ -74,39 +148,14 @@ class TechnologyDomain:
     @classmethod
     def from_dict(cls, data: dict, source: str) -> TechnologyDomain:
         ctx = f"technology domain {source}"
-        domain_id = _require(data, "id", ctx)
-        if not isinstance(domain_id, str) or not re.fullmatch(
-            r"[A-Z][A-Z0-9-]{1,63}", domain_id
-        ):
-            raise KBError(f"{ctx}: id must be an uppercase taxonomy id")
-        parent_id = data.get("parent_id")
-        if parent_id is not None and (
-            not isinstance(parent_id, str)
-            or not re.fullmatch(r"[A-Z][A-Z0-9-]{1,63}", parent_id)
-        ):
-            raise KBError(f"{ctx}: parent_id must be null or an uppercase taxonomy id")
+        domain_id, parent_id = _validate_technology_domain_identity(data, ctx)
         name = _require(data, "name", ctx)
         scope = _require(data, "scope", ctx)
         if not isinstance(name, str) or not name.strip() or len(name) > 120:
             raise KBError(f"{ctx}: name must be a non-empty string of at most 120 characters")
         if not isinstance(scope, str) or not scope.strip() or len(scope) > 500:
             raise KBError(f"{ctx}: scope must be a non-empty string of at most 500 characters")
-        source_ids = data.get("source_ids")
-        family_ids = data.get("product_family_ids")
-        if not isinstance(source_ids, list) or not 1 <= len(source_ids) <= 8:
-            raise KBError(f"{ctx}: source_ids must contain 1 to 8 source ids")
-        if any(not isinstance(item, str) or not item.strip() for item in source_ids):
-            raise KBError(f"{ctx}: source_ids must contain non-empty strings")
-        if len(set(source_ids)) != len(source_ids):
-            raise KBError(f"{ctx}: source_ids must be unique")
-        if not isinstance(family_ids, list) or len(family_ids) > 64:
-            raise KBError(f"{ctx}: product_family_ids must be a list of at most 64 ids")
-        if any(not isinstance(item, str) or not re.fullmatch(
-            r"[A-Za-z][A-Za-z0-9-]{1,63}", item
-        ) for item in family_ids):
-            raise KBError(f"{ctx}: product_family_ids must contain normalized family ids")
-        if len(set(family_ids)) != len(family_ids):
-            raise KBError(f"{ctx}: product_family_ids must be unique")
+        source_ids, family_ids = _technology_domain_references(data, ctx)
         status = data.get("status")
         if not isinstance(status, str) or status not in {"documented", "partial"}:
             raise KBError(f"{ctx}: status must be documented or partial")
@@ -723,53 +772,28 @@ class KnowledgeBase:
         if not path.is_file():
             return
         data = _read_yaml(path)
-        version = data.get("schema_version")
-        if isinstance(version, bool) or version != 1:
-            raise KBError(f"{path.name}: schema_version must be 1")
-        reviewed_at = data.get("reviewed_at")
-        try:
-            parsed_review_date = date.fromisoformat(reviewed_at) if isinstance(
-                reviewed_at, str
-            ) else None
-        except ValueError:
-            parsed_review_date = None
-        if parsed_review_date is None or parsed_review_date.isoformat() != reviewed_at:
-            raise KBError(f"{path.name}: reviewed_at must be YYYY-MM-DD")
-        policy = data.get("policy")
-        if not isinstance(policy, dict) or policy.get("descriptive_only") is not True:
-            raise KBError(f"{path.name}: policy.descriptive_only must be true")
-        rules = policy.get("rules")
-        if not isinstance(rules, list) or not rules or any(
-            not isinstance(rule, str) or not rule.strip() for rule in rules
-        ):
-            raise KBError(
-                f"{path.name}: policy.rules must be a non-empty list of explanatory strings"
-            )
-        non_authorizing = (
-            "automatic_product_matching",
-            "automatic_vulnerability_matching",
-            "automatic_technique_applicability",
-            "automatic_testing",
-            "assessment_authorization",
-            "asset_identity_evidence",
-        )
-        if any(policy.get(key) is not False for key in non_authorizing):
-            raise KBError(f"{path.name}: policy must keep all automatic authority flags false")
-        raw_domains = data.get("domains")
-        if not isinstance(raw_domains, list) or not 1 <= len(raw_domains) <= 128:
-            raise KBError(f"{path.name}: domains must contain 1 to 128 entries")
-        if products_path.is_file():
-            product_data = _read_yaml(products_path)
-            families = product_data.get("families")
-            if not isinstance(families, list):
-                raise KBError(f"{products_path.name}: families must be a list")
-            for family in families:
-                if not isinstance(family, dict) or not isinstance(family.get("id"), str):
-                    raise KBError(f"{products_path.name}: every family must declare an id")
-                family_id = family["id"]
-                if family_id in self.product_family_ids:
-                    raise KBError(f"{products_path.name}: duplicate family id {family_id}")
-                self.product_family_ids.add(family_id)
+        raw_domains = _validate_technology_domain_file(data, path)
+        self._load_product_family_catalog(products_path)
+        self._load_technology_domain_records(raw_domains, path)
+
+    def _load_product_family_catalog(self, path: Path) -> None:
+        if not path.is_file():
+            return
+        product_data = _read_yaml(path)
+        families = product_data.get("families")
+        if not isinstance(families, list):
+            raise KBError(f"{path.name}: families must be a list")
+        for family in families:
+            if not isinstance(family, dict) or not isinstance(family.get("id"), str):
+                raise KBError(f"{path.name}: every family must declare an id")
+            family_id = family["id"]
+            if family_id in self.product_family_ids:
+                raise KBError(f"{path.name}: duplicate family id {family_id}")
+            self.product_family_ids.add(family_id)
+
+    def _load_technology_domain_records(
+        self, raw_domains: list[dict], path: Path
+    ) -> None:
         for index, raw in enumerate(raw_domains):
             if not isinstance(raw, dict):
                 raise KBError(f"{path.name}: domains[{index}] must be a mapping")
